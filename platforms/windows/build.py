@@ -244,6 +244,10 @@ def prepare_rust_toolchain():
 DEV_GN_ARGS = {
     'is_official_build': 'false',
     'is_component_build': 'false',
+    # Non-official builds default to precompiled headers, which stock LLVM 23
+    # rejects ("missing 'export module' declaration"; build-dev run 46168333592).
+    # Official builds do not use them either.
+    'enable_precompiled_headers': 'false',
     'chrome_pgo_phase': '0',
     'symbol_level': '0',
     'blink_symbol_level': '0',
