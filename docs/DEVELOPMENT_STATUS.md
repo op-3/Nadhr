@@ -67,12 +67,14 @@ Each feature is at exactly one level. It moves up only with recorded evidence.
   - name substitution changed 516 files.
 
   Stage 1 compiled 16,195 of 58,807 steps in 3.5 h at `-j 2` (this branch
-  still uses the old workflow). Compile, packaging and the runtime smoke test
+  still uses the old workflow). Stages 1 to 4 passed by 2026-11-29 04:36 UTC. Compile, packaging and the runtime smoke test
   (blocking, default profile) are still to come. PR #2 merges only if they pass.
-- **Dev seed build on main, run 46168333592.** The first attempt
-  (46138914484) failed after 42 min, linking `absl.dll` in a component build
-  (undefined `CordRepBtree::AddEdge<1>`). Dev builds now use the static link
-  model of the working release build (6196ef4).
+- **Dev seed build on main, run 46240021941** (third attempt). The first two
+  failed on defaults that only non-official builds use:
+  - 46138914484: component-build link of `absl.dll` failed (undefined
+    `CordRepBtree::AddEdge<1>`), so dev builds are now static;
+  - 46168333592: precompiled headers rejected by stock LLVM 23 at step
+    12,670 ("missing 'export module' declaration"), so they are now off.
 
 ## Owner decisions
 
