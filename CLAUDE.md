@@ -91,6 +91,15 @@ and `python -m unittest discover -s utils/tests`.
    toolbar auto-hide, Linux build/packaging, macOS (high risk), smoke tests
    for every module, then the integration build. Status table:
    DEVELOPMENT_STATUS.md "Coordinated development phase".
+   **Status 2026-11-30:** implementation complete except macOS (deferred by
+   the owner; platforms/macos/README.md). Comprehensive Windows build
+   46422061927 (1df48b0) started; Linux build (build-linux.yml) follows it.
+   Fix compile errors with an incremental dev build: once dev seed
+   46390086493 finishes, `gh workflow run build-dev.yml --ref main` resyncs
+   its tree to the current patches and recompiles only what changed. After
+   the build: smoke_test.py + browser_tests.py results decide what is
+   runtime-verified (screenshot: manual). Never mark a feature complete
+   without runtime evidence.
    Tools for this phase:
    - `devutils/patch_workspace.py fetch|diff` writes a patch against the file
      with all earlier layers applied (`--before` when regenerating one).
