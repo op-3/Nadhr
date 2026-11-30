@@ -6,6 +6,12 @@
     python -m threat_intel.build init    --repo DIR --keys KEYDIR
     python -m threat_intel.build publish --repo DIR --keys KEYDIR --psl public_suffix_list.dat
     python -m threat_intel.build verify  --repo DIR --root DIR/metadata/1.root.json
+    python -m threat_intel.build bundle  --out DIR --psl public_suffix_list.dat
+
+`bundle` writes the lists unsigned, in the layout the browser reads
+(state.json + lists.bundled/), to ship inside the installer: protection then
+works from the first launch and offline. The installer itself is the trust
+root for bundled lists; signed updates (above) can replace them later.
 
 Nothing here runs a server. The output directory can be copied to any web
 server, an enterprise intranet, or removable media for offline networks.
@@ -13,12 +19,13 @@ Private keys never belong in the repository; keep root and targets keys offline.
 """
 
 import argparse
+import json
+import shutil
 import sys
 import tempfile
 from pathlib import Path
 
-from threat_intel import client, listformat, providers
-from threat_intel.repository import Repository, generate_signers, load_signers, save_signers
+from threat_intel import listformat, providers
 
 NEVER_BLOCK = Path(__file__).resolve().parent / 'never_block.txt'
 
@@ -61,17 +68,57 @@ def build_lists(provider_list, guard, fetch=None):
     return lists, attributions, report
 
 
+BUNDLE_DIR = 'lists.bundled'
+
+
+def write_bundle(out, lists, attributions):
+    """Writes {name: ntpl} in the installed-lists layout (see client.py)."""
+    if out.exists():
+        shutil.rmtree(out)
+    (out / BUNDLE_DIR).mkdir(parents=True)
+    names = []
+    for name, data in sorted(lists.items()):
+        listformat.ThreatList(data)  # never ship an invalid list
+        (out / BUNDLE_DIR / f'{name}.ntpl').write_bytes(data)
+        names.append(f'{name}.ntpl')
+    state = {'targets_version': 0, 'lists_dir': BUNDLE_DIR, 'lists': names,
+             'attributions': {f'{n}.ntpl': t for n, t in attributions.items() if t}}
+    (out / 'state.json').write_text(json.dumps(state, indent=1, sort_keys=True),
+                                    encoding='utf-8')
+    return names
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('init', 'publish', 'verify'))
-    parser.add_argument('--repo', type=Path, required=True)
+    parser.add_argument('command', choices=('init', 'publish', 'verify', 'bundle'))
+    parser.add_argument('--repo', type=Path)
+    parser.add_argument('--out', type=Path, help='Bundle output directory (bundle)')
     parser.add_argument('--keys', type=Path)
     parser.add_argument('--psl', type=Path, help='Public Suffix List file')
     parser.add_argument('--providers', type=Path, default=providers.CONFIG)
     parser.add_argument('--root', type=Path, help='Trusted root.json (verify)')
     args = parser.parse_args()
 
+    if args.command == 'bundle':
+        if not args.out or not args.psl:
+            parser.error('bundle needs --out and --psl')
+        guard = providers.SuffixGuard(args.psl.read_text(encoding='utf-8'),
+                                      providers.read_never_block(NEVER_BLOCK))
+        lists, attributions, report = build_lists(providers.load_providers(args.providers),
+                                                  guard)
+        if not lists:
+            print('\n'.join(report) + '\nNo lists: refusing to bundle nothing.')
+            return 1
+        names = write_bundle(args.out, lists, attributions)
+        print('\n'.join(report) + f'\nBundled {len(names)} lists in {args.out}')
+        return 0
+    if not args.repo:
+        parser.error('--repo is required')
+    # Signing needs python-tuf; bundling does not (it runs in the browser build).
+    from threat_intel import client  # pylint: disable=import-outside-toplevel
+    from threat_intel.repository import (  # pylint: disable=import-outside-toplevel
+        Repository, generate_signers, load_signers, save_signers)
     if args.command == 'init':
         if (args.repo / 'metadata').exists():
             parser.error(f'{args.repo} already contains a repository')

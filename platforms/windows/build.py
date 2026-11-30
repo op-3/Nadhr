@@ -226,6 +226,22 @@ def resync_source(args):
             os.unlink(tmp.name)
 
 
+def bundle_threat_lists():
+    """Builds the threat lists shipped in the installer (out/Default/nadhr_threat_lists).
+
+    Runs before ninja because mini_installer packs the directory (chrome.release).
+    Fetches only licence-gated providers (threat_intel/providers.json); a release
+    without lists is refused, since protection must work from the first launch.
+    """
+    out = SOURCE_TREE / OUT_DIR / 'nadhr_threat_lists'
+    if (out / 'state.json').exists():
+        return  # Built in an earlier stage of this build.
+    psl = SOURCE_TREE / 'net' / 'base' / 'registry_controlled_domains' / 'effective_tld_names.dat'
+    get_logger().info('Bundling threat lists...')
+    subprocess.run([sys.executable, '-m', 'threat_intel.build', 'bundle', '--out', str(out),
+                    '--psl', str(psl)], cwd=ROOT, check=True)
+
+
 def prepare_rust_toolchain():
     """Assembles third_party/rust-toolchain from the per-architecture downloads."""
     dst = SOURCE_TREE / 'third_party' / 'rust-toolchain'
@@ -367,6 +383,7 @@ def main():
     if not (resume and Path('third_party/rust-toolchain/crubit/bin/cc_bindings_from_rs.exe').exists()):
         build_crubit()
 
+    bundle_threat_lists()
     targets = ['chrome'] if args.dev else ['chrome', 'chromedriver', 'mini_installer']
     ninja = ['third_party\\ninja\\ninja.exe', '-C', OUT_DIR, *targets]
     if args.thread_count:

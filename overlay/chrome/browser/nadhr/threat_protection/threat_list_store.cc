@@ -10,6 +10,7 @@
 #include "base/functional/bind.h"
 #include "base/json/json_reader.h"
 #include "base/no_destructor.h"
+#include "base/base_paths.h"
 #include "base/path_service.h"
 #include "base/strings/string_util.h"
 #include "base/task/thread_pool.h"
@@ -47,6 +48,15 @@ base::FilePath ThreatListStore::InstallDir() {
     return base::FilePath();
   }
   return user_data.AppendASCII(kInstallDirName);
+}
+
+// static
+base::FilePath ThreatListStore::BundledDir() {
+  base::FilePath module_dir;
+  if (!base::PathService::Get(base::DIR_MODULE, &module_dir)) {
+    return base::FilePath();
+  }
+  return module_dir.AppendASCII("nadhr_threat_lists");
 }
 
 // static
@@ -108,7 +118,12 @@ void ThreatListStore::Reload() {
       FROM_HERE,
       {base::MayBlock(), base::TaskPriority::USER_VISIBLE,
        base::TaskShutdownBehavior::CONTINUE_ON_SHUTDOWN},
-      base::BindOnce(&ThreatListStore::ReadInstalled, InstallDir()),
+      base::BindOnce(
+          [](base::FilePath installed, base::FilePath bundled) {
+            std::vector<Entry> lists = ReadInstalled(installed);
+            return lists.empty() ? ReadInstalled(bundled) : std::move(lists);
+          },
+          InstallDir(), BundledDir()),
       base::BindOnce(&ThreatListStore::OnLoaded, weak_factory_.GetWeakPtr()));
 }
 

@@ -1,0 +1,16 @@
+# Nadhr: ship the bundled threat lists (built by platforms/windows/build.py into
+# out/Default/nadhr_threat_lists) in the installer, next to chrome.dll, so
+# protection works from the first launch and offline.
+
+--- a/chrome/installer/mini_installer/chrome.release
++++ b/chrome/installer/mini_installer/chrome.release
+@@ -43,6 +43,9 @@
+ #
+ Extensions\*.*: %(VersionDir)s\Extensions\
+ locales\*.pak: %(VersionDir)s\Locales
++# Nadhr: threat lists shipped with the browser (read next to chrome.dll).
++nadhr_threat_lists\*.*: %(VersionDir)s\nadhr_threat_lists\
++nadhr_threat_lists\lists.bundled\*.*: %(VersionDir)s\nadhr_threat_lists\lists.bundled\
+ 
+ #
+ # VisualElements sub-dir.

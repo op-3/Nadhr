@@ -99,6 +99,21 @@ class BuildTest(unittest.TestCase):
                 self.assertTrue(provider.url.startswith('https://'), provider.name)
             self.assertTrue(provider.false_positive_url, provider.name)
 
+    def test_bundle_is_read_like_an_installed_update(self):
+        import tempfile  # pylint: disable=import-outside-toplevel
+        from threat_intel import client  # pylint: disable=import-outside-toplevel
+        data, _ = listformat.encode(['phish.example.com'])
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'nadhr_threat_lists'
+            build.write_bundle(out, {'cert-polska': data}, {'cert-polska': 'CC BY 4.0 text'})
+            installed = client.load_installed(out)
+            state = client.installed_state(out)
+        self.assertEqual(list(installed), ['cert-polska.ntpl'])
+        self.assertEqual(installed['cert-polska.ntpl'].match('login.phish.example.com'),
+                         'phish.example.com')
+        self.assertEqual(state['attributions'], {'cert-polska.ntpl': 'CC BY 4.0 text'})
+        self.assertTrue(state['lists_dir'].startswith('lists.'))  # the browser requires it
+
     def test_never_block_file_parses(self):
         domains = providers.read_never_block(build.NEVER_BLOCK)
         self.assertIn('google.com', domains)

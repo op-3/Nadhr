@@ -37,8 +37,11 @@ class ThreatListStore {
   };
 
   static ThreatListStore* Get();
-  // The directory the lists are installed in.
+  // The directory signed updates install lists in.
   static base::FilePath InstallDir();
+  // Lists shipped with Nadhr (next to chrome.dll), used until an update has
+  // installed lists: protection works from the first launch, offline.
+  static base::FilePath BundledDir();
   // Reads an installed set (blocking; tests and the background loader).
   static std::vector<Entry> ReadInstalled(const base::FilePath& dir);
 

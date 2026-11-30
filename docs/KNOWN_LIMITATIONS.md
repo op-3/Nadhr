@@ -60,8 +60,8 @@ Runtime-tested on Windows (blocking, policy off switch, managed storage,
 
 ## Threat protection in the browser (not yet compiled)
 
-- A new install has no threat lists: there is no Nadhr-run update server and
-  no lists are bundled in releases yet. Organizations can serve lists from
+- Lists are bundled in each release and are as fresh as that release: there
+  is no Nadhr-run update server. Organizations can serve fresher lists from
   their own mirror (`threat_intel/` tooling) with the
   NadhrThreatProtectionUpdateUrl and NadhrThreatProtectionTrustedRoot policies.
 - Coverage of the openly licensed lists is limited (mainly Poland-targeted);

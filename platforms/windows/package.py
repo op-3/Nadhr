@@ -44,8 +44,13 @@ def main():
     files = filescfg.filescfg_generator(
         ROOT / 'build' / 'src' / 'chrome' / 'tools' / 'build' / 'win' / 'FILES.cfg',
         BUILD_OUTPUTS, '64bit', excluded)
-    filescfg.create_archive(files, tuple(), BUILD_OUTPUTS, dist / f'{stem}_portable.zip',
-                            timestamp)
+    # Threat lists shipped with Nadhr (see build.py bundle_threat_lists).
+    bundled = sorted(p.relative_to(BUILD_OUTPUTS)
+                     for p in (BUILD_OUTPUTS / 'nadhr_threat_lists').rglob('*') if p.is_file())
+    if not bundled:
+        raise RuntimeError('Threat lists missing from the build outputs')
+    filescfg.create_archive(list(files) + bundled, tuple(), BUILD_OUTPUTS,
+                            dist / f'{stem}_portable.zip', timestamp)
     print(f'Packages written to {dist}')
 
 
