@@ -55,6 +55,28 @@ Each feature is at exactly one level. It moves up only with recorded evidence.
 | UI string branding with translation-safe fingerprint re-keying (English "Nadhr", Arabic "نظر") | `devutils/verify_name_substitution.py`: 81 locales, 68,607 translations, none lost. Negative control fails as expected. |
 | **First Nadhr build, launched** | Run 45891287269 (commit bb201e9): Chromium 158.0.8127.88 with ungoogled-chromium and Nadhr patches compiled in 16 CI stages and packaged. On a fresh Windows runner the packaged browser loaded a page over HTTP and ran JavaScript (PASS), and its executable reports ProductName "Nadhr" (PASS). Evidence: artifact `smoke-test-evidence`. |
 
+## Coordinated development phase (from 2026-11-30)
+
+Owner decision: all remaining features are implemented together with
+source-level checks, then built once in a comprehensive integration build
+(plan and per-module designs: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)).
+Until that build, new modules are at most **patch-validated**; none is
+compiled or runtime-tested in the browser.
+
+Source-level checks now run in CI on every push: patch application (Windows
+and Linux layers), overlay files new and unpatched, GN labels exist, C++
+includes exist, GRIT string resolution in English and Arabic, WebUI resource
+list, and WebUI pages rendered in a real browser with a fake backend.
+
+| Module | Level | Notes |
+|---|---|---|
+| Layout presets (Classic, Modern default, Focus) + Settings > Appearance selector | 2. patch-validated | Reuses Chromium 158's live vertical tabs; Focus toolbar auto-hide not implemented yet |
+| Nadhr strings (GRIT, Arabic) | 2. patch-validated; GRIT resolves all strings in en and ar | |
+| Design system (tokens, components) | 1. implemented; rendered in Edge (English, Arabic, dark) | |
+| First-run onboarding (10 steps) | 2. patch-validated; front end rendered 20/20 (10 steps x en/ar) with a fake backend | C++ handler not compiled |
+| New Tab page (chrome://nadhr-newtab: search classified like the address bar, shortcuts) | 2. patch-validated; front end rendered 4/4 (en/ar, with and without history) | C++ not compiled |
+| Screenshot, performance engine, threat protection in browser, enterprise policies, Linux/macOS packaging | not started in this phase (designs in IMPLEMENTATION_PLAN.md) | |
+
 ## In progress
 
 - **Dev seed on main with uBlock Origin, run 46390086493** (2026-11-30).

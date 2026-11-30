@@ -1,0 +1,57 @@
+# Nadhr: Nadhr's New Tab page (chrome://nadhr-newtab) for chrome://newtab.
+# Registers the page and returns it from NewTabURLDetails::ForProfile (enterprise
+# policy and extension NTP overrides still take precedence, as before).
+
+--- a/chrome/browser/search/search.cc
++++ b/chrome/browser/search/search.cc
+@@ -177,7 +177,8 @@
+       return NewTabURLDetails(GURL(), NEW_TAB_URL_INCOGNITO);
+     }
+ 
+-    const bool default_is_google = DefaultSearchProviderIsGoogle(profile);
++    [[maybe_unused]] const bool default_is_google =
++        DefaultSearchProviderIsGoogle(profile);
+ 
+ #if BUILDFLAG(IS_ANDROID)
+     const bool is_desktop_android = IsWebUiNtpEnabledForDesktopAndroid();
+@@ -197,9 +198,9 @@
+       }
+     }
+ #else
+-    const GURL local_url(default_is_google
+-                             ? chrome::ChromeUINewTabPageURLAsGURL()
+-                             : GURL(chrome::kChromeUINewTabPageThirdPartyURL));
++    // Nadhr: its own New Tab page, whatever the search engine
++    // (chrome/browser/ui/webui/nadhr/nadhr_newtab_ui.h).
++    const GURL local_url("chrome://nadhr-newtab/");
+ #endif
+     return NewTabURLDetails(local_url, NEW_TAB_URL_VALID);
+   }
+@@ -264,7 +265,8 @@
+          url.host() == chrome::kChromeUINewTabHost;
+ #else
+   return NewTabPageUI::IsNewTabPageOrigin(url) ||
+-         NewTabPageThirdPartyUI::IsNewTabPageOrigin(url);
++         NewTabPageThirdPartyUI::IsNewTabPageOrigin(url) ||
++         (url.SchemeIs(content::kChromeUIScheme) && url.host() == "nadhr-newtab");
+ #endif
+ }
+ 
+--- a/chrome/browser/ui/webui/chrome_web_ui_configs.cc
++++ b/chrome/browser/ui/webui/chrome_web_ui_configs.cc
+@@ -40,6 +40,7 @@
+ #include "chrome/browser/ui/webui/location_internals/location_internals_ui.h"
+ #include "chrome/browser/ui/webui/management/management_ui.h"
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++#include "chrome/browser/ui/webui/nadhr/nadhr_newtab_ui.h"
+ #include "chrome/browser/ui/webui/nadhr/nadhr_onboarding_ui.h"
+ #endif
+ #include "chrome/browser/ui/webui/media/media_engagement_ui.h"
+@@ -311,6 +312,7 @@
+   map.AddWebUIConfig(std::make_unique<LocationInternalsUIConfig>());
+   map.AddWebUIConfig(std::make_unique<ManagementUIConfig>());
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
++  map.AddWebUIConfig(std::make_unique<nadhr::NewTabUIConfig>());
+   map.AddWebUIConfig(std::make_unique<nadhr::OnboardingUIConfig>());
+ #endif
+   map.AddWebUIConfig(std::make_unique<MediaEngagementUIConfig>());

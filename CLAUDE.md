@@ -79,9 +79,29 @@ and `python -m unittest discover -s utils/tests`.
    `gh workflow run build-dev.yml --ref <branch>`. Record `[timing]` lines
    in docs/BUILDING.md. Workflows are generated: edit
    `devutils/generate_workflows.py`, then run it.
-3. **Next priorities** (owner, 2026-11-26): remaining branding (icons, exe
-   name, "Chrome" strings), the three layouts, phishing/malware protection,
-   enterprise policies, performance engine, Arabic RTL.
+3. **Coordinated development phase (owner, 2026-11-30): binding.** Implement
+   ALL remaining features with source-level checks only, then ONE
+   comprehensive integration build; fix its errors with incremental dev
+   builds. Do not run a full build per feature. Designs, checked against the
+   158 source: `docs/IMPLEMENTATION_PLAN.md`. Done so far (patch-validated):
+   layouts + settings selector, strings pipeline, design system, onboarding,
+   New Tab. Remaining: screenshot (native), Adaptive Resource Engine +
+   Performance Center, threat protection in the browser, Nadhr policies,
+   Focus toolbar auto-hide, Linux build/packaging, macOS (high risk),
+   smoke tests for every module, then the integration build.
+   Tools for this phase:
+   - `devutils/patch_workspace.py fetch|diff` writes a patch against the file
+     with all earlier layers applied (`--before` when regenerating one).
+   - New C++/WebUI files go in `overlay/<src path>` (copied after patching).
+   - Strings: `resources/strings/nadhr_strings.json` (en + ar, `js`/`pages`
+     for WebUI) -> `python devutils/generate_strings.py`.
+   - WebUI pages: plain JS modules (no innerHTML: Trusted Types), one
+     generated grd (`devutils/generate_webui_grd.py`); test them with
+     `python devutils/test_webui.py` (headless Edge, fake backend, en/ar).
+   - Before committing: `validate_patches.py --remote` (and `--platform
+     linux`), `check_gn_labels.py`, `check_includes.py`.
+   - Watch for `-Werror` traps: variables/functions left unused by a patch
+     (use `[[maybe_unused]]`), APIs removed upstream (e.g. base::Contains).
 
 Pitfalls learned:
 - Git Bash heredocs mangle backslashes and `\n`. Write Python scripts with the

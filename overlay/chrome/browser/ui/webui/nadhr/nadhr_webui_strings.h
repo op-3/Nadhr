@@ -8,6 +8,14 @@
 
 namespace nadhr {
 
+inline constexpr webui::LocalizedString kNewtabStrings[] = {
+    {"newtabTitle", IDS_NADHR_NEWTAB_TITLE},
+    {"newtabSearchLabel", IDS_NADHR_NEWTAB_SEARCH_LABEL},
+    {"newtabShortcuts", IDS_NADHR_NEWTAB_SHORTCUTS},
+    {"newtabNoShortcuts", IDS_NADHR_NEWTAB_NO_SHORTCUTS},
+    {"newtabCustomize", IDS_NADHR_NEWTAB_CUSTOMIZE},
+};
+
 inline constexpr webui::LocalizedString kOnboardingStrings[] = {
     {"tagline", IDS_NADHR_PRODUCT_TAGLINE},
     {"layoutClassic", IDS_NADHR_LAYOUT_CLASSIC},

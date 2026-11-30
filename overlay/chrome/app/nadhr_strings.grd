@@ -318,6 +318,21 @@
       <message name="IDS_NADHR_ONBOARDING_READY_SETTINGS_NOTE" desc="Last onboarding screen: where to change choices later.">
         You can change any of these choices in Settings.
       </message>
+      <message name="IDS_NADHR_NEWTAB_TITLE" desc="Title of the New Tab page.">
+        New Tab
+      </message>
+      <message name="IDS_NADHR_NEWTAB_SEARCH_LABEL" desc="New Tab search box placeholder and label.">
+        Search or type a web address
+      </message>
+      <message name="IDS_NADHR_NEWTAB_SHORTCUTS" desc="Accessible name of the most visited sites on the New Tab page.">
+        Shortcuts
+      </message>
+      <message name="IDS_NADHR_NEWTAB_NO_SHORTCUTS" desc="Shown on the New Tab page before any site has been visited.">
+        Sites you visit often will appear here.
+      </message>
+      <message name="IDS_NADHR_NEWTAB_CUSTOMIZE" desc="New Tab link to the appearance settings.">
+        Customize Nadhr
+      </message>
     </messages>
   </release>
 </grit>

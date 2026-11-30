@@ -13,6 +13,10 @@
   </outputs>
   <release seq="1">
     <includes>
+      <include name="IDR_NADHR_NEWTAB_APP_JS" file="newtab/app.js" resource_path="newtab/app.js" use_base_dir="false" type="chrome_html" />
+      <include name="IDR_NADHR_NEWTAB_NEWTAB_CSS" file="newtab/newtab.css" resource_path="newtab/newtab.css" use_base_dir="false" type="BINDATA" />
+      <include name="IDR_NADHR_NEWTAB_NEWTAB_HTML" file="newtab/newtab.html" resource_path="newtab/newtab.html" use_base_dir="false" type="chrome_html" />
+      <include name="IDR_NADHR_NEWTAB_NEWTAB_JS" file="newtab/newtab.js" resource_path="newtab/newtab.js" use_base_dir="false" type="chrome_html" />
       <include name="IDR_NADHR_ONBOARDING_APP_JS" file="onboarding/app.js" resource_path="onboarding/app.js" use_base_dir="false" type="chrome_html" />
       <include name="IDR_NADHR_ONBOARDING_ONBOARDING_CSS" file="onboarding/onboarding.css" resource_path="onboarding/onboarding.css" use_base_dir="false" type="BINDATA" />
       <include name="IDR_NADHR_ONBOARDING_ONBOARDING_HTML" file="onboarding/onboarding.html" resource_path="onboarding/onboarding.html" use_base_dir="false" type="chrome_html" />

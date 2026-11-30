@@ -23,7 +23,8 @@ OVERLAY = ROOT / 'overlay'
 INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
 CPP = ('.h', '.cc', '.mm', '.cpp')
 GENERATED = (re.compile(r'(^|/)grit/'), re.compile(r'\.mojom[-a-z]*\.h$'),
-             re.compile(r'buildflags\.h$'), re.compile(r'_jni\.h$'))
+             re.compile(r'buildflags\.h$'), re.compile(r'_jni\.h$'),
+             re.compile(r'\.pb\.h$'))
 
 
 def patch_created_and_includes():

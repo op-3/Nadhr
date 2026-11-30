@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Copyright 2026 The Nadhr Authors
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Test harness for the New Tab page. Query: ?lang=en|ar&step=0 (with
+     shortcuts) or step=1 (no history yet). -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>pending</title>
+  <link rel="stylesheet" href="/overlay/chrome/browser/resources/nadhr/shared/nadhr_tokens.css">
+  <link rel="stylesheet" href="/overlay/chrome/browser/resources/nadhr/shared/nadhr_components.css">
+  <link rel="stylesheet" href="/overlay/chrome/browser/resources/nadhr/newtab/newtab.css">
+</head>
+<body>
+  <main id="app" class="newtab"></main>
+  <script type="module">
+    import {NewTab, faviconUrl} from '/overlay/chrome/browser/resources/nadhr/newtab/app.js';
+    import {stringsFor, recordErrors, done} from '/devutils/webui_test/harness.js';
+
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') || 'en';
+    const step = Number(params.get('step') || 0);
+    recordErrors();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    const navigated = [];
+    const tiles = step === 0 ? [
+      {url: 'https://github.com/', title: 'GitHub'},
+      {url: 'https://www.wikipedia.org/', title: 'Wikipedia'},
+      {url: 'https://www.aljazeera.net/', title: 'الجزيرة نت'},
+      {url: 'https://example.com/a/very/long/path', title: 'A site with a rather long title that must be cut'},
+    ] : [];
+    const proxy = {
+      getNewTabState: async () => ({tiles, layout: 1}),
+      navigate: (text) => navigated.push(text),
+    };
+    const app = new NewTab(document.getElementById('app'), proxy, await stringsFor(lang, 'newtab'));
+    await app.start();
+
+    // The search form hands the typed text to the browser.
+    const input = document.getElementById('q');
+    input.value = '  nadhr browser  ';
+    input.form.requestSubmit();
+    if (navigated[0] !== 'nadhr browser') {
+      throw new Error('search did not navigate: ' + JSON.stringify(navigated));
+    }
+    input.value = '';
+    // Favicons are requested from the local favicon service only.
+    for (const img of document.querySelectorAll('.tile img')) {
+      if (!img.getAttribute('src').startsWith('chrome://favicon2/')) {
+        throw new Error('unexpected favicon source ' + img.src);
+      }
+    }
+    if (faviconUrl('https://a.b/?x=1&y=2').includes('&y=2')) {
+      throw new Error('page URL not encoded in favicon request');
+    }
+    done({step: step === 0 ? 'shortcuts' : 'empty'});
+  </script>
+</body>
+</html>

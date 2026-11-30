@@ -657,5 +657,50 @@
     "pages": [
       "onboarding"
     ]
+  },
+  "IDS_NADHR_NEWTAB_TITLE": {
+    "desc": "Title of the New Tab page.",
+    "en": "New Tab",
+    "ar": "علامة تبويب جديدة",
+    "js": "newtabTitle",
+    "pages": [
+      "newtab"
+    ]
+  },
+  "IDS_NADHR_NEWTAB_SEARCH_LABEL": {
+    "desc": "New Tab search box placeholder and label.",
+    "en": "Search or type a web address",
+    "ar": "ابحث أو اكتب عنوان موقع",
+    "js": "newtabSearchLabel",
+    "pages": [
+      "newtab"
+    ]
+  },
+  "IDS_NADHR_NEWTAB_SHORTCUTS": {
+    "desc": "Accessible name of the most visited sites on the New Tab page.",
+    "en": "Shortcuts",
+    "ar": "اختصارات",
+    "js": "newtabShortcuts",
+    "pages": [
+      "newtab"
+    ]
+  },
+  "IDS_NADHR_NEWTAB_NO_SHORTCUTS": {
+    "desc": "Shown on the New Tab page before any site has been visited.",
+    "en": "Sites you visit often will appear here.",
+    "ar": "ستظهر هنا المواقع التي تزورها كثيرًا.",
+    "js": "newtabNoShortcuts",
+    "pages": [
+      "newtab"
+    ]
+  },
+  "IDS_NADHR_NEWTAB_CUSTOMIZE": {
+    "desc": "New Tab link to the appearance settings.",
+    "en": "Customize Nadhr",
+    "ar": "خصّص نظر",
+    "js": "newtabCustomize",
+    "pages": [
+      "newtab"
+    ]
   }
 }
