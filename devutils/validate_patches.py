@@ -77,6 +77,32 @@ def merge(layers, dest):
     return ours
 
 
+def check_overlay(layers, remote):
+    """Overlay files must be new: not patched by any layer, and (remote) not upstream.
+
+    An overlay file that shadowed an upstream file would silently replace it,
+    and incremental resync could never restore the original.
+    """
+    overlay = ROOT / 'overlay'
+    files = sorted(p.relative_to(overlay).as_posix() for p in overlay.rglob('*') if p.is_file()) \
+        if overlay.is_dir() else []
+    patched = set()
+    for layer in layers:
+        for rel in read_series(layer):
+            patched |= touched_files(layer / rel)
+    errors = [f'overlay file is also patched: {f}' for f in files if f in patched]
+    if remote:
+        listings = {}
+        for f in files:
+            parent, name = f.rsplit('/', 1) if '/' in f else ('', f)
+            if parent not in listings:
+                listings[parent] = gitiles.list_dir(parent) or set()
+            if name in listings[parent]:
+                errors.append(f'overlay file exists upstream (use a patch): {f}')
+    print(f'Overlay: {len(files)} files checked.')
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platform', choices=sorted(LAYERS), default='windows')
@@ -87,6 +113,7 @@ def main():
     args = parser.parse_args()
 
     errors = check_series_consistency(ROOT / 'patches')
+    errors += check_overlay(LAYERS[args.platform], args.remote)
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1

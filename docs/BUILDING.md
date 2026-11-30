@@ -74,6 +74,24 @@ upstream submodules, `downloads.ini` files, pruning or substitution lists,
 fail with an explicit message. Only `main` publishes the dev tree
 (`dev-tree` artifact, kept 7 days), so run a dev build on `main` at least weekly.
 
+### When full builds run
+
+No push or pull request starts a Chromium build: `build-windows.yml` runs only
+when dispatched by hand or on a `v*` release tag, and `build-dev.yml` only by
+hand. Only `validate.yml` (minutes) runs automatically. During a development
+phase, features are developed together with source-level checks, then built
+once in a comprehensive integration build; compile errors are fixed with
+incremental dev builds that restore the previous tree.
+
+### New source files: `overlay/`
+
+Patches change existing Chromium files. Nadhr's new files (C++ modules, WebUI
+pages, resources) live in `overlay/` at their path in the Chromium tree and are
+copied in after patching. They stay reviewable and testable as ordinary files,
+and dev builds copy only the overlay files that changed. An overlay file must
+not exist upstream or be touched by a patch; `validate_patches.py --remote`
+checks both.
+
 ### Measured CI timings
 
 Release build run 45891287269 (2026-11-26 to 28, `-j 2`, before these changes):

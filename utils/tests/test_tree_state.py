@@ -130,6 +130,44 @@ class ResyncTest(unittest.TestCase):
         with self.assertRaisesRegex(tree_state.SeedRequired, 'upstream'):
             tree_state.resync(built, self.layers, self._state())
 
+    def _overlay(self, files):
+        overlay = self.tmp / 'overlay'
+        if overlay.exists():
+            for p in sorted(overlay.rglob('*'), reverse=True):
+                p.unlink() if p.is_file() else p.rmdir()
+        for rel, text in files.items():
+            (overlay / rel).parent.mkdir(parents=True, exist_ok=True)
+            (overlay / rel).write_text(text, encoding='utf-8', newline='\n')
+        return overlay
+
+    def test_overlay_changes_copy_and_delete_only_what_changed(self):
+        self._set_series(1, {})
+        overlay = self._overlay({'chrome/nadhr/x.cc': 'int x = 1;\n',
+                                 'chrome/nadhr/y.cc': 'int y = 1;\n'})
+        built = self._fresh_tree('built')
+        tree_state.apply_overlay(built, overlay)
+        tree_state.write_state(built, tree_state.describe(self.layers, {}, overlay))
+        y_mtime = (built / 'chrome/nadhr/y.cc').stat().st_mtime_ns
+
+        self._overlay({'chrome/nadhr/y.cc': 'int y = 1;\n', 'chrome/nadhr/z.cc': 'int z = 1;\n'})
+        changed = tree_state.resync(built, self.layers,
+                                    tree_state.describe(self.layers, {}, overlay), overlay)
+        self.assertEqual(changed, ['chrome/nadhr/x.cc', 'chrome/nadhr/z.cc'])
+        self.assertFalse((built / 'chrome/nadhr/x.cc').exists())
+        self.assertEqual((built / 'chrome/nadhr/z.cc').read_text(encoding='utf-8'), 'int z = 1;\n')
+        self.assertEqual((built / 'chrome/nadhr/y.cc').stat().st_mtime_ns, y_mtime)
+
+    def test_tree_from_before_overlays_gets_every_overlay_file(self):
+        self._set_series(1, {})
+        built = self._fresh_tree('built')
+        old = tree_state.describe(self.layers, {})
+        del old['overlay']  # state written by an older build.py
+        tree_state.write_state(built, old)
+        overlay = self._overlay({'chrome/nadhr/x.cc': 'int x = 1;\n'})
+        changed = tree_state.resync(built, self.layers,
+                                    tree_state.describe(self.layers, {}, overlay), overlay)
+        self.assertEqual(changed, ['chrome/nadhr/x.cc'])
+
     def test_missing_state_requires_seed(self):
         with self.assertRaises(tree_state.SeedRequired):
             tree_state.read_state(self.tmp)

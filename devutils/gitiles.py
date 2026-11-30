@@ -3,6 +3,7 @@
 """Fetches pristine Chromium files from chromium.googlesource.com (gitiles)."""
 
 import base64
+import json
 import time
 import urllib.error
 import urllib.request
@@ -45,3 +46,15 @@ def fetch_file(rel, version=None):
 def fetch_archive(rel, version=None):
     """Returns a directory as .tar.gz bytes at the pinned tag."""
     return _get(f'{_BASE}/+archive/refs/tags/{version or chromium_version()}/{rel}.tar.gz')
+
+
+def list_dir(rel, version=None):
+    """Names in a directory at the pinned tag, or None if it does not exist."""
+    try:
+        data = _get(f'{_BASE}/+/refs/tags/{version or chromium_version()}/{rel}/?format=JSON')
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise
+    listing = json.loads(data.decode('utf-8').split('\n', 1)[1])  # strip the )]}' guard
+    return {entry['name'] for entry in listing.get('entries', [])}

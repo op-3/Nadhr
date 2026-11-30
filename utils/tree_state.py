@@ -14,11 +14,16 @@ builds instead restore the previous build tree and apply only what changed:
    patch hunk for those files in order. Unchanged files keep their timestamps,
    so ninja recompiles only what depends on the changed files.
 
+3. Overlay files (overlay/<path>, Nadhr's new source files, which never
+   exist upstream) are hashed the same way; changed ones are copied in and
+   removed ones deleted.
+
 If a base input changed, resync() refuses and asks for a full (seed) build.
 """
 
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -54,10 +59,27 @@ def _series(layer):
     return [l.strip() for l in lines if l.strip() and not l.lstrip().startswith('#')]
 
 
-def describe(layers, base_inputs):
+def overlay_files(overlay):
+    """{relative path: sha256} of every file under the overlay directory."""
+    if overlay is None or not Path(overlay).is_dir():
+        return {}
+    return {p.relative_to(overlay).as_posix(): _sha256(p.read_bytes())
+            for p in sorted(Path(overlay).rglob('*')) if p.is_file()}
+
+
+def apply_overlay(tree, overlay, only=None):
+    """Copies overlay files (all, or the paths in `only`) into the tree."""
+    for rel in sorted(only if only is not None else overlay_files(overlay)):
+        dst = Path(tree) / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(Path(overlay) / rel, dst)
+
+
+def describe(layers, base_inputs, overlay=None):
     """State of a tree built from `layers` (ordered dirs with a series file).
 
     base_inputs: {name: path} of files whose change requires a full build.
+    overlay: directory of new files copied into the tree after patching.
     """
     patches = []
     for index, layer in enumerate(layers):
@@ -66,7 +88,8 @@ def describe(layers, base_inputs):
             patches.append({'id': f'{index}/{rel}', 'sha256': _sha256(data),
                             'files': touched_files(data)})
     base = {name: _sha256(_normalized(path)) for name, path in sorted(base_inputs.items())}
-    return {'format': 1, 'layers': len(layers), 'base': base, 'patches': patches}
+    return {'format': 1, 'layers': len(layers), 'base': base, 'patches': patches,
+            'overlay': overlay_files(overlay)}
 
 
 def write_state(tree, state):
@@ -105,6 +128,15 @@ def plan(old, new):
     return files
 
 
+def overlay_plan(old, new):
+    """(paths to copy, paths to delete) for the overlay. Trees made before
+    overlays existed have none, so every overlay file is new to them."""
+    before, after = old.get('overlay', {}), new.get('overlay', {})
+    copy = sorted(p for p, sha in after.items() if before.get(p) != sha)
+    delete = sorted(p for p in before if p not in after)
+    return copy, delete
+
+
 def _upstream(state):
     """(id, sha256) of every patch outside the last (Nadhr) layer."""
     last = f'{state["layers"] - 1}/'
@@ -140,13 +172,21 @@ def _reset_file(tree, rel):
     return 'absent'
 
 
-def resync(tree, layers, new_state):
-    """Updates a previously built tree to `new_state`. Returns the re-patched files."""
+def resync(tree, layers, new_state, overlay=None):
+    """Updates a previously built tree to `new_state`. Returns the changed files."""
     old_state = read_state(tree)
     files = plan(old_state, new_state)
+    copy, delete = overlay_plan(old_state, new_state)
+    clash = sorted(files & set(copy))
+    if clash:
+        raise SeedRequired(f'overlay files are also patched: {", ".join(clash)}')
+    for rel in delete:
+        (Path(tree) / rel).unlink(missing_ok=True)
+    if copy:
+        apply_overlay(tree, overlay, copy)
     if not files:
         write_state(tree, new_state)
-        return []
+        return sorted(set(copy) | set(delete))
     for rel in sorted(files):
         _reset_file(tree, rel)
     for patch in new_state['patches']:
@@ -163,4 +203,4 @@ def resync(tree, layers, new_state):
             raise SeedRequired(f'{patch["id"]} does not apply incrementally: '
                                f'{result.stderr.decode(errors="replace").strip()}')
     write_state(tree, new_state)
-    return sorted(files)
+    return sorted(files | set(copy) | set(delete))

@@ -168,6 +168,8 @@ def prepare_source(args):
         get_logger().info('Applying patches from %s', layer.relative_to(ROOT))
         patches.apply_patches(patches.generate_patches_from_series(layer, resolve=True),
                               SOURCE_TREE, patch_bin_path=SOURCE_TREE / PATCH_BIN_RELPATH)
+    get_logger().info('Copying Nadhr source files from overlay/')
+    tree_state.apply_overlay(SOURCE_TREE, OVERLAY)
 
     get_logger().info('Replacing the product name in UI strings...')
     subprocess.run([sys.executable, str(ROOT / 'utils' / 'name_substitution.py'),
@@ -180,6 +182,7 @@ def prepare_source(args):
 
 
 PATCH_LAYERS = (UC / 'patches', UC_WIN / 'patches', ROOT / 'patches')
+OVERLAY = ROOT / 'overlay'  # Nadhr's new source files, at their src/ paths
 
 
 def current_tree_state(args):
@@ -195,13 +198,14 @@ def current_tree_state(args):
     }
     base.update({f'resources/ublock/{p.name}': p
                  for p in sorted((ROOT / 'resources' / 'ublock').glob('*'))})
-    return tree_state.describe(PATCH_LAYERS, {k: v for k, v in base.items() if v.exists()})
+    return tree_state.describe(PATCH_LAYERS, {k: v for k, v in base.items() if v.exists()},
+                               OVERLAY)
 
 
 def resync_source(args):
     """Brings a restored build tree up to date with the current patches (dev builds)."""
-    changed = tree_state.resync(SOURCE_TREE, PATCH_LAYERS, current_tree_state(args))
-    get_logger().info('Resync: %d files re-patched', len(changed))
+    changed = tree_state.resync(SOURCE_TREE, PATCH_LAYERS, current_tree_state(args), OVERLAY)
+    get_logger().info('Resync: %d files re-patched or copied from overlay/', len(changed))
     if not changed:
         return
     for rel in changed:
