@@ -85,16 +85,23 @@ Release build run 45891287269 (2026-11-26 to 28, `-j 2`, before these changes):
 | Stage 9 | finished the compile and packaged |
 | Stages 10 to 16 | 2 to 3 min each of setup with nothing left to do |
 
-Changes made after that run, **not yet measured**:
+Development seed run 46240021941 (2026-11-29 to 30; non-official static
+build, `-j 4`, `concurrent_links=1`, precompiled headers off):
 
-- 4 parallel compile jobs (was 2) with `concurrent_links=1` to keep links
-  within 16 GB RAM.
-- tar with multi-threaded zstd for the tree hand-off, falling back to 7-Zip.
-  Every transfer step logs a `[timing]` line.
-- Stages after the build has finished skip all setup.
-- Incremental development builds (above).
+| Part | Time |
+|---|---|
+| Total | about 25 h, 6 stages (the release build above took 9 working stages) |
+| Compile, stage 1 | 23,332 of 58,735 steps in 3.5 h. The uBlock release build (run 46136614194, official, `-j 2`) did 16,195 steps in its first 3.5 h; the configurations differ, so this is not a clean `-j` comparison. |
+| Compile, stage 6 | the last 2,648 steps and the links in 88 min |
+| Hand-off per stage | archive 11 to 18 min, upload 2 to 3 min, download 2 to 7 min, extract 33 to 41 min |
+| Dev tree for incremental builds | 15.6 GB, uploaded in 2.5 min |
 
-Results will be recorded here from real runs.
+The tar|zstd hand-off failed in every stage, within seconds, and fell back to
+7-Zip, so the hand-off is still about 50 to 60 min per stage. The stage
+action now logs the cause; fixing it is the largest remaining saving.
+
+Incremental development builds: **not yet measured**. The first one runs
+against the tree from run 46240021941.
 
 ## Linux and macOS
 

@@ -130,6 +130,11 @@ UBLOCK_POLICY_CASES = [
     ('ExtensionSettings "installation_mode": "blocked" turns it off',
      [('', 'ExtensionSettings', json.dumps({UBLOCK_ID: {'installation_mode': 'blocked'}}))],
      [], ['/banner_ads/late.gif', '/ok/late.gif']),
+    # Chromium exempts component extensions from runtime_blocked_hosts; Nadhr's
+    # restrict-component-privileges patch removes that exemption for uBlock Origin.
+    ('runtime_blocked_hosts keeps it (an ordinary extension) off a policy-blocked host',
+     [('', 'ExtensionSettings', json.dumps({'*': {'runtime_blocked_hosts': ['*://127.0.0.1']}}))],
+     [], ['/banner_ads/late.gif', '/ok/late.gif']),
     ('managed storage (toOverwrite.filters) adds an admin filter',
      [(rf'\3rdparty\extensions\{UBLOCK_ID}\policy\toOverwrite\filters', '1', '/managed_ad/*')],
      ['/managed_ad/late.gif', '/banner_ads/late.gif'], ['/ok/late.gif']),
