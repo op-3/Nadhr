@@ -1,0 +1,67 @@
+# Nadhr: enterprise policies for Nadhr's features (definitions in
+# overlay/components/policy/resources/templates/policy_definitions/NadhrBrowser):
+# threat protection on/off, allowlist and continue-anyway, browser layout,
+# performance mode, skipping first-run setup. Mapped to Nadhr's prefs; ids
+# follow upstream's last id at 158 (1496).
+
+--- a/chrome/browser/policy/BUILD.gn
++++ b/chrome/browser/policy/BUILD.gn
+@@ -1267,6 +1267,7 @@
+   public_deps = [ ":policy" ]
+ 
+   deps = [
++    "//chrome/browser/nadhr:prefs",
+     ":path_parser",
+     ":policy_util",
+     "//chrome/browser:browser_features",
+--- a/chrome/browser/policy/configuration_policy_handler_list_factory.cc
++++ b/chrome/browser/policy/configuration_policy_handler_list_factory.cc
+@@ -62,6 +62,7 @@
+ #include "chrome/common/channel_info.h"
+ #include "chrome/common/chrome_switches.h"
+ #include "chrome/common/pref_names.h"
++#include "chrome/browser/nadhr/nadhr_pref_names.h"
+ #include "components/autofill/core/browser/permissions/autofill_policy_handler.h"
+ #include "components/autofill/core/browser/policy/autofill_gen_ai_settings_policy_handler.h"
+ #include "components/autofill/core/common/autofill_prefs.h"
+@@ -307,6 +308,25 @@
+ // clang-format off
+ const PolicyToPreferenceMapEntry kSimplePolicyMap[] = {
+ // Policies for all platforms - Start
++  // Nadhr (components/policy/resources/templates/policy_definitions/NadhrBrowser).
++  { key::kNadhrThreatProtectionEnabled,
++    nadhr::prefs::kThreatProtectionEnabled,
++    base::Value::Type::BOOLEAN },
++  { key::kNadhrThreatProtectionProceedAnywayAllowed,
++    nadhr::prefs::kThreatProtectionProceedAllowed,
++    base::Value::Type::BOOLEAN },
++  { key::kNadhrThreatProtectionAllowlistDomains,
++    nadhr::prefs::kThreatProtectionAllowlist,
++    base::Value::Type::LIST },
++  { key::kNadhrBrowserLayout,
++    nadhr::prefs::kLayout,
++    base::Value::Type::INTEGER },
++  { key::kNadhrPerformanceMode,
++    nadhr::prefs::kPerformanceMode,
++    base::Value::Type::INTEGER },
++  { key::kNadhrSkipOnboarding,
++    nadhr::prefs::kOnboardingCompleted,
++    base::Value::Type::BOOLEAN },
+   { key::kAdsSettingForIntrusiveAdsSites,
+     prefs::kManagedDefaultAdsSetting,
+     base::Value::Type::INTEGER },
+--- a/components/policy/resources/templates/policies.yaml
++++ b/components/policy/resources/templates/policies.yaml
+@@ -1495,6 +1495,12 @@
+   1494: ManagedClientCertificateForBrowserConfig
+   1495: ManagedClientCertificateForUserConfig
+   1496: GeminiEnterpriseUrl
++  1497: NadhrThreatProtectionEnabled
++  1498: NadhrThreatProtectionProceedAnywayAllowed
++  1499: NadhrThreatProtectionAllowlistDomains
++  1500: NadhrBrowserLayout
++  1501: NadhrPerformanceMode
++  1502: NadhrSkipOnboarding
+ 
+ atomic_groups:
+   1: Homepage

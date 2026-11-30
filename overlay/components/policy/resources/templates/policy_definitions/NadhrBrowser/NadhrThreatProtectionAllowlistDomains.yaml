@@ -1,0 +1,20 @@
+caption: Domains never blocked by Nadhr dangerous-site warnings
+desc: |-
+  Sites on these domains, and their subdomains, never show a dangerous-site warning, even when they are on a threat list. Use it for internal sites wrongly listed by a provider.
+example_value:
+- example.com
+- intranet.example.org
+features:
+  dynamic_refresh: true
+  per_profile: true
+owners:
+- file://components/policy/OWNERS
+schema:
+  items:
+    type: string
+  type: array
+supported_on:
+- chrome.*:158-
+tags:
+- system-security
+type: list

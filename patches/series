@@ -14,3 +14,4 @@ nadhr/onboarding/onboarding.patch
 nadhr/newtab/newtab.patch
 nadhr/performance/adaptive-resource-engine.patch
 nadhr/threat_protection/navigation-check.patch
+nadhr/policy/nadhr-policies.patch

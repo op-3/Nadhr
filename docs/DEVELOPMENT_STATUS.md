@@ -78,7 +78,8 @@ list, and WebUI pages rendered in a real browser with a fake backend.
 | Adaptive Resource Engine (Adaptive default, Ultra Lightweight, Balanced, Performance) | 2. patch-validated | Drives Chromium's Memory Saver, Energy Saver and tab freezing; every discard protection unchanged; default mode applied on first run; managed prefs never written. Timing values are proposals, not yet benchmarked. |
 | Performance Center (chrome://nadhr-performance) | 2. patch-validated; front end rendered 4/4 (en/ar, live and managed) | Task-manager data only while the page is open |
 | Threat protection in the browser: NTPL matcher (C++ port of listformat.py), list store, navigation check, warning page (en/ar) | 2. patch-validated | Reads lists installed by the signed-update client (same layout as threat_intel/client.py). Policy prefs: enabled, allowlist, proceed allowed (policy definitions pending). In-browser TUF updater not written yet. Matcher parity with the Python reference to be tested in the integration build. |
-| Screenshot, Nadhr enterprise policy definitions, in-browser TUF updater, Focus auto-hide, Linux/macOS packaging | not started in this phase (designs in IMPLEMENTATION_PLAN.md) | |
+| Nadhr enterprise policies: NadhrThreatProtectionEnabled, ...ProceedAnywayAllowed, ...AllowlistDomains, NadhrBrowserLayout, NadhrPerformanceMode, NadhrSkipOnboarding | 2. patch-validated; loaded by Chromium's own policy template loader with all 1,435 upstream policies (ids 1497-1502) | NadhrBrowserLayout locks the preset; the individual Chromium prefs it sets (vertical tabs, bookmark bar) keep their own policies |
+| Screenshot, in-browser TUF updater, Focus auto-hide, Linux/macOS packaging | not started in this phase (designs in IMPLEMENTATION_PLAN.md) | |
 
 ## In progress
 

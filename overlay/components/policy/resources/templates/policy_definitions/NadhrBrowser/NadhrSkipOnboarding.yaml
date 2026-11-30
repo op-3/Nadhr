@@ -1,0 +1,23 @@
+caption: Skip Nadhr first-run setup
+desc: |-
+  Setting the policy to Enabled skips the first-run setup page (language, layout, theme, search, privacy and performance choices). Settings are then taken from other policies and defaults.
+
+  Setting the policy to Disabled or leaving it unset shows the setup on first use of each profile.
+default: false
+example_value: true
+features:
+  dynamic_refresh: true
+  per_profile: true
+items:
+- caption: Skip first-run setup
+  value: true
+- caption: Show first-run setup
+  value: false
+owners:
+- file://components/policy/OWNERS
+schema:
+  type: boolean
+supported_on:
+- chrome.*:158-
+tags: []
+type: main

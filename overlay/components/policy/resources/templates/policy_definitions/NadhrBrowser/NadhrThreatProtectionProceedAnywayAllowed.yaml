@@ -1,0 +1,24 @@
+caption: Allow continuing past Nadhr dangerous-site warnings
+desc: |-
+  Setting the policy to Enabled or leaving it unset lets users open a site after its dangerous-site warning, for the rest of the browsing session.
+
+  Setting the policy to Disabled removes that option: the warning page only offers going back.
+default: true
+example_value: false
+features:
+  dynamic_refresh: true
+  per_profile: true
+items:
+- caption: Allow continuing to the site
+  value: true
+- caption: Do not allow continuing to the site
+  value: false
+owners:
+- file://components/policy/OWNERS
+schema:
+  type: boolean
+supported_on:
+- chrome.*:158-
+tags:
+- system-security
+type: main

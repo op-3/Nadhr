@@ -1,0 +1,32 @@
+caption: Nadhr browser layout
+default: null
+desc: |-
+  Sets the browser layout and prevents users from changing it.
+
+  If this policy is unset, users choose the layout in Settings and during first-run setup.
+example_value: 0
+features:
+  dynamic_refresh: true
+  per_profile: true
+items:
+- caption: Classic (tabs across the top)
+  name: Classic
+  value: 0
+- caption: Modern (vertical tab sidebar)
+  name: Modern
+  value: 1
+- caption: Focus (minimal controls)
+  name: Focus
+  value: 2
+owners:
+- file://components/policy/OWNERS
+schema:
+  enum:
+  - 0
+  - 1
+  - 2
+  type: integer
+supported_on:
+- chrome.*:158-
+tags: []
+type: int-enum

@@ -1,0 +1,38 @@
+caption: Nadhr performance mode
+default: null
+desc: |-
+  Sets the Adaptive Resource Engine mode for the whole browser and prevents users from changing it. In every mode, tabs that play audio, use the camera or microphone, or have unsaved form input are never put to sleep.
+
+  The Memory Saver and Energy Saver policies keep their effect on the settings they control.
+
+  If this policy is unset, users choose the mode in the Performance Center and during first-run setup.
+example_value: 0
+features:
+  dynamic_refresh: true
+  per_profile: false
+items:
+- caption: Adaptive
+  name: Adaptive
+  value: 0
+- caption: Ultra Lightweight
+  name: UltraLightweight
+  value: 1
+- caption: Balanced
+  name: Balanced
+  value: 2
+- caption: Performance
+  name: Performance
+  value: 3
+owners:
+- file://components/policy/OWNERS
+schema:
+  enum:
+  - 0
+  - 1
+  - 2
+  - 3
+  type: integer
+supported_on:
+- chrome.*:158-
+tags: []
+type: int-enum
