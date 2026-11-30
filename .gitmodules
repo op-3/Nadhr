@@ -1,3 +1,6 @@
 [submodule "upstream/ungoogled-chromium-windows"]
 	path = upstream/ungoogled-chromium-windows
 	url = https://github.com/ungoogled-software/ungoogled-chromium-windows.git
+[submodule "upstream/ungoogled-chromium-portablelinux"]
+	path = upstream/ungoogled-chromium-portablelinux
+	url = https://github.com/ungoogled-software/ungoogled-chromium-portablelinux

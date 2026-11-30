@@ -21,9 +21,11 @@ import gitiles
 ROOT = Path(__file__).resolve().parent.parent
 UC_WIN = ROOT / 'upstream' / 'ungoogled-chromium-windows'
 UC = UC_WIN / 'ungoogled-chromium'
+UC_LINUX = ROOT / 'upstream' / 'ungoogled-chromium-portablelinux'
 
 LAYERS = {
     'windows': [UC / 'patches', UC_WIN / 'patches', ROOT / 'patches'],
+    'linux': [UC_LINUX / 'ungoogled-chromium' / 'patches', UC_LINUX / 'patches', ROOT / 'patches'],
 }
 
 

@@ -31,7 +31,9 @@ jobs:
       - name: Name substitution keeps every translation (real Chromium strings)
         run: python devutils/verify_name_substitution.py
       - name: Nadhr patches apply to the pinned Chromium release
-        run: python devutils/validate_patches.py --platform windows --remote
+        run: |
+          python devutils/validate_patches.py --platform windows --remote
+          python devutils/validate_patches.py --platform linux --remote
 
   threat-intel:
     runs-on: ubuntu-latest
