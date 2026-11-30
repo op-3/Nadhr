@@ -28,6 +28,16 @@ jobs:
           git diff --exit-code .github/workflows/
       - name: Nadhr strings are generated and resolve in every language (GRIT)
         run: python devutils/generate_strings.py --check
+      - name: WebUI resource list is up to date
+        run: python devutils/generate_webui_grd.py --check
+      - name: Nadhr WebUI pages render in a real browser (English and Arabic)
+        run: python devutils/test_webui.py --out webui-screenshots
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: webui-screenshots
+          path: webui-screenshots
+          retention-days: 7
       - name: Name substitution keeps every translation (real Chromium strings)
         run: python devutils/verify_name_substitution.py
       - name: Nadhr patches apply to the pinned Chromium release

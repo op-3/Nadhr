@@ -1,6 +1,7 @@
 # Nadhr: build Nadhr's own UI strings (chrome/app/nadhr_strings.grd, generated
 # from resources/strings/nadhr_strings.json) into every locale pak, and reserve
-# resource ids for the strings and Nadhr's WebUI pages.
+# resource ids for them and for Nadhr's WebUI resources
+# (chrome/browser/resources/nadhr/nadhr_webui_resources.grd).
 
 --- a/chrome/app/BUILD.gn
 +++ b/chrome/app/BUILD.gn
@@ -38,7 +39,7 @@
        "//components/omnibox/resources:omnibox_pedal_synonyms",
 --- a/tools/gritsettings/resource_ids.spec
 +++ b/tools/gritsettings/resource_ids.spec
-@@ -1803,6 +1803,24 @@
+@@ -1803,6 +1803,16 @@
      "includes": [10140],
    },
  
@@ -47,17 +48,9 @@
 +    "META": {"sizes": {"messages": [500],}},
 +    "messages": [10160],
 +  },
-+  "<(SHARED_INTERMEDIATE_DIR)/chrome/browser/resources/nadhr/onboarding/resources.grd": {
-+    "META": {"sizes": {"includes": [100]}},
++  "chrome/browser/resources/nadhr/nadhr_webui_resources.grd": {
++    "META": {"sizes": {"includes": [200]}},
 +    "includes": [10180],
-+  },
-+  "<(SHARED_INTERMEDIATE_DIR)/chrome/browser/resources/nadhr/newtab/resources.grd": {
-+    "META": {"sizes": {"includes": [100]}},
-+    "includes": [10200],
-+  },
-+  "<(SHARED_INTERMEDIATE_DIR)/chrome/browser/resources/nadhr/performance/resources.grd": {
-+    "META": {"sizes": {"includes": [100]}},
-+    "includes": [10220],
 +  },
 +
    "<(SHARED_INTERMEDIATE_DIR)/THIS_IS_A_PLACEHOLDER.grd": {

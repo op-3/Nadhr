@@ -6,7 +6,8 @@
     python devutils/patch_workspace.py fetch WORKDIR path/in/src ...
         Writes WORKDIR/a/<path> = pristine file at the pinned tag with every
         earlier patch applied (ungoogled-chromium, the platform layer, and
-        Nadhr patches already in patches/series), and copies it to WORKDIR/b/.
+        Nadhr patches already in patches/series, or only those before
+        --before PATCH when regenerating it), and copies it to WORKDIR/b/.
     (edit WORKDIR/b/... with a script)
     python devutils/patch_workspace.py diff WORKDIR patches/nadhr/area/name.patch "why"
         Writes the unified diff a -> b with a "# why" header.
@@ -25,7 +26,7 @@ import gitiles
 from validate_patches import LAYERS, ROOT, read_series, touched_files
 
 
-def fetch(workdir, paths, platform):
+def fetch(workdir, paths, platform, before=None):
     a, b = workdir / 'a', workdir / 'b'
     with tempfile.TemporaryDirectory(prefix='nadhr-ws-') as tmp:
         tree = Path(tmp)
@@ -38,6 +39,8 @@ def fetch(workdir, paths, platform):
             (tree / rel).write_bytes(data)
         for layer in LAYERS[platform]:
             for rel in read_series(layer):
+                if layer == LAYERS[platform][-1] and rel == before:
+                    break  # regenerating this patch: its base is everything before it
                 hit = touched_files(layer / rel) & set(paths)
                 if not hit:
                     continue
@@ -88,13 +91,16 @@ def main():
     f.add_argument('workdir', type=Path)
     f.add_argument('paths', nargs='+')
     f.add_argument('--platform', default='windows', choices=sorted(LAYERS))
+    f.add_argument('--before', metavar='SERIES_ENTRY',
+                   help='Regenerating an existing patch (e.g. nadhr/layout/x.patch): '
+                        'apply only the Nadhr patches listed before it')
     d = sub.add_parser('diff')
     d.add_argument('workdir', type=Path)
     d.add_argument('patch', type=Path)
     d.add_argument('why')
     args = parser.parse_args()
     if args.cmd == 'fetch':
-        return fetch(args.workdir, args.paths, args.platform)
+        return fetch(args.workdir, args.paths, args.platform, args.before)
     return diff(args.workdir, args.patch, args.why)
 
 
