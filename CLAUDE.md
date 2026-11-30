@@ -85,10 +85,12 @@ and `python -m unittest discover -s utils/tests`.
    builds. Do not run a full build per feature. Designs, checked against the
    158 source: `docs/IMPLEMENTATION_PLAN.md`. Done so far (patch-validated):
    layouts + settings selector, strings pipeline, design system, onboarding,
-   New Tab. Remaining: screenshot (native), Adaptive Resource Engine +
-   Performance Center, threat protection in the browser, Nadhr policies,
-   Focus toolbar auto-hide, Linux build/packaging, macOS (high risk),
-   smoke tests for every module, then the integration build.
+   New Tab, Adaptive Resource Engine + Performance Center, threat protection
+   (matcher, store, throttle, warning page), Nadhr policies. Remaining:
+   screenshot (native), in-browser TUF updater for threat lists, Focus
+   toolbar auto-hide, Linux build/packaging, macOS (high risk), smoke tests
+   for every module, then the integration build. Status table:
+   DEVELOPMENT_STATUS.md "Coordinated development phase".
    Tools for this phase:
    - `devutils/patch_workspace.py fetch|diff` writes a patch against the file
      with all earlier layers applied (`--before` when regenerating one).
@@ -99,7 +101,11 @@ and `python -m unittest discover -s utils/tests`.
      generated grd (`devutils/generate_webui_grd.py`); test them with
      `python devutils/test_webui.py` (headless Edge, fake backend, en/ar).
    - Before committing: `validate_patches.py --remote` (and `--platform
-     linux`), `check_gn_labels.py`, `check_includes.py`.
+     linux`), `check_gn_labels.py`, `check_includes.py`, `check_policies.py`.
+   - New C++ that depends on chrome/browser internals is compiled inside the
+     existing target (absolute `//` source paths in its BUILD.gn) rather than
+     a new target, to avoid GN dependency cycles. Avoid unsafe buffer code
+     (`-Wunsafe-buffer-usage`): spans, no memcmp/reinterpret_cast.
    - Watch for `-Werror` traps: variables/functions left unused by a patch
      (use `[[maybe_unused]]`), APIs removed upstream (e.g. base::Contains).
 
