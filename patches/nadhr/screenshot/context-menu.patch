@@ -1,0 +1,174 @@
+# Nadhr: Take Screenshot submenu in the page context menu (Select Region, Select
+# Element, Save Visible, Save Full Page); implementation in
+# overlay/chrome/browser/nadhr/screenshot. Disabled by the DisableScreenshots
+# policy.
+
+--- a/chrome/app/chrome_command_ids.h
++++ b/chrome/app/chrome_command_ids.h
+@@ -279,6 +279,12 @@
+ #define IDC_RECENT_TABS_SEE_DEVICE_TABS  40298
+ #define IDC_SHOW_AI_MODE_OMNIBOX_BUTTON 40299
+ #define IDC_CONTENT_CONTEXT_INSPECTELEMENT_WITH_DEVTOOLS 40301
++// Nadhr: page context menu "Take Screenshot" submenu.
++#define IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT 52420
++#define IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_REGION 52421
++#define IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_ELEMENT 52422
++#define IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_VISIBLE 52423
++#define IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_FULL_PAGE 52424
+ #define IDC_REPORT_UNSAFE_SITE 40302
+ #define IDC_SHOW_READING_MODE_KEYBOARD 40303
+ #define IDC_SHOW_TABS_FROM_OTHER_DEVICES_SIDE_PANEL 40304
+--- a/chrome/browser/renderer_context_menu/BUILD.gn
++++ b/chrome/browser/renderer_context_menu/BUILD.gn
+@@ -78,6 +78,7 @@
+   sources = [ "context_menu_content_type_factory.cc" ]
+ 
+   deps = [
++    "//chrome/app:nadhr_strings",
+     ":renderer_context_menu",
+     "//base",
+     "//base:i18n",
+@@ -328,6 +329,8 @@
+     testonly = true
+ 
+     sources = [
++    "//chrome/browser/nadhr/screenshot/screenshot.cc",
++    "//chrome/browser/nadhr/screenshot/screenshot.h",
+       "context_menu_content_type_read_anything_unittest.cc",
+       "context_menu_content_type_unittest.cc",
+       "render_view_context_menu_unittest.cc",
+--- a/chrome/browser/renderer_context_menu/render_view_context_menu.cc
++++ b/chrome/browser/renderer_context_menu/render_view_context_menu.cc
+@@ -3,6 +3,9 @@
+ // found in the LICENSE file.
+ 
+ #include "chrome/browser/renderer_context_menu/render_view_context_menu.h"
++
++#include "chrome/browser/nadhr/screenshot/screenshot.h"
++#include "chrome/grit/nadhr_strings.h"
+ 
+ #include <stddef.h>
+ 
+@@ -687,13 +690,18 @@
+        {IDC_CONTENT_CONTEXT_CONTEXTUAL_TASKS_SUBMENU, 171},
+        {IDC_CONTENT_CONTEXT_GLIC_SMART_SUGGESTION, 172},
+        {IDC_CONTENT_CONTEXT_INDIGO, 173},
++       {IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT, 174},
++       {IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_REGION, 175},
++       {IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_ELEMENT, 176},
++       {IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_VISIBLE, 177},
++       {IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_FULL_PAGE, 178},
+        // To add new items:
+        //   - Add one more line above this comment block, using the UMA value
+        //     from the line below this comment block.
+        //   - Increment the UMA value in that latter line.
+        //   - Add the new item to the RenderViewContextMenuItem enum in
+        //     tools/metrics/histograms/metadata/ui/enums.xml.
+-       {kUmaMaxValueKey, 174}});
++       {kUmaMaxValueKey, 179}});
+   // LINT.ThenChange(//tools/metrics/histograms/metadata/ui/enums.xml:RenderViewContextMenuItem)
+ 
+   // LINT.IfChange(ContextMenuOptionDesktop)
+@@ -1135,6 +1143,7 @@
+       protocol_handler_registry_(
+           ProtocolHandlerRegistryFactory::GetForBrowserContext(GetProfile())),
+       inspect_submenu_model_(this),
++      nadhr_screenshot_submenu_model_(this),
+       contextual_tasks_submenu_model_(this),
+       video_frame_submenu_model_(this),
+       accessibility_labels_submenu_model_(this),
+@@ -2638,6 +2647,7 @@
+     menu_model_.AddItemWithStringId(IDC_SAVE_PAGE,
+                                     IDS_CONTENT_CONTEXT_SAVEPAGEAS);
+     menu_model_.AddItemWithStringId(IDC_PRINT, IDS_CONTENT_CONTEXT_PRINT);
++    AppendNadhrScreenshotItem();
+ 
+     AppendLiveCaptionItem();
+     menu_model_.AddSeparator(ui::NORMAL_SEPARATOR);
+@@ -2707,6 +2717,7 @@
+   menu_model_.AddItemWithStringId(IDC_SAVE_PAGE,
+                                   IDS_CONTENT_CONTEXT_SAVEPAGEAS);
+   menu_model_.AddItemWithStringId(IDC_PRINT, IDS_CONTENT_CONTEXT_PRINT);
++  AppendNadhrScreenshotItem();
+   AppendLiveCaptionItem();
+   AppendMediaRouterItem();
+ 
+@@ -2837,6 +2848,23 @@
+     observers_.AddObserver(link_to_text_menu_observer_.get());
+     link_to_text_menu_observer_->InitMenu(params_);
+   }
++}
++
++void RenderViewContextMenu::AppendNadhrScreenshotItem() {
++  if (!embedder_web_contents_) {
++    return;
++  }
++  nadhr_screenshot_submenu_model_.AddItemWithStringId(
++      IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_REGION, IDS_NADHR_SCREENSHOT_REGION);
++  nadhr_screenshot_submenu_model_.AddItemWithStringId(
++      IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_ELEMENT, IDS_NADHR_SCREENSHOT_ELEMENT);
++  nadhr_screenshot_submenu_model_.AddItemWithStringId(
++      IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_VISIBLE, IDS_NADHR_SCREENSHOT_VISIBLE);
++  nadhr_screenshot_submenu_model_.AddItemWithStringId(
++      IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_FULL_PAGE, IDS_NADHR_SCREENSHOT_FULL_PAGE);
++  menu_model_.AddSubMenuWithStringId(IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT,
++                                     IDS_NADHR_TAKE_SCREENSHOT,
++                                     &nadhr_screenshot_submenu_model_);
+ }
+ 
+ void RenderViewContextMenu::AppendPrintItem() {
+@@ -3572,6 +3600,15 @@
+       enterprise_isolated_mode::IsolatedModeReplacesIncognito(GetProfile());
+ 
+   switch (id) {
++    case IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT:
++    case IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_REGION:
++    case IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_ELEMENT:
++    case IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_VISIBLE:
++    case IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_FULL_PAGE:
++      // The DisableScreenshots policy turns the feature off.
++      return embedder_web_contents_ &&
++             !GetProfile()->GetPrefs()->GetBoolean(prefs::kDisableScreenshots);
++
+     case IDC_BACK:
+       return embedder_web_contents_->GetController().CanGoBack();
+ 
+@@ -3939,6 +3976,19 @@
+   }
+ 
+   switch (id) {
++    case IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_REGION:
++      nadhr::screenshot::Start(embedder_web_contents_, nadhr::screenshot::Mode::kRegion);
++      break;
++    case IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_ELEMENT:
++      nadhr::screenshot::Start(embedder_web_contents_, nadhr::screenshot::Mode::kElement);
++      break;
++    case IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_VISIBLE:
++      nadhr::screenshot::Start(embedder_web_contents_, nadhr::screenshot::Mode::kVisible);
++      break;
++    case IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_FULL_PAGE:
++      nadhr::screenshot::Start(embedder_web_contents_, nadhr::screenshot::Mode::kFullPage);
++      break;
++
+     case IDC_CONTENT_CONTEXT_OPENLINKNEWTAB: {
+       WindowOpenDisposition new_tab_disposition =
+           WindowOpenDisposition::kNewBackgroundTab;
+--- a/chrome/browser/renderer_context_menu/render_view_context_menu.h
++++ b/chrome/browser/renderer_context_menu/render_view_context_menu.h
+@@ -355,6 +355,7 @@
+   void AppendCopyItem();
+   void AppendLinkToTextItems();
+   void AppendPrintItem();
++  void AppendNadhrScreenshotItem();
+   void AppendPartialTranslateItem();
+   void AppendTranslateItem();
+   void AppendTranslateOrPartialTranslateItem();
+@@ -577,6 +578,8 @@
+ 
+   // Inspect sub-menu handling.
+   ui::SimpleMenuModel inspect_submenu_model_;
++  // Nadhr: "Take Screenshot" submenu.
++  ui::SimpleMenuModel nadhr_screenshot_submenu_model_;
+ 
+   // Contextual tasks sub-menu handling.
+   ui::SimpleMenuModel contextual_tasks_submenu_model_;

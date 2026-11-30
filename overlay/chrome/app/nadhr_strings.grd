@@ -423,6 +423,30 @@
       <message name="IDS_NADHR_THREAT_HIDE_DETAILS" desc="Warning page button: hide details.">
         Hide details
       </message>
+      <message name="IDS_NADHR_TAKE_SCREENSHOT" desc="Page context menu: submenu to take a screenshot of the page.">
+        Take Screenshot
+      </message>
+      <message name="IDS_NADHR_SCREENSHOT_REGION" desc="Screenshot submenu: drag to select a rectangle of the page.">
+        Select Region
+      </message>
+      <message name="IDS_NADHR_SCREENSHOT_ELEMENT" desc="Screenshot submenu: click a part of the page (an element) to capture it.">
+        Select Element
+      </message>
+      <message name="IDS_NADHR_SCREENSHOT_VISIBLE" desc="Screenshot submenu: capture what is visible on screen.">
+        Save Visible
+      </message>
+      <message name="IDS_NADHR_SCREENSHOT_FULL_PAGE" desc="Screenshot submenu: capture the whole page, including parts scrolled out of view.">
+        Save Full Page
+      </message>
+      <message name="IDS_NADHR_SCREENSHOT_PREVIEW_TITLE" desc="Title of the screenshot preview dialog.">
+        Screenshot
+      </message>
+      <message name="IDS_NADHR_SCREENSHOT_DOWNLOAD" desc="Screenshot preview button: save the image as a PNG file.">
+        Download PNG
+      </message>
+      <message name="IDS_NADHR_SCREENSHOT_COPY" desc="Screenshot preview button: copy the image to the clipboard.">
+        Copy
+      </message>
     </messages>
   </release>
 </grit>

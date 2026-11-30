@@ -26,6 +26,10 @@ GENERATED = (re.compile(r'(^|/)grit/'), re.compile(r'\.mojom[-a-z]*\.h$'),
              re.compile(r'buildflags\.h$'), re.compile(r'_jni\.h$'),
              re.compile(r'\.pb\.h$'))
 
+# Separate repositories pulled in by DEPS: not visible in chromium/src gitiles.
+EXTERNAL = ('third_party/skia/', 'v8/', 'third_party/webrtc/', 'third_party/boringssl/src/',
+            'third_party/angle/', 'third_party/dawn/', 'third_party/devtools-frontend/src/')
+
 
 def patch_created_and_includes():
     created, includes = set(), set()
@@ -52,12 +56,15 @@ def main():
             for m in INCLUDE.finditer(path.read_text(encoding='utf-8')):
                 includes.add((m.group(1), str(path.relative_to(ROOT))))
     listings = {}
-    missing = generated = 0
+    missing = generated = external = 0
     for header, where in sorted(includes):
         if (OVERLAY / header).is_file() or header in created:
             continue
         if any(p.search(header) for p in GENERATED):
             generated += 1
+            continue
+        if header.startswith(EXTERNAL):
+            external += 1
             continue
         directory, name = header.rsplit('/', 1) if '/' in header else ('', header)
         if directory not in listings:
@@ -65,7 +72,8 @@ def main():
         if name not in listings[directory]:
             print(f'MISSING  {header}  (included from {where})')
             missing += 1
-    print(f'{len(includes)} includes checked, {generated} generated, {missing} missing')
+    print(f'{len(includes)} includes checked, {generated} generated, '
+          f'{external} in DEPS repositories (not checked), {missing} missing')
     return 1 if missing else 0
 
 

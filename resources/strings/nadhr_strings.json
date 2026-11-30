@@ -944,5 +944,45 @@
     "desc": "Warning page button: hide details.",
     "en": "Hide details",
     "ar": "إخفاء التفاصيل"
+  },
+  "IDS_NADHR_TAKE_SCREENSHOT": {
+    "desc": "Page context menu: submenu to take a screenshot of the page.",
+    "en": "Take Screenshot",
+    "ar": "التقاط لقطة شاشة"
+  },
+  "IDS_NADHR_SCREENSHOT_REGION": {
+    "desc": "Screenshot submenu: drag to select a rectangle of the page.",
+    "en": "Select Region",
+    "ar": "تحديد منطقة"
+  },
+  "IDS_NADHR_SCREENSHOT_ELEMENT": {
+    "desc": "Screenshot submenu: click a part of the page (an element) to capture it.",
+    "en": "Select Element",
+    "ar": "تحديد عنصر"
+  },
+  "IDS_NADHR_SCREENSHOT_VISIBLE": {
+    "desc": "Screenshot submenu: capture what is visible on screen.",
+    "en": "Save Visible",
+    "ar": "حفظ الجزء الظاهر"
+  },
+  "IDS_NADHR_SCREENSHOT_FULL_PAGE": {
+    "desc": "Screenshot submenu: capture the whole page, including parts scrolled out of view.",
+    "en": "Save Full Page",
+    "ar": "حفظ الصفحة كاملة"
+  },
+  "IDS_NADHR_SCREENSHOT_PREVIEW_TITLE": {
+    "desc": "Title of the screenshot preview dialog.",
+    "en": "Screenshot",
+    "ar": "لقطة الشاشة"
+  },
+  "IDS_NADHR_SCREENSHOT_DOWNLOAD": {
+    "desc": "Screenshot preview button: save the image as a PNG file.",
+    "en": "Download PNG",
+    "ar": "تنزيل PNG"
+  },
+  "IDS_NADHR_SCREENSHOT_COPY": {
+    "desc": "Screenshot preview button: copy the image to the clipboard.",
+    "en": "Copy",
+    "ar": "نسخ"
   }
 }
