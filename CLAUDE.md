@@ -93,7 +93,8 @@ and `python -m unittest discover -s utils/tests`.
    DEVELOPMENT_STATUS.md "Coordinated development phase".
    **Status 2026-11-30:** implementation complete except macOS (deferred by
    the owner; platforms/macos/README.md). Comprehensive Windows build
-   46422061927 (1df48b0) started; Linux build (build-linux.yml) follows it.
+   46430728840 (5df1bff) running (46422061927 failed at gn gen: concurrent_links
+   with ThinLTO, fixed); Linux build (build-linux.yml) follows it.
    Fix compile errors with an incremental dev build: once dev seed
    46390086493 finishes, `gh workflow run build-dev.yml --ref main` resyncs
    its tree to the current patches and recompiles only what changed. After
