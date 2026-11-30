@@ -69,7 +69,149 @@ settings already offers Light/Dark/System and accent via `kUserColor`).
 - `devutils/smoke_test.py` is Windows-only; Linux needs `xvfb-run` and
   `/etc/nadhr/policies/managed/*.json`.
 
-## Pending research (to be filled in)
+## Screenshot (native)
 
-First-run onboarding, New Tab, settings WebUI; screenshot tool; Adaptive
-Resource Engine; in-browser threat protection.
+Chosen over a component extension: an extension needs `debugger` (shows the
+"started debugging" infobar, too much privilege), runs its picker in the page
+DOM (breakable by pages, absent on chrome:// and PDF), and is rate-limited for
+full-page stitching. Native code adds nothing to the renderer.
+
+- `chrome/browser/image_editor/screenshot_flow.{h,cc}` exists at 158 (layer over
+  the contents view, browser-side event capture, Escape, `ui::GrabViewSnapshot`),
+  but has no element mode. Nadhr forks it (BSD) into
+  `overlay/chrome/browser/nadhr/screenshot/`: `screenshot_controller`
+  (WebContentsUserData), `selection_overlay` (rectangle + element highlight),
+  `screenshot_devtools_client` (browser-side `DevToolsAgentHostClient`, untrusted,
+  no file access: `DOM.getNodeForLocation` + `DOM.getBoxModel` for elements,
+  `Page.captureScreenshot{captureBeyondViewport}` for full page; no infobar),
+  `screenshot_toolbar_view`, `screenshot_output` (`ui::ScopedClipboardWriter::WriteImage`,
+  PNG via `gfx::PNGCodec` on the thread pool into the download directory; not a
+  data: URL, which caps at 2 MiB).
+- Patch: `IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT` in `chrome_command_ids.h`;
+  `render_view_context_menu.cc`: `kGeneralMap` entry (mandatory, else NOTREACHED),
+  item after `IDC_PRINT` in both `AppendPageItems` branches, enabled unless
+  `prefs::kDisableScreenshots`, `ExecuteCommand` starts the controller.
+- Limits: full page briefly resizes the emulated viewport; cross-site iframes
+  select as a whole; protected video captures black.
+
+## Threat protection (in-browser)
+
+ungoogled builds with `safe_browsing_mode=0`: no Safe Browsing throttles, but
+`components/security_interstitials/{core,content}` stay compiled.
+
+- Throttle: `content::NavigationThrottle(NavigationThrottleRegistry&)`,
+  `static MaybeCreateAndAdd(registry)` called in
+  `chrome/browser/chrome_content_browser_client_navigation_throttles.cc` after
+  `LookalikeUrlNavigationThrottle::MaybeCreateAndAdd`. Synchronous lookup in
+  `WillStartRequest`/`WillRedirectRequest`; main frame:
+  `SecurityInterstitialTabHelper::AssociateBlockingPage` + `{CANCEL,
+  ERR_BLOCKED_BY_CLIENT, html}` (template: `insecure_form_navigation_throttle.cc`);
+  subframe: `BLOCK_REQUEST`; store not loaded yet: proceed (documented).
+- Page: subclass `SecurityInterstitialPage`, `interstitial_large.html` with
+  `type=SAFEBROWSING` styling, own `IDS_NADHR_THREAT_*` strings (never Google's
+  Safe Browsing strings), CC BY attribution escaped into `explanationParagraph`,
+  `CommandReceived` enforces the proceed-disabled policy in C++. Controller
+  client modelled on `LookalikeUrlControllerClient` (session allowlist + reload).
+- Updates: minimal C++ TUF client for exactly what `threat_intel/repository.py`
+  produces; Ed25519 via `crypto/sign.h` (`crypto::sign::Verify(ED25519, ...)`,
+  `crypto::keypair::PublicKey::FromEd25519PublicKey`), own OLPC canonical JSON
+  encoder, `base::JSONReader::ReadDict`, `network::SimpleURLLoader` with the
+  browser-wide factory, local-file mirrors via thread-pool reads, 4-6 h timer
+  with jitter, keep last good lists on any failure.
+- Files: `components/nadhr/threat_protection/` (`:core` host_list,
+  canonical_json, tuf_client; `:browser` store + updater; `:content` throttle,
+  page, client) and a `ChromeBrowserMainExtraParts`.
+- Policies (ids from 1497, after `1496: GeminiEnterpriseUrl`):
+  `NadhrThreatProtectionEnabled`, `...ProceedAnywayDisabled`,
+  `...AllowlistDomains`, `...UpdateUrl`, `...UpdatesEnabled`; YAML in
+  `policy_definitions/NadhrThreatProtection/`, mapping in `kSimplePolicyMap`.
+
+## Shared: Nadhr prefs
+
+One module, `overlay/chrome/browser/nadhr/nadhr_prefs.{h,cc}`, registers every
+Nadhr profile pref (`nadhr.layout`, `nadhr.onboarding.completed`,
+`nadhr.onboarding.last_step`, `nadhr.performance_mode`, threat-protection prefs)
+and local-state pref; `browser_prefs.cc` calls it once per registry.
+
+## Onboarding, New Tab, settings (WebUI)
+
+Upstream facts: ungoogled's `first-run-page.patch` adds chrome://ungoogled-first-run
+as a first-run "distribution tab" (would pre-empt ours); `0008-restore-classic-ntp.patch`
+makes `NewTabURLDetails::ForProfile` always return a local NTP; first-run
+auto-import is already removed. Hosts `welcome`/`welcome-win10` are dropped by
+`IsWelcomePageUrl`, so never use them.
+
+- New WebUI template: chrome://management (Lit + `chrome.send`):
+  `DefaultWebUIConfig` registered in `RegisterChromeWebUIConfigs()`
+  (`chrome_web_ui_configs.cc`, target `chrome/browser/ui/webui:configs`),
+  `webui::SetupWebUIDataSource` (standard CSP, Trusted Types),
+  `build_webui` resources, pak in `chrome/chrome_paks.gni`, ids in
+  `tools/gritsettings/resource_ids.spec`.
+- chrome://nadhr-welcome (onboarding): handler with one typed method per
+  setting (never arbitrary pref names). Reuses `settings::ImportDataHandler`
+  and `settings::DefaultBrowserHandler` (hide the step when policy disables
+  it: `SetAsDefaultBrowser` CHECKs). Language: local state
+  `language::prefs::kApplicationLocale`, applies after relaunch
+  (`chrome::AttemptRestart()`), offered on the Ready step. Search:
+  `TemplateURLService::SetUserSelectedDefaultSearchProvider*` (policy wins
+  automatically). Theme: `ThemeService::SetBrowserColorScheme`/`SetUserColor`.
+- Shown when `nadhr.onboarding.completed` is false: patch
+  `StartupBrowserCreatorImpl::DetermineStartupTabs` right after
+  `GetDistributionFirstRunTabs` (per profile, survives early close; incognito,
+  guest, crash recovery and command-line URLs never reach it). Remove ungoogled's
+  `AddFirstRunTabs` line in `chrome_browser_main.cc`; make
+  `first_run_service.cc ShouldOpenFirstRun()` false (no sign-in window).
+- chrome://nadhr-newtab: patch `NewTabURLDetails::ForProfile` to return it
+  and add it to `search::IsNTPURL()`; policy and extension NTP overrides keep
+  precedence; the omnibox still shows chrome://newtab. Template:
+  chrome://new-tab-page-third-party (most-visited tiles via
+  `cr_components/most_visited`).
+- Settings: allowlist Nadhr prefs in `PrefsUtil::GetAllowlistedKeys()`.
+
+## Adaptive Resource Engine
+
+Reuses Chromium's engine; every discard protection (`DiscardEligibilityPolicy`:
+visible, audible, capturing, forms, user edits, pinned, PDF, DevTools,
+notifications...) stays on in all modes, as does urgent discarding.
+
+- Stock local-state prefs (`performance_manager::user_tuning::prefs`):
+  `kMemorySaverModeState` (0 off, 2 on), `kMemorySaverModeAggressiveness`
+  (0/1/2 = 6 h/4 h/2 h, hard-coded in `MemorySaverModePolicy::GetTimeBeforeDiscardForCurrentMode`),
+  `kBatterySaverModeState` (0 off, 1 below 20%, 2 on battery, 3 always),
+  `kTabFreezingEnabled`. Applied live by `UserPerformanceTuningManager`.
+  Enterprise policies already exist (`HighEfficiencyModeEnabled`,
+  `MemorySaverModeSavings`, `BatterySaverModeAvailability`, ...): Nadhr skips
+  writing any pref that `IsManaged()`.
+- `nadhr.performance_mode` (local state): 0 Adaptive (default), 1 Ultra
+  Lightweight, 2 Balanced, 3 Performance. Browser-wide
+  `nadhr::PerformanceModeManager` created and started in
+  `ChromeBrowserMainExtraPartsPerformanceManager` after the tuning manager.
+
+| | Memory Saver | discard after | Energy Saver | freezing | restore max tabs |
+|---|---|---|---|---|---|
+| Performance | off | - | below threshold | off | 20 |
+| Balanced | on, medium | 4 h | below threshold | on | 20 |
+| Ultra Lightweight | on, aggressive | 30 min override | on battery | on | 4 |
+| Adaptive | by tier | by tier | by tier | on | by tier |
+
+  Adaptive tiers: total RAM <= 4 GB -> Ultra; <= 8 GB -> aggressive, 1 h, restore
+  8; else Balanced. On battery: one tier more aggressive. Available RAM < 15% on
+  2+ samples (poll `base::SysInfo` every 30-60 s): 15 min override and one
+  `PageDiscardingHelper::DiscardAPage(PROACTIVE)` per sample (eligible pages
+  only); relax after 5 min without pressure. All numbers are proposals until
+  benchmarked.
+- Patches: `memory_saver_mode_policy.{h,cc}` add
+  `SetTimeBeforeDiscardOverride(std::optional<base::TimeDelta>)`;
+  `background_tab_loading_policy.{h,cc}` production setter for max tabs;
+  `chrome_browser_main_extra_parts_performance_manager.{h,cc}` own/start the
+  manager; pref registration; settings mode selector (`performance_page`,
+  base the patch on the post-ungoogled file).
+- Not runtime-switchable (renderer feature flags): intensive wake-up
+  throttling (on by default; leave on).
+- Open: discarding a tab with an in-progress download (no discard reason
+  exists for it) must be tested.
+- Performance Center: chrome://nadhr-performance; per-tab/extension/process
+  CPU and memory from a `task_manager::TaskManagerInterface` observer, only
+  while the page is open; sleeping state and reasons following
+  `DiscardsDetailsProviderImpl` (`TabLifecycleUnitExternal`); controls: discard
+  now, keep awake (discard exceptions), mode.
