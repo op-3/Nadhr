@@ -1,12 +1,12 @@
 # Development status
 
-Last updated: 2026-11-28. This file lists only what has actually been done and
+Last updated: 2026-11-30. This file lists only what has actually been done and
 verified. It gives no completion percentages.
 
 ## Current stage
 
 **Stage 1: environment and upstream foundation**: first Windows build done
-(run 45891287269, 2026-11-27/28). Next: the uBlock branch build, then Stage 2.
+(run 45891287269, 2026-11-27/28). Built-in uBlock Origin runtime-tested and merged (PR #2, 2026-11-30). Next: Stage 2.
 
 ## Verification levels
 
@@ -24,20 +24,20 @@ Each feature is at exactly one level. It moves up only with recorded evidence.
 | Feature | Level | Where |
 |---|---|---|
 | Product name and company (`BRANDING`) | 4. runtime-tested (Windows): the executable's version resource reads ProductName "Nadhr", CompanyName "The Nadhr Authors" (run 45891287269) | main |
-| Windows install identity (user data dir, ProgIDs, registry, GUIDs) | 3. compiled. The default-profile check runs in the next build; the installer is not yet tested. | main |
+| Windows install identity (user data dir, ProgIDs, registry, GUIDs) | 4. runtime-tested (user data dir only): the default profile is created in `%LOCALAPPDATA%\Nadhr\User Data` and no `Chromium` directory appears (smoke runs 46389317075 on main build 45891287269, and 46389702845). ProgIDs, registry and the installer are not yet tested. | main |
 | Policy namespace (`Software\Policies\Nadhr`, template names) | 3. compiled; policy enforcement not yet tested | main |
 | UI string branding (Nadhr, Arabic نظر), translations preserved | 3. compiled (name substitution ran in the build). The UI text has not yet been seen in a running browser. | main |
-| Launch smoke test (JS, branding, default profile, blocking) | JS and branding checks passed on the real build (run 45891287269). Default-profile and blocking checks first run in branch build 46136614194. | main |
-| Built-in uBlock Origin: bundle, component load, restricted privileges, l10n | 2. patch-validated | PR #2 |
-| uBlock Origin: enterprise managed configuration | 2. patch-validated | PR #2 |
-| uBlock Origin: enterprise off switch (explicit ID block) | 2. patch-validated | PR #2 |
+| Launch smoke test (JS, branding, default profile, blocking, uBlock policies) | 4. working on real builds. The first default-profile check was invalid (headless mode always uses a temporary profile); it now opens a real window. `smoke.yml` re-runs it against an earlier build in minutes. | main |
+| Built-in uBlock Origin: bundle, component load, restricted privileges, l10n | 4. runtime-tested (Windows, build 46136614194, smoke re-run 46389702845): blocks EasyList's `/banner_ads/` while a control request on the same page loads; respects `runtime_blocked_hosts` like an ordinary extension (Chromium exempts component extensions). Localisation not yet seen in the UI. | main |
+| uBlock Origin: enterprise managed configuration | 4. runtime-tested (build 46136614194, smoke re-run 46389702845): `3rdparty` managed storage `toOverwrite.filters` adds a filter that blocks. | main |
+| uBlock Origin: enterprise off switch (explicit ID block) | 4. runtime-tested (build 46136614194, smoke re-run 46389702845): its ID in `ExtensionInstallBlocklist` or `ExtensionSettings` (`blocked`) turns it off; a `*` blocklist entry leaves it on. | main |
 | uBlock Origin `redirect=empty` | no patch needed. Upstream code path read, not runtime-tested. | n/a |
 | Threat protection mirror tooling: NTPL list format, licence-gated providers, PSL and never-block guards, TUF-signed static repository, reference client | 1. implemented and tested (20 tests, including tamper, rollback, freeze and foreign-key attacks). Real-data dry run: 130,935 distinct hosts from CERT Polska, DurableNapkin and NetAPI related-phishing (deduplicated), about 1.0 MB. | main (`threat_intel/`) |
 | Threat protection in the browser (list store, navigation check, warning page, C++ TUF updater, policies) | not started. Design in docs/THREAT_PROTECTION.md. | n/a |
-| Default filter lists limited to licence-approved ones | 1. implemented and tested | PR #2 |
+| Default filter lists limited to licence-approved ones | 3. compiled (9 lists default-eligible, 38 off in build 46136614194) | main |
 | Global phishing coverage with permitted sources | **inadequate**: the permitted set is mainly Poland-targeted (see THREAT_PROTECTION.md, Limits) | n/a |
 | Windows build pipeline (x64) | 4. working: run 45891287269 passed all 16 stages, packaging (installer + portable zip, 337 MB artifact) and the smoke test. Builds 1 and 2 had failed in stage 1 (clone path bug, fixed in bb201e9). | main |
-| Fast development build workflow (incremental resync, non-official static dev build, -j 4, zstd hand-off, setup skipping) | 2. implemented and tested: 8 resync tests; Windows runner self-test of the tar\|zstd archive (420-character path, identical round trip; run 46138846614). The first dev seed attempt (46138914484) failed in the component-build link; switched to a static link; seed 46168333592 is running. No timings yet. | main |
+| Fast development build workflow (incremental resync, non-official static dev build, -j 4, zstd hand-off, setup skipping) | 3. compiled: seed 46240021941 built the full browser in 6 stages (about 25 h; timings in BUILDING.md). 8 resync tests; the archive self-test (long path, symlink, must use zstd) passes on a runner, but on the real tree tar\|zstd fell back to 7-Zip in every stage (cause now logged). Incremental rebuild not yet measured. | main |
 | Layouts, design system, onboarding, New Tab, screenshot tool, performance engine, updater, Linux, macOS | not started | n/a |
 
 ## Done and verified
@@ -51,30 +51,19 @@ Each feature is at exactly one level. It moves up only with recorded evidence.
 | Windows build driver adapted to the layered patch stack | `platforms/windows/build.py`; full CI build succeeded (run 45891287269) |
 | CI: patch validation workflow, 16-stage Windows build workflow, Dependabot | `.github/`. `validate` passed on GitHub (run 45886591706). |
 | Repository published at https://github.com/op-3/Nadhr. History audited before publishing (no credentials, keys or binaries; commit email set to the GitHub no-reply address). | 2026-11-26 |
-| Launch smoke test script | `devutils/smoke_test.py`. Checked against Microsoft Edge as a control: page and JavaScript check passes, branding check correctly fails. |
+| Launch smoke test (JS, branding, default profile, blocking, uBlock policies) | 4. working on real builds. The first default-profile check was invalid (headless mode always uses a temporary profile); it now opens a real window. `smoke.yml` re-runs it against an earlier build in minutes. | main |
 | UI string branding with translation-safe fingerprint re-keying (English "Nadhr", Arabic "نظر") | `devutils/verify_name_substitution.py`: 81 locales, 68,607 translations, none lost. Negative control fails as expected. |
 | **First Nadhr build, launched** | Run 45891287269 (commit bb201e9): Chromium 158.0.8127.88 with ungoogled-chromium and Nadhr patches compiled in 16 CI stages and packaged. On a fresh Windows runner the packaged browser loaded a page over HTTP and ran JavaScript (PASS), and its executable reports ProductName "Nadhr" (PASS). Evidence: artifact `smoke-test-evidence`. |
 
 ## In progress
 
-- **uBlock Origin integration build (PR #2), run 46136614194:** stage 1
-  passed (2026-11-28). In a real Chromium tree:
-  - uBlock Origin 1.77.2 was downloaded and SHA-256 verified;
-  - the ID `mhmkochafbhohfaebfieaalahinnplkb` was injected;
-  - the licence policy was applied (9 lists default-eligible, 38 off);
-  - all patches applied and GN accepted the new targets (58,807 build steps,
-    against 58,138 on main);
-  - name substitution changed 516 files.
-
-  Stage 1 compiled 16,195 of 58,807 steps in 3.5 h at `-j 2` (this branch
-  still uses the old workflow). Stages 1 to 4 passed by 2026-11-29 04:36 UTC. Compile, packaging and the runtime smoke test
-  (blocking, default profile) are still to come. PR #2 merges only if they pass.
-- **Dev seed build on main, run 46240021941** (third attempt). The first two
-  failed on defaults that only non-official builds use:
-  - 46138914484: component-build link of `absl.dll` failed (undefined
-    `CordRepBtree::AddEdge<1>`), so dev builds are now static;
-  - 46168333592: precompiled headers rejected by stock LLVM 23 at step
-    12,670 ("missing 'export module' declaration"), so they are now off.
+- **Dev seed on main with uBlock Origin, run 46390086493** (2026-11-30).
+  Merging PR #2 changed dev base inputs, so the previous dev tree (run
+  46240021941, which compiled fully in 6 stages, about 25 h) cannot be
+  resynced. Earlier seed failures were dev-only defaults: a component-build
+  link (46138914484) and precompiled headers with LLVM 23 (46168333592); both
+  are now off. The tar|zstd hand-off fell back to 7-Zip in every stage of
+  46240021941 without a logged reason; this run logs it.
 
 ## Owner decisions
 
@@ -83,20 +72,20 @@ Each feature is at exactly one level. It moves up only with recorded evidence.
   development laptop. Local work is limited to source changes, patch validation
   and lightweight tests.
 
-## On branch `feature/ublock-origin` (not merged)
+## Built-in uBlock Origin (merged, PR #2, 2026-11-30)
 
-Built-in uBlock Origin 1.77.2 (official MV2 release, SHA-256 pinned):
+uBlock Origin 1.77.2 (official MV2 release, SHA-256 pinned), loaded as a
+component extension with ordinary extension privileges. Integration build
+46136614194 compiled and packaged it (9 stages at `-j 2`). Runtime evidence
+(smoke run 46389702845, artifact `smoke-test-evidence`), all PASS:
 
-- 4 patches (resource pak, component loading, privilege restriction,
-  localisation) apply cleanly on top of the 9 upstream patches that touch the
-  same 33 files (`validate_patches.py --remote`).
-- `utils/prepare_ublock.py` writes Nadhr's public key into the manifest. Tests
-  check the ID derivation against Chromium's PDF viewer key and ID, and that the
-  key matches the ID compiled into the C++ header. A tampered key is rejected.
-- The download and SHA-256 check were exercised on the real release; a
-  tampered hash is detected.
-- **Not yet compiled or run.** It will be merged only after a CI build compiles
-  it and a test confirms blocking in the running browser.
+- blocks `/banner_ads/late.gif` (EasyList, offline) while `/ok/late.gif` loads;
+- `"*"` in `ExtensionInstallBlocklist` leaves it on;
+- its ID in `ExtensionInstallBlocklist`, or `ExtensionSettings`
+  `installation_mode: blocked`, turns it off;
+- `runtime_blocked_hosts` keeps it off a blocked host;
+- managed storage `toOverwrite.filters` adds a working admin filter;
+- default profile in `%LOCALAPPDATA%\Nadhr\User Data`, no `Chromium` directory.
 
 ## Not started
 

@@ -56,7 +56,7 @@ download a Chromium tree on this laptop. Full builds run only on GitHub Actions
 `devutils/validate_patches.py --remote`, `devutils/verify_name_substitution.py`
 and `python -m unittest discover -s utils/tests`.
 
-## Current work and how to resume (updated 2026-11-27)
+## Current work and how to resume (updated 2026-11-30)
 
 1. **First Windows CI build: done.** Run 45891287269 (bb201e9) passed all 16
    stages and the smoke test (JS runs, executable branded Nadhr). Earlier runs
@@ -64,19 +64,21 @@ and `python -m unittest discover -s utils/tests`.
    its `build-state-windows-x64` artifact (about 18 GB) to save storage. Check it with `gh run list -R op-3/Nadhr --workflow build-windows.yml`.
    A full build takes up to 16 chained stages (about 1 to 2 days). Read
    failures with `gh run view <id> --log-failed`.
-2. **uBlock Origin**: draft PR #2, branch `feature/ublock-origin`. Branch
-   build 46136614194 is running.
+2. **uBlock Origin: merged** (PR #2, 2026-11-30) after runtime tests on build
+   46136614194 (smoke run 46389702845: blocking, policies, profile).
+   To re-test an existing build after changing `devutils/smoke_test.py`:
+   `gh workflow run smoke.yml --ref <branch> -f run_id=<build-windows run>`
+   (minutes). Smoke checks run headless with temporary profiles, except the
+   default-profile check (headless never uses the default profile).
 2b. **Fast builds** (docs/BUILDING.md, "Four kinds of build"): `build-dev.yml`
-   restores the `dev-tree` from the latest successful dev build on main and
-   resyncs patches with `utils/tree_state.py`. Seed run 46240021941 is
-   running. Earlier seeds failed on dev-only defaults: a component-build link
-   (46138914484), then precompiled headers with stock LLVM 23 (46168333592).
-   Dev builds are now static with PCH off. Once it succeeds, use
-   `gh workflow run build-dev.yml --ref <branch>` for native work. Record
-   `[timing]` lines from the logs in docs/BUILDING.md. Workflows are
-   generated: edit `devutils/generate_workflows.py`, then run it. Merge only
-   after it compiles and a smoke test shows blocking. Open items are listed in
-   KNOWN_LIMITATIONS.md.
+   restores the newest unexpired `dev-tree` from main and resyncs patches with
+   `utils/tree_state.py`. Seed 46240021941 compiled fully (pre-uBlock tree);
+   the uBlock merge changed base inputs, so seed 46390086493 is running.
+   When it finishes: read why tar|zstd fell back to 7-Zip (the stage action
+   now logs it), fix it, then measure an incremental build with
+   `gh workflow run build-dev.yml --ref <branch>`. Record `[timing]` lines
+   in docs/BUILDING.md. Workflows are generated: edit
+   `devutils/generate_workflows.py`, then run it.
 3. **Next priorities** (owner, 2026-11-26): remaining branding (icons, exe
    name, "Chrome" strings), the three layouts, phishing/malware protection,
    enterprise policies, performance engine, Arabic RTL.

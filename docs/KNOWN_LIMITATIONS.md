@@ -4,7 +4,7 @@ Every known gap, honestly stated. Remove an entry only when it is fixed and veri
 
 ## Product
 
-- **No build has been produced yet.** Nadhr is pre-alpha.
+- Nadhr is pre-alpha. Windows CI builds exist; none is released or signed.
 - Windows only for now. Linux and macOS builds are not wired up.
 - UI strings: "Chromium" is replaced in GRIT strings by `utils/name_substitution.py`
   (verified on `chromium_strings.grd` in all locales; **not yet seen in a built
@@ -12,23 +12,20 @@ Every known gap, honestly stated. Remove an entry only when it is fixed and veri
   (`chrome.exe`), the internal `chrome://` scheme, and strings that say "Chrome"
   (not "Chromium"), which have not been reviewed yet.
 
-## Built-in uBlock Origin (branch `feature/ublock-origin`)
+## Built-in uBlock Origin
 
-- The patches apply cleanly to the pinned release but **have not been compiled
-  or run**. Nothing below has been observed in a running browser.
+Runtime-tested on Windows (blocking, policy off switch, managed storage,
+`runtime_blocked_hosts`; see DEVELOPMENT_STATUS.md). Remaining gaps:
+
 - `redirect=empty` (zero-byte resource): Chromium 158 already serves a known,
   empty component resource as an empty 200 response
-  (`chrome_url_request_util.cc` `GetResource`; a zero-length mojo write returns
-  OK). Helium's global ResourceBundle change is therefore not needed. This is
-  verified by reading source only, not yet at runtime.
-- Enterprise configuration: Chromium reads `storage.managed_schema` from disk,
-  which would drop every policy for a pak-bundled extension.
-  `managed-storage-schema.patch` reads it from the pak. Not yet runtime-tested.
-- Enterprise off switch: block the ID `mhmkochafbhohfaebfieaalahinnplkb`
-  explicitly in `ExtensionInstallBlocklist` or `ExtensionSettings`
-  (`policy-disable.patch`). A `*` wildcard deliberately does not turn it off.
-  When it is blocked at startup it is not loaded; when the policy is removed
-  at runtime it returns after a browser restart. Not yet runtime-tested.
+  (`chrome_url_request_util.cc` `GetResource`). Verified by reading source
+  only, not at runtime.
+- When the off-switch policy is removed while the browser runs, uBlock Origin
+  returns only after a restart.
+- Its localised UI (Arabic included) has not been checked in a running browser.
+- Only the first launch of a fresh profile was tested; filter-list updates over
+  the network were not exercised (the test runs offline against the bundled lists).
 - uBlock Origin's code updates only with Nadhr releases. Its filter lists
   update themselves over the network (see PRIVACY.md).
 

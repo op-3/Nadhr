@@ -37,8 +37,10 @@ It uses standard Chromium policy mechanisms; no new policy is needed:
   does **not** turn it off, so organisations that block user-installed
   extensions keep the built-in protection.
 
-Status: implemented on the `feature/ublock-origin` branch, not yet
-runtime-tested.
+Status: runtime-tested on Windows (2026-11-30): the ID block turns it off,
+`*` leaves it on, `runtime_blocked_hosts` applies to it, and managed storage
+`toOverwrite.filters` takes effect. Checked on every uBlock build by
+`devutils/smoke_test.py --check-ublock-policies`.
 
 ## Planned Nadhr-specific policies
 
