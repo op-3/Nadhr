@@ -102,6 +102,222 @@
       <message name="IDS_NADHR_TABS_SLEEPING" desc="Performance Center: number of tabs asleep to save memory.">
         <ph name="COUNT"><ex>3</ex>$1</ph> sleeping tabs
       </message>
+      <message name="IDS_NADHR_SETTINGS_BROWSER_LAYOUT" desc="Settings &gt; Appearance: label of the browser layout selector.">
+        Browser layout
+      </message>
+      <message name="IDS_NADHR_LAYOUT_CLASSIC" desc="Name of the Classic browser layout (horizontal tabs, traditional toolbar).">
+        Classic
+      </message>
+      <message name="IDS_NADHR_LAYOUT_MODERN" desc="Name of the Modern browser layout (vertical tab sidebar). The default.">
+        Modern
+      </message>
+      <message name="IDS_NADHR_LAYOUT_FOCUS" desc="Name of the Focus browser layout (minimal browser controls).">
+        Focus
+      </message>
+      <message name="IDS_NADHR_LAYOUT_CLASSIC_DESCRIPTION" desc="Description of the Classic layout, shown when choosing a layout.">
+        Tabs across the top, with the bookmarks bar and home button.
+      </message>
+      <message name="IDS_NADHR_LAYOUT_MODERN_DESCRIPTION" desc="Description of the Modern layout, shown when choosing a layout.">
+        Tabs in a sidebar, leaving more room for pages.
+      </message>
+      <message name="IDS_NADHR_LAYOUT_FOCUS_DESCRIPTION" desc="Description of the Focus layout, shown when choosing a layout.">
+        Minimal controls. Tabs stay in a narrow rail that expands on hover.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_PROGRESS" desc="Accessible name of the onboarding step indicator.">
+        Setup progress
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_STEP_OF" desc="Screen-reader text for one step of the onboarding progress indicator.">
+        Step <ph name="STEP"><ex>2</ex>$1</ph> of <ph name="COUNT"><ex>10</ex>$2</ph>
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_SKIP" desc="Button: skip the rest of the setup and start browsing.">
+        Skip setup
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_BACK" desc="Button: previous onboarding step.">
+        Back
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_NEXT" desc="Button: next onboarding step.">
+        Next
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_GET_STARTED" desc="Button on the first onboarding screen.">
+        Get started
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_START" desc="Button on the last onboarding screen: open a new tab.">
+        Start browsing
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_RELAUNCH_AND_START" desc="Button on the last onboarding screen when the language changed: restart the browser.">
+        Relaunch and start browsing
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_MANAGED" desc="Shown when an organization policy controls a setting.">
+        Your organization manages this setting.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_WELCOME_TITLE" desc="Title of the first onboarding screen. Nadhr is the product name.">
+        Welcome to Nadhr
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_WELCOME_BODY" desc="Text on the first onboarding screen.">
+        Choose your language, layout and privacy settings. It takes about a minute, and you can change everything later in Settings.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_LANGUAGE_TITLE" desc="Onboarding step title: choose the browser language.">
+        Language
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_LANGUAGE_DETAIL" desc="Onboarding: explains that a new language applies after a restart.">
+        The language of menus and settings. A new language applies after the browser restarts.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_LAYOUT_TITLE" desc="Onboarding step title: choose the browser layout.">
+        Layout
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_LAYOUT_DETAIL" desc="Onboarding: layout step explanation.">
+        You can switch at any time in Settings, without losing your tabs.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_THEME_TITLE" desc="Onboarding step title: light or dark appearance.">
+        Appearance
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_THEME_DETAIL" desc="Onboarding: theme step explanation.">
+        Follow your device, or always use light or dark.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_THEME_SYSTEM" desc="Theme option: follow the operating system.">
+        Device default
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_THEME_LIGHT" desc="Theme option.">
+        Light
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_THEME_DARK" desc="Theme option.">
+        Dark
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_SEARCH_TITLE" desc="Onboarding step title: choose the default search engine.">
+        Search engine
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_SEARCH_DETAIL" desc="Onboarding: search step explanation.">
+        Used when you search from the address bar.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_PRIVACY_TITLE" desc="Onboarding step title: privacy and security.">
+        Privacy and security
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_PRIVACY_DETAIL" desc="Onboarding: privacy step explanation.">
+        Nadhr is set up to protect you by default.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_CONTENT_BLOCKING" desc="Name of the built-in ad and tracker blocker.">
+        Ad and tracker blocking
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_CONTENT_BLOCKING_DETAIL" desc="Explains the built-in blocker. uBlock Origin is a product name.">
+        Built-in uBlock Origin blocks ads and trackers on every site.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_ON" desc="Status: feature is on.">
+        On
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_OFF" desc="Status: feature is off.">
+        Off
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_THREAT_PROTECTION" desc="Name of the phishing and malware warning feature.">
+        Dangerous site warnings
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_THREAT_PROTECTION_DETAIL" desc="Explains threat protection honestly: limited, openly licensed lists, checked locally.">
+        Warns you before you open sites on openly licensed phishing and malware lists. Checks happen on your device. Coverage is limited.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_THIRD_PARTY_COOKIES" desc="Name of the setting that blocks third-party cookies.">
+        Block third-party cookies
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_THIRD_PARTY_COOKIES_DETAIL" desc="Explains blocking third-party cookies.">
+        Stops sites from tracking you across other sites. A few sites may not work fully.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_PRIVACY_FOOTNOTE" desc="Onboarding privacy step footnote.">
+        Nadhr does not send your browsing to Nadhr or to Google.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_PERFORMANCE_TITLE" desc="Onboarding step title: performance mode.">
+        Performance
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_PERFORMANCE_DETAIL" desc="Onboarding: performance step explanation.">
+        How Nadhr balances speed with memory and battery use. Tabs playing audio, in calls or with unsaved work are never put to sleep.
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MODE_ADAPTIVE" desc="Performance mode name (default).">
+        Adaptive
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MODE_ADAPTIVE_DESCRIPTION" desc="Performance mode description.">
+        Adjusts to your device’s memory, load and battery. Recommended.
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MODE_ULTRA_LIGHTWEIGHT" desc="Performance mode name.">
+        Ultra Lightweight
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MODE_ULTRA_LIGHTWEIGHT_DESCRIPTION" desc="Performance mode description.">
+        Uses the least memory. Inactive tabs sleep sooner.
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MODE_BALANCED" desc="Performance mode name.">
+        Balanced
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MODE_BALANCED_DESCRIPTION" desc="Performance mode description.">
+        Inactive tabs sleep after a few hours.
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MODE_PERFORMANCE" desc="Performance mode name." meaning="Name of the performance mode that keeps tabs active">
+        Performance
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MODE_PERFORMANCE_DESCRIPTION" desc="Performance mode description.">
+        Keeps tabs active. Uses more memory and battery.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_TITLE" desc="Onboarding step title: import data from another browser.">
+        Bring your data
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_DETAIL" desc="Onboarding: import step explanation.">
+        Optional. Import bookmarks and more from another browser on this device.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_NONE" desc="Shown when no other browser was found to import from.">
+        No other browsers were found on this device.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_FROM" desc="Label of the browser to import from.">
+        Import from
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_BOOKMARKS" desc="Import data type.">
+        Bookmarks
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_HISTORY" desc="Import data type.">
+        Browsing history
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_PASSWORDS" desc="Import data type.">
+        Saved passwords
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_SEARCH_ENGINES" desc="Import data type.">
+        Search engines
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_AUTOFILL" desc="Import data type.">
+        Autofill form data
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_BUTTON" desc="Button: start importing.">
+        Import
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_IN_PROGRESS" desc="Import status.">
+        Importing…
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_SUCCEEDED" desc="Import status.">
+        Imported.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_IMPORT_FAILED" desc="Import status.">
+        The import did not finish. Close the other browser and try again.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_DEFAULT_TITLE" desc="Onboarding step title: make Nadhr the default browser.">
+        Default browser
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_DEFAULT_DETAIL" desc="Onboarding: default browser explanation.">
+        Optional. Open links from other apps in Nadhr.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_DEFAULT_ALREADY" desc="Status: Nadhr is already the default browser.">
+        Nadhr is your default browser.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_DEFAULT_UNAVAILABLE" desc="Shown when the browser cannot be made default on this system.">
+        Nadhr cannot be made the default browser on this system.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_DEFAULT_BUTTON" desc="Button: make Nadhr the default browser (may open system settings).">
+        Make default
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_READY_TITLE" desc="Title of the last onboarding screen.">
+        You’re all set
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_READY_DETAIL" desc="Text of the last onboarding screen.">
+        Nadhr is ready.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_RELAUNCH_NOTE" desc="Shown when the language changed and a restart is needed.">
+        Nadhr will restart to apply the new language. Your tabs will be restored.
+      </message>
+      <message name="IDS_NADHR_ONBOARDING_READY_SETTINGS_NOTE" desc="Last onboarding screen: where to change choices later.">
+        You can change any of these choices in Settings.
+      </message>
     </messages>
   </release>
 </grit>

@@ -1,0 +1,78 @@
+# Nadhr: Settings > Appearance > Browser layout (Classic, Modern, Focus).
+# Writes the nadhr.layout pref; nadhr::LayoutController applies it to every
+# open window immediately.
+
+--- a/chrome/browser/resources/settings/appearance_page/appearance_page.html.ts
++++ b/chrome/browser/resources/settings/appearance_page/appearance_page.html.ts
+@@ -161,6 +161,16 @@
+ 
+     <div class="cr-row">
+       <div class="flex cr-padded-text" aria-hidden="true">
++        $i18n{nadhrBrowserLayout}
++      </div>
++      <settings-dropdown-menu id="nadhrBrowserLayout"
++          label="$i18n{nadhrBrowserLayout}" pref-key="nadhr.layout"
++          .menuOptions="${this.nadhrLayoutOptions_}">
++      </settings-dropdown-menu>
++    </div>
++
++    <div class="cr-row">
++      <div class="flex cr-padded-text" aria-hidden="true">
+         $i18n{tabStripPosition}
+       </div>
+       <settings-dropdown-menu id="tabStripPosition"
+--- a/chrome/browser/resources/settings/appearance_page/appearance_page.ts
++++ b/chrome/browser/resources/settings/appearance_page/appearance_page.ts
+@@ -173,6 +173,7 @@
+       showManagedThemeDialog_: {type: Boolean},
+       glassEffectOptions_: {type: Array},
+       tabStripOptions_: {type: Array},
++      nadhrLayoutOptions_: {type: Array},
+       showGlassEffectEnabled_: {type: Boolean},
+       ntpSimplificationBookmarksBarEnabled_: {type: Boolean},
+       bookmarksBarOptions_: {type: Array},
+@@ -259,6 +260,13 @@
+     {value: 'false', name: loadTimeData.getString('glassEffectClassic')},
+     {value: 'true', name: loadTimeData.getString('glassEffectModern')},
+  ];
++
++  // Values of nadhr::Layout (chrome/browser/nadhr/nadhr_pref_names.h).
++  protected accessor nadhrLayoutOptions_: DropdownMenuOptionList = [
++    {value: 0, name: loadTimeData.getString('nadhrLayoutClassic')},
++    {value: 1, name: loadTimeData.getString('nadhrLayoutModern')},
++    {value: 2, name: loadTimeData.getString('nadhrLayoutFocus')},
++  ];
+ 
+   protected accessor tabStripOptions_: DropdownMenuOptionList = [
+     {value: 'true', name: loadTimeData.getString('uiFeatureAlignSide')},
+--- a/chrome/browser/ui/webui/settings/BUILD.gn
++++ b/chrome/browser/ui/webui/settings/BUILD.gn
+@@ -191,6 +191,7 @@
+     ":settings",
+     "//chrome/app:command_ids",
+     "//chrome/app:generated_resources",
++    "//chrome/app:nadhr_strings",
+     "//chrome/app/vector_icons",
+     "//chrome/browser:browser_features",
+     "//chrome/browser:browser_process",
+--- a/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
++++ b/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
+@@ -71,6 +71,7 @@
+ #include "chrome/common/url_constants.h"
+ #include "chrome/grit/branded_strings.h"
+ #include "chrome/grit/generated_resources.h"
++#include "chrome/grit/nadhr_strings.h"
+ #include "components/autofill/content/browser/content_autofill_client.h"
+ #include "components/autofill/core/browser/data_manager/payments/payments_data_manager.h"
+ #include "components/autofill/core/browser/data_manager/personal_data_manager.h"
+@@ -626,6 +627,10 @@
+       {"showTabSearchButton", IDS_SETTINGS_SHOW_TAB_SEARCH_BUTTON},
+       {"showEverythingMenuButton", IDS_SETTINGS_SHOW_EVERYTHING_MENU_BUTTON},
+       {"tabStripPosition", IDS_SETTINGS_TAB_STRIP_POSITION},
++      {"nadhrBrowserLayout", IDS_NADHR_SETTINGS_BROWSER_LAYOUT},
++      {"nadhrLayoutClassic", IDS_NADHR_LAYOUT_CLASSIC},
++      {"nadhrLayoutModern", IDS_NADHR_LAYOUT_MODERN},
++      {"nadhrLayoutFocus", IDS_NADHR_LAYOUT_FOCUS},
+       {"tabScrollAutoShowOnOverflow", IDS_TAB_SCROLL_AUTO_SHOW_ON_OVERFLOW},
+       {"showVerticalTabsExpandOnHover",
+        IDS_SETTINGS_VERTICAL_TABS_EXPAND_ON_HOVER},

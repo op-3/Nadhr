@@ -2,11 +2,660 @@
   "IDS_NADHR_PRODUCT_TAGLINE": {
     "desc": "Nadhr's slogan, shown on the welcome screen and About page.",
     "en": "Fast by nature. Private by design.",
-    "ar": "سريع بطبيعته. خاص بتصميمه."
+    "ar": "سريع بطبيعته. خاص بتصميمه.",
+    "js": "tagline",
+    "pages": [
+      "onboarding"
+    ]
   },
   "IDS_NADHR_TABS_SLEEPING": {
     "desc": "Performance Center: number of tabs asleep to save memory.",
     "en": "<ph name=\"COUNT\"><ex>3</ex>$1</ph> sleeping tabs",
     "ar": "علامات تبويب نائمة: <ph name=\"COUNT\"/>"
+  },
+  "IDS_NADHR_SETTINGS_BROWSER_LAYOUT": {
+    "desc": "Settings > Appearance: label of the browser layout selector.",
+    "en": "Browser layout",
+    "ar": "تخطيط المتصفح"
+  },
+  "IDS_NADHR_LAYOUT_CLASSIC": {
+    "desc": "Name of the Classic browser layout (horizontal tabs, traditional toolbar).",
+    "en": "Classic",
+    "ar": "كلاسيكي",
+    "js": "layoutClassic",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_LAYOUT_MODERN": {
+    "desc": "Name of the Modern browser layout (vertical tab sidebar). The default.",
+    "en": "Modern",
+    "ar": "عصري",
+    "js": "layoutModern",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_LAYOUT_FOCUS": {
+    "desc": "Name of the Focus browser layout (minimal browser controls).",
+    "en": "Focus",
+    "ar": "تركيز",
+    "js": "layoutFocus",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_LAYOUT_CLASSIC_DESCRIPTION": {
+    "desc": "Description of the Classic layout, shown when choosing a layout.",
+    "en": "Tabs across the top, with the bookmarks bar and home button.",
+    "ar": "علامات التبويب في الأعلى، مع شريط الإشارات المرجعية وزر الصفحة الرئيسية.",
+    "js": "layoutClassicDescription",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_LAYOUT_MODERN_DESCRIPTION": {
+    "desc": "Description of the Modern layout, shown when choosing a layout.",
+    "en": "Tabs in a sidebar, leaving more room for pages.",
+    "ar": "علامات التبويب في شريط جانبي، لتتسع الصفحات أكثر.",
+    "js": "layoutModernDescription",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_LAYOUT_FOCUS_DESCRIPTION": {
+    "desc": "Description of the Focus layout, shown when choosing a layout.",
+    "en": "Minimal controls. Tabs stay in a narrow rail that expands on hover.",
+    "ar": "أقل قدر من عناصر التحكم. تبقى علامات التبويب في شريط ضيق يتسع عند المرور فوقه.",
+    "js": "layoutFocusDescription",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_PROGRESS": {
+    "desc": "Accessible name of the onboarding step indicator.",
+    "en": "Setup progress",
+    "ar": "تقدّم الإعداد",
+    "js": "onboardingProgress",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_STEP_OF": {
+    "desc": "Screen-reader text for one step of the onboarding progress indicator.",
+    "en": "Step <ph name=\"STEP\"><ex>2</ex>$1</ph> of <ph name=\"COUNT\"><ex>10</ex>$2</ph>",
+    "ar": "الخطوة <ph name=\"STEP\"/> من <ph name=\"COUNT\"/>",
+    "js": "onboardingStepOf",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_SKIP": {
+    "desc": "Button: skip the rest of the setup and start browsing.",
+    "en": "Skip setup",
+    "ar": "تخطّي الإعداد",
+    "js": "onboardingSkip",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_BACK": {
+    "desc": "Button: previous onboarding step.",
+    "en": "Back",
+    "ar": "رجوع",
+    "js": "onboardingBack",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_NEXT": {
+    "desc": "Button: next onboarding step.",
+    "en": "Next",
+    "ar": "التالي",
+    "js": "onboardingNext",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_GET_STARTED": {
+    "desc": "Button on the first onboarding screen.",
+    "en": "Get started",
+    "ar": "لنبدأ",
+    "js": "onboardingGetStarted",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_START": {
+    "desc": "Button on the last onboarding screen: open a new tab.",
+    "en": "Start browsing",
+    "ar": "ابدأ التصفح",
+    "js": "onboardingStart",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_RELAUNCH_AND_START": {
+    "desc": "Button on the last onboarding screen when the language changed: restart the browser.",
+    "en": "Relaunch and start browsing",
+    "ar": "أعد التشغيل وابدأ التصفح",
+    "js": "onboardingRelaunchAndStart",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_MANAGED": {
+    "desc": "Shown when an organization policy controls a setting.",
+    "en": "Your organization manages this setting.",
+    "ar": "تدير مؤسستك هذا الإعداد.",
+    "js": "onboardingManaged",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_WELCOME_TITLE": {
+    "desc": "Title of the first onboarding screen. Nadhr is the product name.",
+    "en": "Welcome to Nadhr",
+    "ar": "مرحبًا بك في نظر",
+    "js": "onboardingWelcomeTitle",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_WELCOME_BODY": {
+    "desc": "Text on the first onboarding screen.",
+    "en": "Choose your language, layout and privacy settings. It takes about a minute, and you can change everything later in Settings.",
+    "ar": "اختر اللغة والتخطيط وإعدادات الخصوصية. يستغرق ذلك دقيقة تقريبًا، ويمكنك تغيير كل شيء لاحقًا من الإعدادات.",
+    "js": "onboardingWelcomeBody",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_LANGUAGE_TITLE": {
+    "desc": "Onboarding step title: choose the browser language.",
+    "en": "Language",
+    "ar": "اللغة",
+    "js": "onboardingLanguageTitle",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_LANGUAGE_DETAIL": {
+    "desc": "Onboarding: explains that a new language applies after a restart.",
+    "en": "The language of menus and settings. A new language applies after the browser restarts.",
+    "ar": "لغة القوائم والإعدادات. تُطبَّق اللغة الجديدة بعد إعادة تشغيل المتصفح.",
+    "js": "onboardingLanguageDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_LAYOUT_TITLE": {
+    "desc": "Onboarding step title: choose the browser layout.",
+    "en": "Layout",
+    "ar": "التخطيط",
+    "js": "onboardingLayoutTitle",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_LAYOUT_DETAIL": {
+    "desc": "Onboarding: layout step explanation.",
+    "en": "You can switch at any time in Settings, without losing your tabs.",
+    "ar": "يمكنك التبديل في أي وقت من الإعدادات دون أن تفقد علامات التبويب.",
+    "js": "onboardingLayoutDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_THEME_TITLE": {
+    "desc": "Onboarding step title: light or dark appearance.",
+    "en": "Appearance",
+    "ar": "المظهر",
+    "js": "onboardingThemeTitle",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_THEME_DETAIL": {
+    "desc": "Onboarding: theme step explanation.",
+    "en": "Follow your device, or always use light or dark.",
+    "ar": "اتبع إعداد جهازك، أو استخدم دائمًا الوضع الفاتح أو الداكن.",
+    "js": "onboardingThemeDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_THEME_SYSTEM": {
+    "desc": "Theme option: follow the operating system.",
+    "en": "Device default",
+    "ar": "حسب الجهاز",
+    "js": "onboardingThemeSystem",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_THEME_LIGHT": {
+    "desc": "Theme option.",
+    "en": "Light",
+    "ar": "فاتح",
+    "js": "onboardingThemeLight",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_THEME_DARK": {
+    "desc": "Theme option.",
+    "en": "Dark",
+    "ar": "داكن",
+    "js": "onboardingThemeDark",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_SEARCH_TITLE": {
+    "desc": "Onboarding step title: choose the default search engine.",
+    "en": "Search engine",
+    "ar": "محرّك البحث",
+    "js": "onboardingSearchTitle",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_SEARCH_DETAIL": {
+    "desc": "Onboarding: search step explanation.",
+    "en": "Used when you search from the address bar.",
+    "ar": "يُستخدم عند البحث من شريط العنوان.",
+    "js": "onboardingSearchDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_PRIVACY_TITLE": {
+    "desc": "Onboarding step title: privacy and security.",
+    "en": "Privacy and security",
+    "ar": "الخصوصية والأمان",
+    "js": "onboardingPrivacyTitle",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_PRIVACY_DETAIL": {
+    "desc": "Onboarding: privacy step explanation.",
+    "en": "Nadhr is set up to protect you by default.",
+    "ar": "إعدادات نظر الافتراضية مهيّأة لحمايتك.",
+    "js": "onboardingPrivacyDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_CONTENT_BLOCKING": {
+    "desc": "Name of the built-in ad and tracker blocker.",
+    "en": "Ad and tracker blocking",
+    "ar": "حظر الإعلانات وأدوات التتبّع",
+    "js": "onboardingContentBlocking",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_CONTENT_BLOCKING_DETAIL": {
+    "desc": "Explains the built-in blocker. uBlock Origin is a product name.",
+    "en": "Built-in uBlock Origin blocks ads and trackers on every site.",
+    "ar": "يحظر uBlock Origin المدمج الإعلانات وأدوات التتبّع في كل المواقع.",
+    "js": "onboardingContentBlockingDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_ON": {
+    "desc": "Status: feature is on.",
+    "en": "On",
+    "ar": "مفعّل",
+    "js": "onboardingOn",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_OFF": {
+    "desc": "Status: feature is off.",
+    "en": "Off",
+    "ar": "متوقف",
+    "js": "onboardingOff",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_THREAT_PROTECTION": {
+    "desc": "Name of the phishing and malware warning feature.",
+    "en": "Dangerous site warnings",
+    "ar": "التحذير من المواقع الخطرة",
+    "js": "onboardingThreatProtection",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_THREAT_PROTECTION_DETAIL": {
+    "desc": "Explains threat protection honestly: limited, openly licensed lists, checked locally.",
+    "en": "Warns you before you open sites on openly licensed phishing and malware lists. Checks happen on your device. Coverage is limited.",
+    "ar": "ينبّهك قبل فتح المواقع المدرجة في قوائم مفتوحة الترخيص للتصيّد الاحتيالي والبرمجيات الضارة. يتم التحقق على جهازك. التغطية محدودة.",
+    "js": "onboardingThreatProtectionDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_THIRD_PARTY_COOKIES": {
+    "desc": "Name of the setting that blocks third-party cookies.",
+    "en": "Block third-party cookies",
+    "ar": "حظر ملفات تعريف الارتباط التابعة لجهات خارجية",
+    "js": "onboardingThirdPartyCookies",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_THIRD_PARTY_COOKIES_DETAIL": {
+    "desc": "Explains blocking third-party cookies.",
+    "en": "Stops sites from tracking you across other sites. A few sites may not work fully.",
+    "ar": "يمنع المواقع من تتبّعك عبر المواقع الأخرى. قد لا تعمل بعض المواقع بالكامل.",
+    "js": "onboardingThirdPartyCookiesDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_PRIVACY_FOOTNOTE": {
+    "desc": "Onboarding privacy step footnote.",
+    "en": "Nadhr does not send your browsing to Nadhr or to Google.",
+    "ar": "لا يرسل نظر بيانات تصفحك إلى نظر ولا إلى Google.",
+    "js": "onboardingPrivacyFootnote",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_PERFORMANCE_TITLE": {
+    "desc": "Onboarding step title: performance mode.",
+    "en": "Performance",
+    "ar": "الأداء",
+    "js": "onboardingPerformanceTitle",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_PERFORMANCE_DETAIL": {
+    "desc": "Onboarding: performance step explanation.",
+    "en": "How Nadhr balances speed with memory and battery use. Tabs playing audio, in calls or with unsaved work are never put to sleep.",
+    "ar": "كيف يوازن نظر بين السرعة واستهلاك الذاكرة والبطارية. لا تُنوَّم أبدًا علامات التبويب التي تشغّل الصوت أو فيها مكالمة أو عمل غير محفوظ.",
+    "js": "onboardingPerformanceDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MODE_ADAPTIVE": {
+    "desc": "Performance mode name (default).",
+    "en": "Adaptive",
+    "ar": "تكيّفي",
+    "js": "performanceModeAdaptive",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MODE_ADAPTIVE_DESCRIPTION": {
+    "desc": "Performance mode description.",
+    "en": "Adjusts to your device’s memory, load and battery. Recommended.",
+    "ar": "يتكيّف مع ذاكرة جهازك وحِمله وبطاريته. موصى به.",
+    "js": "performanceModeAdaptiveDescription",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MODE_ULTRA_LIGHTWEIGHT": {
+    "desc": "Performance mode name.",
+    "en": "Ultra Lightweight",
+    "ar": "خفيف جدًا",
+    "js": "performanceModeUltraLightweight",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MODE_ULTRA_LIGHTWEIGHT_DESCRIPTION": {
+    "desc": "Performance mode description.",
+    "en": "Uses the least memory. Inactive tabs sleep sooner.",
+    "ar": "أقل استهلاك للذاكرة. تُنوَّم علامات التبويب غير النشطة أسرع.",
+    "js": "performanceModeUltraLightweightDescription",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MODE_BALANCED": {
+    "desc": "Performance mode name.",
+    "en": "Balanced",
+    "ar": "متوازن",
+    "js": "performanceModeBalanced",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MODE_BALANCED_DESCRIPTION": {
+    "desc": "Performance mode description.",
+    "en": "Inactive tabs sleep after a few hours.",
+    "ar": "تُنوَّم علامات التبويب غير النشطة بعد بضع ساعات.",
+    "js": "performanceModeBalancedDescription",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MODE_PERFORMANCE": {
+    "desc": "Performance mode name.",
+    "en": "Performance",
+    "ar": "الأداء العالي",
+    "js": "performanceModePerformance",
+    "pages": [
+      "onboarding"
+    ],
+    "meaning": "Name of the performance mode that keeps tabs active"
+  },
+  "IDS_NADHR_PERFORMANCE_MODE_PERFORMANCE_DESCRIPTION": {
+    "desc": "Performance mode description.",
+    "en": "Keeps tabs active. Uses more memory and battery.",
+    "ar": "يُبقي علامات التبويب نشطة. يستهلك ذاكرة وبطارية أكثر.",
+    "js": "performanceModePerformanceDescription",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_TITLE": {
+    "desc": "Onboarding step title: import data from another browser.",
+    "en": "Bring your data",
+    "ar": "انقل بياناتك",
+    "js": "onboardingImportTitle",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_DETAIL": {
+    "desc": "Onboarding: import step explanation.",
+    "en": "Optional. Import bookmarks and more from another browser on this device.",
+    "ar": "اختياري. استورد الإشارات المرجعية وغيرها من متصفح آخر على هذا الجهاز.",
+    "js": "onboardingImportDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_NONE": {
+    "desc": "Shown when no other browser was found to import from.",
+    "en": "No other browsers were found on this device.",
+    "ar": "لم يُعثر على متصفحات أخرى على هذا الجهاز.",
+    "js": "onboardingImportNone",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_FROM": {
+    "desc": "Label of the browser to import from.",
+    "en": "Import from",
+    "ar": "الاستيراد من",
+    "js": "onboardingImportFrom",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_BOOKMARKS": {
+    "desc": "Import data type.",
+    "en": "Bookmarks",
+    "ar": "الإشارات المرجعية",
+    "js": "onboardingImportBookmarks",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_HISTORY": {
+    "desc": "Import data type.",
+    "en": "Browsing history",
+    "ar": "سجلّ التصفح",
+    "js": "onboardingImportHistory",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_PASSWORDS": {
+    "desc": "Import data type.",
+    "en": "Saved passwords",
+    "ar": "كلمات المرور المحفوظة",
+    "js": "onboardingImportPasswords",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_SEARCH_ENGINES": {
+    "desc": "Import data type.",
+    "en": "Search engines",
+    "ar": "محرّكات البحث",
+    "js": "onboardingImportSearchEngines",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_AUTOFILL": {
+    "desc": "Import data type.",
+    "en": "Autofill form data",
+    "ar": "بيانات الملء التلقائي",
+    "js": "onboardingImportAutofill",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_BUTTON": {
+    "desc": "Button: start importing.",
+    "en": "Import",
+    "ar": "استيراد",
+    "js": "onboardingImportButton",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_IN_PROGRESS": {
+    "desc": "Import status.",
+    "en": "Importing…",
+    "ar": "جارٍ الاستيراد…",
+    "js": "onboardingImportInProgress",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_SUCCEEDED": {
+    "desc": "Import status.",
+    "en": "Imported.",
+    "ar": "تم الاستيراد.",
+    "js": "onboardingImportSucceeded",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_IMPORT_FAILED": {
+    "desc": "Import status.",
+    "en": "The import did not finish. Close the other browser and try again.",
+    "ar": "لم يكتمل الاستيراد. أغلق المتصفح الآخر وحاول مرة أخرى.",
+    "js": "onboardingImportFailed",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_DEFAULT_TITLE": {
+    "desc": "Onboarding step title: make Nadhr the default browser.",
+    "en": "Default browser",
+    "ar": "المتصفح الافتراضي",
+    "js": "onboardingDefaultTitle",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_DEFAULT_DETAIL": {
+    "desc": "Onboarding: default browser explanation.",
+    "en": "Optional. Open links from other apps in Nadhr.",
+    "ar": "اختياري. افتح الروابط من التطبيقات الأخرى في نظر.",
+    "js": "onboardingDefaultDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_DEFAULT_ALREADY": {
+    "desc": "Status: Nadhr is already the default browser.",
+    "en": "Nadhr is your default browser.",
+    "ar": "نظر هو متصفحك الافتراضي.",
+    "js": "onboardingDefaultAlready",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_DEFAULT_UNAVAILABLE": {
+    "desc": "Shown when the browser cannot be made default on this system.",
+    "en": "Nadhr cannot be made the default browser on this system.",
+    "ar": "لا يمكن جعل نظر المتصفح الافتراضي على هذا النظام.",
+    "js": "onboardingDefaultUnavailable",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_DEFAULT_BUTTON": {
+    "desc": "Button: make Nadhr the default browser (may open system settings).",
+    "en": "Make default",
+    "ar": "اجعله افتراضيًا",
+    "js": "onboardingDefaultButton",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_READY_TITLE": {
+    "desc": "Title of the last onboarding screen.",
+    "en": "You’re all set",
+    "ar": "كل شيء جاهز",
+    "js": "onboardingReadyTitle",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_READY_DETAIL": {
+    "desc": "Text of the last onboarding screen.",
+    "en": "Nadhr is ready.",
+    "ar": "نظر جاهز.",
+    "js": "onboardingReadyDetail",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_RELAUNCH_NOTE": {
+    "desc": "Shown when the language changed and a restart is needed.",
+    "en": "Nadhr will restart to apply the new language. Your tabs will be restored.",
+    "ar": "سيُعاد تشغيل نظر لتطبيق اللغة الجديدة. ستُستعاد علامات التبويب.",
+    "js": "onboardingRelaunchNote",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_ONBOARDING_READY_SETTINGS_NOTE": {
+    "desc": "Last onboarding screen: where to change choices later.",
+    "en": "You can change any of these choices in Settings.",
+    "ar": "يمكنك تغيير أي من هذه الخيارات من الإعدادات.",
+    "js": "onboardingReadySettingsNote",
+    "pages": [
+      "onboarding"
+    ]
   }
 }

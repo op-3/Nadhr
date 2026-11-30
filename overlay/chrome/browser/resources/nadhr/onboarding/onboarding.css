@@ -1,0 +1,73 @@
+/* Copyright 2026 The Nadhr Authors
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+body {
+  display: grid;
+  place-items: center;
+  min-block-size: 100vh;
+  padding: var(--nadhr-space-5);
+}
+
+.onboarding {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nadhr-space-5);
+  inline-size: min(720px, 100%);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nadhr-space-4);
+  min-block-size: 360px;
+}
+
+.step h1:focus { outline: none; }
+.lead { font-size: var(--nadhr-text-lg); }
+
+.brand .mark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: var(--nadhr-radius-lg);
+  background: var(--nadhr-accent);
+  color: var(--nadhr-on-accent);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--nadhr-space-2);
+}
+.actions .spacer { flex: 1; }
+
+.nadhr-layout-preview {
+  inline-size: 100%;
+  block-size: auto;
+  color: var(--nadhr-text);
+}
+/* The real browser mirrors its layout in right-to-left languages. */
+:dir(rtl) .nadhr-layout-preview { transform: scaleX(-1); }
+
+.import-types {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nadhr-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.check { display: flex; align-items: center; gap: var(--nadhr-space-2); }
+.check input { accent-color: var(--nadhr-accent); inline-size: 16px; block-size: 16px; }
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--nadhr-space-3);
+}
+
+.title { font-weight: 600; }
+.status { color: var(--nadhr-success); font-weight: 600; }

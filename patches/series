@@ -9,3 +9,4 @@ nadhr/ublock/managed-storage-schema.patch
 nadhr/ublock/policy-disable.patch
 nadhr/strings/nadhr-strings.patch
 nadhr/layout/layout-presets.patch
+nadhr/layout/settings-browser-layout.patch
