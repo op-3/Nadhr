@@ -19,13 +19,13 @@ def chromium_version():
 
 
 def _get(url):
-    """GET with backoff: gitiles rate-limits bursts with HTTP 429/503."""
+    """GET with backoff: gitiles rate-limits bursts (429) and has transient 5xx errors."""
     for attempt in range(8):
         try:
             with urllib.request.urlopen(url, timeout=300) as resp:
                 return resp.read()
         except urllib.error.HTTPError as exc:
-            if exc.code not in (429, 503) or attempt == 7:
+            if exc.code not in (429, 502, 503, 504) or attempt == 7:
                 raise
             retry_after = exc.headers.get('Retry-After', '')
             time.sleep(int(retry_after) if retry_after.isdigit() else min(2**attempt, 60))
