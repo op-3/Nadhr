@@ -29,6 +29,11 @@ def _get(url):
                 raise
             retry_after = exc.headers.get('Retry-After', '')
             time.sleep(int(retry_after) if retry_after.isdigit() else min(2**attempt, 60))
+        except (TimeoutError, urllib.error.URLError, ConnectionError):
+            # Read timeouts and dropped connections are transient too.
+            if attempt == 7:
+                raise
+            time.sleep(min(2**attempt, 60))
     raise AssertionError('unreachable')
 
 
