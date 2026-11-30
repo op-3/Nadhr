@@ -1,0 +1,188 @@
+/* Copyright 2026 The Nadhr Authors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Nadhr base styles and components. Plain CSS on native elements (button,
+ * input, label, details), so keyboard and screen-reader behaviour is the
+ * platform's own. Needs nadhr_tokens.css.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--nadhr-surface);
+  color: var(--nadhr-text);
+  font-family: var(--nadhr-font);
+  font-size: var(--nadhr-text-md);
+  line-height: var(--nadhr-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.25; }
+h1 { font-size: var(--nadhr-text-2xl); }
+h2 { font-size: var(--nadhr-text-xl); }
+h3 { font-size: var(--nadhr-text-lg); }
+p { margin: 0; }
+
+/* URLs, hostnames and code stay left-to-right inside Arabic text. */
+.nadhr-ltr, code, kbd { direction: ltr; unicode-bidi: isolate; }
+code, kbd { font-family: var(--nadhr-font-mono); font-size: 0.92em; }
+
+.nadhr-muted { color: var(--nadhr-text-muted); }
+
+:focus-visible {
+  outline: 2px solid var(--nadhr-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Buttons. */
+.nadhr-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nadhr-space-2);
+  min-block-size: 36px;
+  padding-block: var(--nadhr-space-2);
+  padding-inline: var(--nadhr-space-4);
+  border: 1px solid var(--nadhr-border);
+  border-radius: var(--nadhr-radius-full);
+  background: var(--nadhr-surface-raised);
+  color: var(--nadhr-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--nadhr-duration-fast) var(--nadhr-easing);
+}
+.nadhr-button:hover { background: var(--nadhr-surface-sunken); }
+.nadhr-button:disabled { opacity: 0.5; cursor: default; }
+.nadhr-button.primary {
+  border-color: transparent;
+  background: var(--nadhr-accent);
+  color: var(--nadhr-on-accent);
+}
+.nadhr-button.primary:hover { filter: brightness(1.08); }
+.nadhr-button.text { border-color: transparent; background: transparent; color: var(--nadhr-accent); }
+.nadhr-button.danger { border-color: transparent; background: var(--nadhr-danger); color: #fff; }
+
+/* Cards. */
+.nadhr-card {
+  padding: var(--nadhr-space-5);
+  border: 1px solid var(--nadhr-border);
+  border-radius: var(--nadhr-radius-lg);
+  background: var(--nadhr-surface-raised);
+  box-shadow: var(--nadhr-shadow-raised);
+}
+
+/* Choice cards: a radio group styled as selectable cards (layouts, themes). */
+.nadhr-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--nadhr-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.nadhr-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nadhr-space-2);
+  padding: var(--nadhr-space-3);
+  border: 2px solid var(--nadhr-border);
+  border-radius: var(--nadhr-radius-md);
+  background: var(--nadhr-surface-raised);
+  cursor: pointer;
+  transition: border-color var(--nadhr-duration-fast) var(--nadhr-easing);
+}
+.nadhr-choice:hover { border-color: var(--nadhr-text-muted); }
+.nadhr-choice:has(input:checked) { border-color: var(--nadhr-accent); }
+.nadhr-choice:has(input:focus-visible) {
+  outline: 2px solid var(--nadhr-focus-ring);
+  outline-offset: 2px;
+}
+.nadhr-choice input {
+  position: absolute;
+  inset-block-start: var(--nadhr-space-3);
+  inset-inline-end: var(--nadhr-space-3);
+  accent-color: var(--nadhr-accent);
+}
+.nadhr-choice .title { font-weight: 600; }
+.nadhr-choice .detail { color: var(--nadhr-text-muted); font-size: var(--nadhr-text-sm); }
+
+/* Switch: a checkbox with role="switch". */
+.nadhr-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  inline-size: 36px;
+  block-size: 20px;
+  margin: 0;
+  border-radius: var(--nadhr-radius-full);
+  background: var(--nadhr-border);
+  cursor: pointer;
+  transition: background-color var(--nadhr-duration-fast) var(--nadhr-easing);
+}
+.nadhr-switch::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: inset-inline-start var(--nadhr-duration-fast) var(--nadhr-easing);
+}
+.nadhr-switch:checked { background: var(--nadhr-accent); }
+.nadhr-switch:checked::after { inset-inline-start: 18px; }
+.nadhr-switch:disabled { opacity: 0.5; cursor: default; }
+
+.nadhr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nadhr-space-4);
+  padding-block: var(--nadhr-space-3);
+  border-block-end: 1px solid var(--nadhr-border);
+}
+.nadhr-row:last-child { border-block-end: 0; }
+
+/* Text fields and selects. */
+.nadhr-field {
+  inline-size: 100%;
+  min-block-size: 40px;
+  padding-inline: var(--nadhr-space-3);
+  border: 1px solid var(--nadhr-border);
+  border-radius: var(--nadhr-radius-md);
+  background: var(--nadhr-surface-raised);
+  color: var(--nadhr-text);
+  font: inherit;
+}
+
+/* Managed-by-policy indicator. */
+.nadhr-managed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nadhr-space-1);
+  color: var(--nadhr-text-muted);
+  font-size: var(--nadhr-text-xs);
+}
+
+/* Step indicator (onboarding). */
+.nadhr-steps { display: flex; gap: var(--nadhr-space-1); padding: 0; margin: 0; list-style: none; }
+.nadhr-steps li {
+  inline-size: 24px;
+  block-size: 4px;
+  border-radius: var(--nadhr-radius-full);
+  background: var(--nadhr-border);
+}
+.nadhr-steps li[aria-current="step"], .nadhr-steps li.done { background: var(--nadhr-accent); }
+
+.nadhr-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

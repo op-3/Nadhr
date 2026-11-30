@@ -1,0 +1,107 @@
+/* Copyright 2026 The Nadhr Authors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Nadhr design tokens, shared by every Nadhr page (New Tab, onboarding,
+ * Performance Center, warning pages).
+ *
+ * Colours follow the browser theme: inside Chromium WebUI the --color-sys-*
+ * variables come from chrome://theme/colors.css and track light/dark mode and
+ * the user's accent instantly; the literal values are fallbacks (and what
+ * pages show in tests outside the browser). Layout uses logical properties
+ * (inline/block) only, so Arabic mirrors without separate RTL rules.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour: Nadhr fallbacks, light. */
+  --nadhr-fallback-accent: #0b6f6a;
+  --nadhr-fallback-on-accent: #ffffff;
+  --nadhr-fallback-surface: #f7f8f8;
+  --nadhr-fallback-surface-raised: #ffffff;
+  --nadhr-fallback-surface-sunken: #eceeee;
+  --nadhr-fallback-text: #161a1a;
+  --nadhr-fallback-text-muted: #5a6464;
+  --nadhr-fallback-border: #d5dada;
+  --nadhr-fallback-danger: #b3261e;
+  --nadhr-fallback-danger-surface: #fbeae8;
+  --nadhr-fallback-success: #1f7a3d;
+
+  --nadhr-accent: var(--color-sys-primary, var(--nadhr-fallback-accent));
+  --nadhr-on-accent: var(--color-sys-on-primary, var(--nadhr-fallback-on-accent));
+  --nadhr-surface: var(--color-sys-base, var(--nadhr-fallback-surface));
+  --nadhr-surface-raised: var(--color-sys-surface, var(--nadhr-fallback-surface-raised));
+  --nadhr-surface-sunken: var(--color-sys-surface-container,
+                              var(--nadhr-fallback-surface-sunken));
+  --nadhr-text: var(--color-sys-on-surface, var(--nadhr-fallback-text));
+  --nadhr-text-muted: var(--color-sys-on-surface-subtle, var(--nadhr-fallback-text-muted));
+  --nadhr-border: var(--color-sys-divider, var(--nadhr-fallback-border));
+  --nadhr-danger: var(--color-sys-error, var(--nadhr-fallback-danger));
+  --nadhr-danger-surface: var(--nadhr-fallback-danger-surface);
+  --nadhr-success: var(--nadhr-fallback-success);
+  --nadhr-focus-ring: var(--color-sys-state-focus-ring, var(--nadhr-accent));
+
+  /* Typography: system UI fonts, which cover Arabic on every platform. */
+  --nadhr-font: system-ui, "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Geeza Pro",
+                sans-serif;
+  --nadhr-font-mono: ui-monospace, "Cascadia Mono", Consolas, "Noto Sans Mono", monospace;
+  --nadhr-text-xs: 0.75rem;
+  --nadhr-text-sm: 0.8125rem;
+  --nadhr-text-md: 0.9375rem;
+  --nadhr-text-lg: 1.125rem;
+  --nadhr-text-xl: 1.5rem;
+  --nadhr-text-2xl: 2rem;
+  --nadhr-line-height: 1.5;
+
+  /* Spacing (4 px grid), radii, elevation. */
+  --nadhr-space-1: 4px;
+  --nadhr-space-2: 8px;
+  --nadhr-space-3: 12px;
+  --nadhr-space-4: 16px;
+  --nadhr-space-5: 24px;
+  --nadhr-space-6: 32px;
+  --nadhr-space-7: 48px;
+  --nadhr-radius-sm: 6px;
+  --nadhr-radius-md: 10px;
+  --nadhr-radius-lg: 16px;
+  --nadhr-radius-full: 999px;
+  --nadhr-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.06);
+
+  /* Motion: short and optional (reduced motion below). */
+  --nadhr-duration-fast: 120ms;
+  --nadhr-duration-normal: 180ms;
+  --nadhr-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nadhr-fallback-accent: #4fd1c5;
+    --nadhr-fallback-on-accent: #00201e;
+    --nadhr-fallback-surface: #121515;
+    --nadhr-fallback-surface-raised: #1b1f1f;
+    --nadhr-fallback-surface-sunken: #0d0f0f;
+    --nadhr-fallback-text: #e4e8e8;
+    --nadhr-fallback-text-muted: #9aa5a5;
+    --nadhr-fallback-border: #313838;
+    --nadhr-fallback-danger: #f2b8b5;
+    --nadhr-fallback-danger-surface: #3a1d1b;
+    --nadhr-fallback-success: #7dd89b;
+    --nadhr-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nadhr-duration-fast: 0ms;
+    --nadhr-duration-normal: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --nadhr-accent: Highlight;
+    --nadhr-on-accent: HighlightText;
+    --nadhr-border: CanvasText;
+    --nadhr-focus-ring: Highlight;
+  }
+}
