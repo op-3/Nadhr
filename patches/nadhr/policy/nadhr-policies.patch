@@ -1,8 +1,8 @@
 # Nadhr: enterprise policies for Nadhr's features (definitions in
 # overlay/components/policy/resources/templates/policy_definitions/NadhrBrowser):
-# threat protection on/off, allowlist and continue-anyway, browser layout,
-# performance mode, skipping first-run setup. Mapped to Nadhr's prefs; ids
-# follow upstream's last id at 158 (1496).
+# threat protection on/off, allowlist, continue-anyway, update mirror and its
+# trusted root; browser layout; performance mode; skipping first-run setup.
+# Mapped to Nadhr's prefs; ids follow upstream's last id at 158 (1496).
 
 --- a/chrome/browser/policy/BUILD.gn
 +++ b/chrome/browser/policy/BUILD.gn
@@ -24,7 +24,7 @@
  #include "components/autofill/core/browser/permissions/autofill_policy_handler.h"
  #include "components/autofill/core/browser/policy/autofill_gen_ai_settings_policy_handler.h"
  #include "components/autofill/core/common/autofill_prefs.h"
-@@ -307,6 +308,25 @@
+@@ -307,6 +308,31 @@
  // clang-format off
  const PolicyToPreferenceMapEntry kSimplePolicyMap[] = {
  // Policies for all platforms - Start
@@ -47,12 +47,18 @@
 +  { key::kNadhrSkipOnboarding,
 +    nadhr::prefs::kOnboardingCompleted,
 +    base::Value::Type::BOOLEAN },
++  { key::kNadhrThreatProtectionUpdateUrl,
++    nadhr::prefs::kThreatProtectionUpdateUrl,
++    base::Value::Type::STRING },
++  { key::kNadhrThreatProtectionTrustedRoot,
++    nadhr::prefs::kThreatProtectionTrustedRoot,
++    base::Value::Type::STRING },
    { key::kAdsSettingForIntrusiveAdsSites,
      prefs::kManagedDefaultAdsSetting,
      base::Value::Type::INTEGER },
 --- a/components/policy/resources/templates/policies.yaml
 +++ b/components/policy/resources/templates/policies.yaml
-@@ -1495,6 +1495,12 @@
+@@ -1495,6 +1495,14 @@
    1494: ManagedClientCertificateForBrowserConfig
    1495: ManagedClientCertificateForUserConfig
    1496: GeminiEnterpriseUrl
@@ -62,6 +68,8 @@
 +  1500: NadhrBrowserLayout
 +  1501: NadhrPerformanceMode
 +  1502: NadhrSkipOnboarding
++  1503: NadhrThreatProtectionUpdateUrl
++  1504: NadhrThreatProtectionTrustedRoot
  
  atomic_groups:
    1: Homepage

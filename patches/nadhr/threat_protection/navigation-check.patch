@@ -1,12 +1,13 @@
 # Nadhr: in-browser threat protection (overlay/chrome/browser/nadhr/threat_protection).
 # Checks http(s) navigations and redirects against locally installed, openly
 # licensed threat lists and shows a warning page; registered next to the
-# lookalike-URL check. Compiled into chrome/browser:core to avoid a new
+# lookalike-URL check. Lists update from a policy-configured mirror, verified
+# with The Update Framework. Compiled into chrome/browser:core to avoid a new
 # dependency edge.
 
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
-@@ -1016,6 +1016,14 @@
+@@ -1016,6 +1016,18 @@
      "chrome_content_browser_client_binder_policies.h",
      "chrome_content_browser_client_navigation_throttles.cc",
      "chrome_content_browser_client_navigation_throttles.h",
@@ -18,10 +19,14 @@
 +    "//chrome/browser/nadhr/threat_protection/threat_list_store.h",
 +    "//chrome/browser/nadhr/threat_protection/threat_navigation_throttle.cc",
 +    "//chrome/browser/nadhr/threat_protection/threat_navigation_throttle.h",
++    "//chrome/browser/nadhr/threat_protection/threat_list_updater.cc",
++    "//chrome/browser/nadhr/threat_protection/threat_list_updater.h",
++    "//chrome/browser/nadhr/threat_protection/tuf_verifier.cc",
++    "//chrome/browser/nadhr/threat_protection/tuf_verifier.h",
      "chrome_content_browser_client_receiver_bindings.cc",
      "chrome_resource_bundle_helper.cc",
      "chrome_resource_bundle_helper.h",
-@@ -1048,6 +1056,8 @@
+@@ -1048,6 +1060,8 @@
    }
  
    deps = [

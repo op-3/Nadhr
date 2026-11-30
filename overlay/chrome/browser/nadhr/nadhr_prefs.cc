@@ -3,6 +3,8 @@
 
 #include "chrome/browser/nadhr/nadhr_prefs.h"
 
+#include <string>
+
 #include "chrome/browser/nadhr/nadhr_pref_names.h"
 #include "components/pref_registry/pref_registry_syncable.h"
 #include "components/prefs/pref_registry_simple.h"
@@ -22,6 +24,8 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
   registry->RegisterIntegerPref(prefs::kPerformanceMode,
                                 static_cast<int>(PerformanceMode::kAdaptive));
   registry->RegisterIntegerPref(prefs::kPerformanceModeApplied, -1);
+  registry->RegisterStringPref(prefs::kThreatProtectionUpdateUrl, std::string());
+  registry->RegisterStringPref(prefs::kThreatProtectionTrustedRoot, std::string());
 }
 
 }  // namespace nadhr

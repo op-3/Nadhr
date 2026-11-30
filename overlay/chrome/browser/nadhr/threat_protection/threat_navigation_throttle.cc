@@ -11,6 +11,7 @@
 #include "chrome/browser/nadhr/nadhr_pref_names.h"
 #include "chrome/browser/nadhr/threat_protection/threat_blocking_page.h"
 #include "chrome/browser/nadhr/threat_protection/threat_list_store.h"
+#include "chrome/browser/nadhr/threat_protection/threat_list_updater.h"
 #include "chrome/browser/profiles/profile.h"
 #include "components/prefs/pref_service.h"
 #include "components/security_interstitials/content/security_interstitial_tab_helper.h"
@@ -53,6 +54,7 @@ void ThreatNavigationThrottle::MaybeCreateAndAdd(
     return;
   }
   ThreatListStore::Get()->EnsureLoaded();
+  StartThreatListUpdates();  // Once per session; no-op unless set by policy.
   registry.AddThrottle(std::make_unique<ThreatNavigationThrottle>(registry));
 }
 

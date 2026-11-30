@@ -41,6 +41,13 @@ inline constexpr char kPerformanceMode[] = "nadhr.performance_mode";
 // mode apply on first run, without rewriting user changes on later launches.
 inline constexpr char kPerformanceModeApplied[] = "nadhr.performance_mode_applied";
 
+// Signed threat-list updates (threat_intel/repository.py layout): the mirror's
+// base URL (http(s) or file) and the trusted root.json of that repository.
+// Both are set by policy; with either empty, no updates are fetched.
+inline constexpr char kThreatProtectionUpdateUrl[] = "nadhr.threat_protection.update_url";
+inline constexpr char kThreatProtectionTrustedRoot[] =
+    "nadhr.threat_protection.trusted_root";
+
 }  // namespace nadhr::prefs
 
 namespace nadhr {

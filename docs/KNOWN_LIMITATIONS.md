@@ -57,3 +57,15 @@ Runtime-tested on Windows (blocking, policy off switch, managed storage,
   no component updater to deliver it. DRM-protected streaming is therefore
   expected **not** to work. This is to be confirmed by testing and documented
   in a compatibility policy.
+
+## Threat protection in the browser (not yet compiled)
+
+- A new install has no threat lists: there is no Nadhr-run update server and
+  no lists are bundled in releases yet. Organizations can serve lists from
+  their own mirror (`threat_intel/` tooling) with the
+  NadhrThreatProtectionUpdateUrl and NadhrThreatProtectionTrustedRoot policies.
+- Coverage of the openly licensed lists is limited (mainly Poland-targeted);
+  see THREAT_PROTECTION.md.
+- Until the lists finish loading after startup (a fraction of a second),
+  navigations are not checked.
+- "Continue anyway" is remembered for the browsing session only.

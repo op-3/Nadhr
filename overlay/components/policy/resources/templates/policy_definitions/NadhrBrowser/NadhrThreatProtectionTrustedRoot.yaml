@@ -1,0 +1,18 @@
+caption: Trusted root for Nadhr threat-list updates
+desc: |-
+  The contents of the 1.root.json file of the repository set by the <ph name="UPDATE_URL_POLICY_NAME">NadhrThreatProtectionUpdateUrl</ph> policy. Nadhr trusts lists only if their signatures chain to this root; each later root must be signed by the one before it.
+
+  If this policy is unset, no lists are downloaded.
+example_value: '{"signatures": [], "signed": {"_type": "root"}}'
+features:
+  dynamic_refresh: true
+  per_profile: false
+owners:
+- file://components/policy/OWNERS
+schema:
+  type: string
+supported_on:
+- chrome.*:158-
+tags:
+- system-security
+type: string

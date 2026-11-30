@@ -1,0 +1,18 @@
+caption: Mirror for Nadhr threat-list updates
+desc: |-
+  Base URL of a signed threat-list repository, as published by Nadhr's threat_intel tooling: an https:// address, or a file:// path for offline and restricted networks. Nadhr downloads updated lists from it every few hours and verifies them with The Update Framework against the root set by the <ph name="TRUSTED_ROOT_POLICY_NAME">NadhrThreatProtectionTrustedRoot</ph> policy.
+
+  If this policy or the trusted root is unset, no lists are downloaded. There is no Nadhr-operated update server.
+example_value: https://threat-lists.example.com/nadhr/
+features:
+  dynamic_refresh: true
+  per_profile: false
+owners:
+- file://components/policy/OWNERS
+schema:
+  type: string
+supported_on:
+- chrome.*:158-
+tags:
+- system-security
+type: string
