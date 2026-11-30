@@ -302,8 +302,10 @@ def gn_args(args):
         flags['chrome_pgo_phase'] = '0'  # the tarball ships without PGO profiles
     if args.dev:
         flags.update(DEV_GN_ARGS)
-    if args.ci:
-        # Compiles run on every core; links are memory-hungry, so one at a time.
+    # Compiles run on every core; links are memory-hungry, so one at a time.
+    # Official builds use ThinLTO, where GN forbids setting this and sizes the
+    # link pool from the machine's memory itself (concurrent_links.gni).
+    if args.ci and flags.get('is_official_build') != 'true' and flags.get('use_thin_lto') != 'true':
         flags['concurrent_links'] = '1'
     return flags
 
