@@ -23,6 +23,15 @@ inline constexpr char kOnboardingLastStep[] = "nadhr.onboarding.last_step";
 // Mapped from the NadhrThreatProtectionEnabled policy.
 inline constexpr char kThreatProtectionEnabled[] = "nadhr.threat_protection.enabled";
 
+// Domains never blocked by threat protection (subdomains included). Mapped
+// from the NadhrThreatProtectionAllowlistDomains policy.
+inline constexpr char kThreatProtectionAllowlist[] = "nadhr.threat_protection.allowlist";
+
+// Whether the warning page offers "continue anyway". Mapped from the
+// NadhrThreatProtectionProceedAnywayDisabled policy (inverted).
+inline constexpr char kThreatProtectionProceedAllowed[] =
+    "nadhr.threat_protection.proceed_allowed";
+
 // Local state prefs.
 
 // Adaptive Resource Engine mode, a `nadhr::PerformanceMode`.

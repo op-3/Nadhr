@@ -899,5 +899,50 @@
     "pages": [
       "performance"
     ]
+  },
+  "IDS_NADHR_THREAT_TITLE": {
+    "desc": "Tab title of the dangerous-site warning page.",
+    "en": "Dangerous site",
+    "ar": "موقع خطير"
+  },
+  "IDS_NADHR_THREAT_HEADING": {
+    "desc": "Heading of the dangerous-site warning page.",
+    "en": "This site may be dangerous",
+    "ar": "قد يكون هذا الموقع خطيرًا"
+  },
+  "IDS_NADHR_THREAT_PRIMARY": {
+    "desc": "Warning page: why the page was blocked. $1 is the hostname, e.g. login.example.com.",
+    "en": "<ph name=\"HOST\"><ex>login.example.com</ex>$1</ph> is on a list of phishing or malware sites. It may try to steal your passwords or harm your device.",
+    "ar": "الموقع <ph name=\"HOST\"/> مُدرج في قائمة لمواقع التصيّد الاحتيالي أو البرمجيات الضارة. قد يحاول سرقة كلمات مرورك أو إلحاق الضرر بجهازك."
+  },
+  "IDS_NADHR_THREAT_EXPLANATION": {
+    "desc": "Warning page details. $1 is the name of the list file, e.g. cert-polska.ntpl.",
+    "en": "Nadhr checked this site on your device against openly licensed threat lists (list: <ph name=\"LIST\"><ex>cert-polska.ntpl</ex>$1</ph>). Lists can be wrong. If you trust this site, your organization or you can allow it.",
+    "ar": "تحقّق نظر من هذا الموقع على جهازك مقارنةً بقوائم تهديدات مفتوحة الترخيص (القائمة: <ph name=\"LIST\"/>). قد تكون القوائم خاطئة. إن كنت تثق بهذا الموقع، يمكنك أنت أو مؤسستك السماح به."
+  },
+  "IDS_NADHR_THREAT_PROCEED": {
+    "desc": "Warning page link: open the site anyway. $1 is the hostname.",
+    "en": "Continue to <ph name=\"HOST\"><ex>login.example.com</ex>$1</ph> (unsafe)",
+    "ar": "المتابعة إلى <ph name=\"HOST\"/> (غير آمن)"
+  },
+  "IDS_NADHR_THREAT_PROCEED_DISABLED": {
+    "desc": "Warning page: shown when policy does not allow opening the site.",
+    "en": "Your organization does not allow opening this site.",
+    "ar": "لا تسمح مؤسستك بفتح هذا الموقع."
+  },
+  "IDS_NADHR_THREAT_BACK": {
+    "desc": "Warning page main button.",
+    "en": "Back to safety",
+    "ar": "العودة إلى الأمان"
+  },
+  "IDS_NADHR_THREAT_DETAILS": {
+    "desc": "Warning page button: show details.",
+    "en": "Details",
+    "ar": "التفاصيل"
+  },
+  "IDS_NADHR_THREAT_HIDE_DETAILS": {
+    "desc": "Warning page button: hide details.",
+    "en": "Hide details",
+    "ar": "إخفاء التفاصيل"
   }
 }

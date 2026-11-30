@@ -101,4 +101,13 @@
 <translation id="5995663082570983358">الرسوميات</translation>
 <translation id="4808294607580890383">خدمة</translation>
 <translation id="7138678301420049075">أخرى</translation>
+<translation id="8079976827192572403">موقع خطير</translation>
+<translation id="6017943752536675884">قد يكون هذا الموقع خطيرًا</translation>
+<translation id="5466428216530498">الموقع <ph name="HOST"/> مُدرج في قائمة لمواقع التصيّد الاحتيالي أو البرمجيات الضارة. قد يحاول سرقة كلمات مرورك أو إلحاق الضرر بجهازك.</translation>
+<translation id="7527184423439706602">تحقّق نظر من هذا الموقع على جهازك مقارنةً بقوائم تهديدات مفتوحة الترخيص (القائمة: <ph name="LIST"/>). قد تكون القوائم خاطئة. إن كنت تثق بهذا الموقع، يمكنك أنت أو مؤسستك السماح به.</translation>
+<translation id="3764776981645672813">المتابعة إلى <ph name="HOST"/> (غير آمن)</translation>
+<translation id="1574011061540542547">لا تسمح مؤسستك بفتح هذا الموقع.</translation>
+<translation id="6264485186158353794">العودة إلى الأمان</translation>
+<translation id="4522570452068850558">التفاصيل</translation>
+<translation id="3586931643579894722">إخفاء التفاصيل</translation>
 </translationbundle>

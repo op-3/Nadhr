@@ -396,6 +396,33 @@
       <message name="IDS_NADHR_PERFORMANCE_TYPE_OTHER" desc="Process type: anything else.">
         Other
       </message>
+      <message name="IDS_NADHR_THREAT_TITLE" desc="Tab title of the dangerous-site warning page.">
+        Dangerous site
+      </message>
+      <message name="IDS_NADHR_THREAT_HEADING" desc="Heading of the dangerous-site warning page.">
+        This site may be dangerous
+      </message>
+      <message name="IDS_NADHR_THREAT_PRIMARY" desc="Warning page: why the page was blocked. $1 is the hostname, e.g. login.example.com.">
+        <ph name="HOST"><ex>login.example.com</ex>$1</ph> is on a list of phishing or malware sites. It may try to steal your passwords or harm your device.
+      </message>
+      <message name="IDS_NADHR_THREAT_EXPLANATION" desc="Warning page details. $1 is the name of the list file, e.g. cert-polska.ntpl.">
+        Nadhr checked this site on your device against openly licensed threat lists (list: <ph name="LIST"><ex>cert-polska.ntpl</ex>$1</ph>). Lists can be wrong. If you trust this site, your organization or you can allow it.
+      </message>
+      <message name="IDS_NADHR_THREAT_PROCEED" desc="Warning page link: open the site anyway. $1 is the hostname.">
+        Continue to <ph name="HOST"><ex>login.example.com</ex>$1</ph> (unsafe)
+      </message>
+      <message name="IDS_NADHR_THREAT_PROCEED_DISABLED" desc="Warning page: shown when policy does not allow opening the site.">
+        Your organization does not allow opening this site.
+      </message>
+      <message name="IDS_NADHR_THREAT_BACK" desc="Warning page main button.">
+        Back to safety
+      </message>
+      <message name="IDS_NADHR_THREAT_DETAILS" desc="Warning page button: show details.">
+        Details
+      </message>
+      <message name="IDS_NADHR_THREAT_HIDE_DETAILS" desc="Warning page button: hide details.">
+        Hide details
+      </message>
     </messages>
   </release>
 </grit>

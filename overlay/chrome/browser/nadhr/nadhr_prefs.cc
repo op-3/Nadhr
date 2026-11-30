@@ -14,6 +14,8 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
   registry->RegisterBooleanPref(prefs::kOnboardingCompleted, false);
   registry->RegisterIntegerPref(prefs::kOnboardingLastStep, 0);
   registry->RegisterBooleanPref(prefs::kThreatProtectionEnabled, true);
+  registry->RegisterListPref(prefs::kThreatProtectionAllowlist);
+  registry->RegisterBooleanPref(prefs::kThreatProtectionProceedAllowed, true);
 }
 
 void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
