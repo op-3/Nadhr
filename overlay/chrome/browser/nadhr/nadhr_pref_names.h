@@ -19,6 +19,10 @@ inline constexpr char kOnboardingCompleted[] = "nadhr.onboarding.completed";
 // Last onboarding step shown, so an interrupted onboarding resumes there.
 inline constexpr char kOnboardingLastStep[] = "nadhr.onboarding.last_step";
 
+// Whether navigations to sites on Nadhr's threat lists show a warning page.
+// Mapped from the NadhrThreatProtectionEnabled policy.
+inline constexpr char kThreatProtectionEnabled[] = "nadhr.threat_protection.enabled";
+
 // Local state prefs.
 
 // Adaptive Resource Engine mode, a `nadhr::PerformanceMode`.

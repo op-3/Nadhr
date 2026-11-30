@@ -1,0 +1,43 @@
+# Copyright 2026 The Nadhr Authors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+import("//extensions/buildflags/buildflags.gni")
+
+assert(!is_android)
+
+# Nadhr's WebUI pages: onboarding (chrome://nadhr-welcome), New Tab
+# (chrome://nadhr-newtab) and the Performance Center
+# (chrome://nadhr-performance). Registered in chrome_web_ui_configs.cc.
+source_set("nadhr") {
+  sources = [
+    "nadhr_onboarding_handler.cc",
+    "nadhr_onboarding_handler.h",
+    "nadhr_onboarding_ui.cc",
+    "nadhr_onboarding_ui.h",
+    "nadhr_webui_strings.h",
+  ]
+  deps = [
+    "//base",
+    "//chrome/app:nadhr_strings",
+    "//chrome/browser:browser_process",
+    "//chrome/browser/lifetime",
+    "//chrome/browser/nadhr:prefs",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/resources/nadhr:resources",
+    "//chrome/browser/search_engines",
+    "//chrome/browser/themes",
+    "//chrome/browser/ui/webui/settings",
+    "//chrome/common:constants",
+    "//components/content_settings/core/browser",
+    "//components/language/core/browser",
+    "//components/prefs",
+    "//components/search_engines",
+    "//content/public/browser",
+    "//ui/base",
+    "//ui/webui",
+    "//url",
+  ]
+  if (enable_extensions_core) {
+    deps += [ "//extensions/browser" ]
+  }
+}

@@ -28,6 +28,10 @@ jobs:
           git diff --exit-code .github/workflows/
       - name: Nadhr strings are generated and resolve in every language (GRIT)
         run: python devutils/generate_strings.py --check
+      - name: GN labels and C++ includes added by Nadhr exist upstream
+        run: |
+          python devutils/check_gn_labels.py
+          python devutils/check_includes.py
       - name: WebUI resource list is up to date
         run: python devutils/generate_webui_grd.py --check
       - name: Nadhr WebUI pages render in a real browser (English and Arabic)
