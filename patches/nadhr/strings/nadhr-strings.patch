@@ -1,0 +1,65 @@
+# Nadhr: build Nadhr's own UI strings (chrome/app/nadhr_strings.grd, generated
+# from resources/strings/nadhr_strings.json) into every locale pak, and reserve
+# resource ids for the strings and Nadhr's WebUI pages.
+
+--- a/chrome/app/BUILD.gn
++++ b/chrome/app/BUILD.gn
+@@ -125,6 +125,13 @@
+       ":generated_resources_grd",
+     ]
+   }
++}
++
++# Nadhr's own UI strings (generated from resources/strings/nadhr_strings.json).
++grit_strings("nadhr_strings") {
++  source = "nadhr_strings.grd"
++  output_dir = "$root_gen_dir/chrome"
++  outputs = [ "grit/nadhr_strings.h" ]
+ }
+ 
+ grit_strings("branded_strings") {
+--- a/chrome/chrome_repack_locales.gni
++++ b/chrome/chrome_repack_locales.gni
+@@ -25,6 +25,7 @@
+       "${root_gen_dir}/chrome/branded_strings_",
+       "${root_gen_dir}/chrome/generated_resources_",
+       "${root_gen_dir}/chrome/locale_settings_",
++      "${root_gen_dir}/chrome/nadhr_strings_",
+       "${root_gen_dir}/chrome/platform_locale_settings_",
+       "${root_gen_dir}/components/omnibox/resources/omnibox_pedal_synonyms_",
+       "${root_gen_dir}/components/strings/components_branded_strings_",
+@@ -49,6 +50,7 @@
+     deps += [
+       "//chrome/app:branded_strings",
+       "//chrome/app:generated_resources",
++      "//chrome/app:nadhr_strings",
+       "//chrome/app/resources:locale_settings",
+       "//chrome/app/resources:platform_locale_settings",
+       "//components/omnibox/resources:omnibox_pedal_synonyms",
+--- a/tools/gritsettings/resource_ids.spec
++++ b/tools/gritsettings/resource_ids.spec
+@@ -1803,6 +1803,24 @@
+     "includes": [10140],
+   },
+ 
++  # Nadhr.
++  "chrome/app/nadhr_strings.grd": {
++    "META": {"sizes": {"messages": [500],}},
++    "messages": [10160],
++  },
++  "<(SHARED_INTERMEDIATE_DIR)/chrome/browser/resources/nadhr/onboarding/resources.grd": {
++    "META": {"sizes": {"includes": [100]}},
++    "includes": [10180],
++  },
++  "<(SHARED_INTERMEDIATE_DIR)/chrome/browser/resources/nadhr/newtab/resources.grd": {
++    "META": {"sizes": {"includes": [100]}},
++    "includes": [10200],
++  },
++  "<(SHARED_INTERMEDIATE_DIR)/chrome/browser/resources/nadhr/performance/resources.grd": {
++    "META": {"sizes": {"includes": [100]}},
++    "includes": [10220],
++  },
++
+   "<(SHARED_INTERMEDIATE_DIR)/THIS_IS_A_PLACEHOLDER.grd": {
+     "META": {"sizes": {"includes": [800]}},
+     "includes": [12000],
