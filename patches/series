@@ -7,3 +7,4 @@ nadhr/ublock/restrict-component-privileges.patch
 nadhr/ublock/component-l10n.patch
 nadhr/ublock/managed-storage-schema.patch
 nadhr/ublock/policy-disable.patch
+nadhr/layout/layout-presets.patch

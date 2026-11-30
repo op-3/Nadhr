@@ -1,0 +1,15 @@
+# Copyright 2026 The Nadhr Authors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Nadhr's own prefs. A leaf target: anything may depend on it.
+source_set("prefs") {
+  sources = [
+    "nadhr_pref_names.h",
+    "nadhr_prefs.cc",
+    "nadhr_prefs.h",
+  ]
+  deps = [
+    "//components/pref_registry",
+    "//components/prefs",
+  ]
+}

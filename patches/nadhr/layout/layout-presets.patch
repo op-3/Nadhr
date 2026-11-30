@@ -1,0 +1,124 @@
+# Nadhr: browser layout presets (Classic, Modern, Focus).
+# Registers Nadhr's prefs, makes vertical tabs (Modern) the default, creates a
+# nadhr::LayoutController per normal window (overlay/chrome/browser/nadhr/layout),
+# and lets Settings read and write the nadhr.layout pref.
+
+--- a/chrome/browser/extensions/api/settings_private/prefs_util.cc
++++ b/chrome/browser/extensions/api/settings_private/prefs_util.cc
+@@ -287,6 +287,8 @@
+       settings_api::PrefType::kBoolean;
+   (*s_allowlist)[::prefs::kVerticalTabsExpandOnHoverEnabled] =
+       settings_api::PrefType::kBoolean;
++  // Nadhr layout preset (chrome/browser/nadhr/nadhr_pref_names.h).
++  (*s_allowlist)["nadhr.layout"] = settings_api::PrefType::kNumber;
+   (*s_allowlist)[::prefs::kTabSearchPinnedToTabstrip] =
+       settings_api::PrefType::kBoolean;
+   (*s_allowlist)[::prefs::kTabScrollButtonsPinnedToTabstrip] =
+--- a/chrome/browser/prefs/browser_prefs.cc
++++ b/chrome/browser/prefs/browser_prefs.cc
+@@ -95,6 +95,7 @@
+ #include "chrome/browser/ui/safety_hub/safety_hub_prefs.h"
+ #include "chrome/browser/ui/tabs/organizer/organizer_prefs.h"
+ #include "chrome/browser/ui/tabs/tab_strip_prefs.h"
++#include "chrome/browser/nadhr/nadhr_prefs.h"
+ #include "chrome/browser/ui/toolbar/chrome_labs/chrome_labs_prefs.h"
+ #include "chrome/browser/ui/toolbar/chrome_location_bar_model_delegate.h"
+ #include "chrome/browser/ui/toolbar/toolbar_pref_names.h"
+@@ -1721,6 +1722,7 @@
+       registry);
+ #endif
+   autofill::prefs::RegisterLocalStatePrefs(registry);
++  nadhr::RegisterLocalStatePrefs(registry);
+   breadcrumbs::RegisterPrefs(registry);
+   browser_shutdown::RegisterPrefs(registry);
+   BrowserProcessImpl::RegisterPrefs(registry);
+@@ -2506,6 +2508,7 @@
+   side_panel_prefs::RegisterProfilePrefs(registry);
+ 
+   tabs::RegisterProfilePrefs(registry);
++  nadhr::RegisterProfilePrefs(registry);
+ 
+   CertificateManagerPageHandler::RegisterProfilePrefs(registry);
+ 
+--- a/chrome/browser/prefs/BUILD.gn
++++ b/chrome/browser/prefs/BUILD.gn
+@@ -59,6 +59,7 @@
+   deps = [
+     ":prefs",
+     ":util",
++    "//chrome/browser/nadhr:prefs",
+     "//chrome/browser:browser_process",
+     "//chrome/browser:browser_process_impl",
+     "//chrome/browser:chrome_content_browser_client",
+--- a/chrome/browser/ui/browser_window/internal/browser_window_features.cc
++++ b/chrome/browser/ui/browser_window/internal/browser_window_features.cc
+@@ -113,6 +113,7 @@
+ #include "chrome/browser/ui/tabs/tab_strip_prefs.h"
+ #include "chrome/browser/ui/tabs/vertical_tab_iph_controller.h"
+ #include "chrome/browser/ui/tabs/vertical_tab_strip_state_controller_impl.h"
++#include "chrome/browser/nadhr/layout/nadhr_layout_controller.h"
+ #include "chrome/browser/ui/toasts/toast_features.h"
+ #include "chrome/browser/ui/toasts/toast_service.h"
+ #include "chrome/browser/ui/toolbar/avatar_toolbar_iph_controller.h"
+@@ -628,6 +629,8 @@
+                 SessionServiceFactory::GetForProfile(browser_->GetProfile()),
+                 browser_->GetSessionID(), restored_state_collapsed,
+                 restored_state_uncollapsed_width);
++    nadhr_layout_controller_ = std::make_unique<nadhr::LayoutController>(
++        *browser, profile->GetPrefs());
+ 
+     // This relies on the vertical tab strip state controller.
+     if (organizer_panel::IsOrganizerPanelFeatureEnabled()) {
+--- a/chrome/browser/ui/browser_window/internal/BUILD.gn
++++ b/chrome/browser/ui/browser_window/internal/BUILD.gn
+@@ -61,6 +61,8 @@
+     ]
+   } else {
+     sources += [
++      "//chrome/browser/nadhr/layout/nadhr_layout_controller.cc",
++      "//chrome/browser/nadhr/layout/nadhr_layout_controller.h",
+       "browser_window_features.cc",
+       "browser_window_interface_iterator_non_android.cc",
+       "create_browser_window_non_android.cc",
+@@ -176,6 +178,8 @@
+       "//components/profile_metrics",
+       "//components/saved_tab_groups/public",
+       "//components/search",
++      "//chrome/browser/nadhr:prefs",
++      "//components/bookmarks/common",
+     ]
+ 
+     if (is_win || is_mac) {
+--- a/chrome/browser/ui/browser_window/public/browser_window_features.h
++++ b/chrome/browser/ui/browser_window/public/browser_window_features.h
+@@ -49,6 +49,9 @@
+ class BrowserLiveTabContext;
+ namespace sessions {
+ class LiveTabContext;
++}
++namespace nadhr {
++class LayoutController;
+ }
+ class BrowserLocationBarModelDelegate;
+ class BrowserSelectFileDialogController;
+@@ -461,6 +464,8 @@
+   std::unique_ptr<VerticalTabIphController> vertical_tab_iph_controller_;
+   std::unique_ptr<tabs::VerticalTabStripStateController>
+       vertical_tab_strip_state_controller_;
++  // Nadhr: applies the layout preset; uses the controller above.
++  std::unique_ptr<nadhr::LayoutController> nadhr_layout_controller_;
+ 
+   // Must come after fullscreen_controller_.
+   std::unique_ptr<WindowFeatureController> window_feature_controller_;
+--- a/chrome/browser/ui/tabs/tab_strip_prefs.cc
++++ b/chrome/browser/ui/tabs/tab_strip_prefs.cc
+@@ -25,7 +25,8 @@
+   registry->RegisterBooleanPref(prefs::kOrganizerPanelPinnedToTabstrip, true);
+   registry->RegisterBooleanPref(prefs::kEverythingMenuPinnedToTabstrip, true);
+   registry->RegisterBooleanPref(prefs::kTabScrollButtonsPinnedToTabstrip, true);
+-  registry->RegisterBooleanPref(prefs::kVerticalTabsEnabled, false);
++  // Nadhr: the default layout (Modern) uses vertical tabs.
++  registry->RegisterBooleanPref(prefs::kVerticalTabsEnabled, true);
+   registry->RegisterBooleanPref(prefs::kVerticalTabsExpandOnHoverEnabled, true);
+   registry->RegisterBooleanPref(prefs::kVerticalTabsEnabledFirstTime, false);
+   registry->RegisterBooleanPref(prefs::kVerticalTabsCollapsedState, false);

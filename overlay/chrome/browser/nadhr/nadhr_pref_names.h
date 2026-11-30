@@ -1,0 +1,50 @@
+// Copyright 2026 The Nadhr Authors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#ifndef CHROME_BROWSER_NADHR_NADHR_PREF_NAMES_H_
+#define CHROME_BROWSER_NADHR_NADHR_PREF_NAMES_H_
+
+namespace nadhr::prefs {
+
+// Profile prefs.
+
+// Browser layout preset, a `nadhr::Layout`. Changing it rewrites the
+// Chromium prefs each layout is made of (see nadhr_layout_controller.cc).
+inline constexpr char kLayout[] = "nadhr.layout";
+
+// Whether the first-run onboarding (chrome://nadhr-welcome) was finished or
+// skipped in this profile.
+inline constexpr char kOnboardingCompleted[] = "nadhr.onboarding.completed";
+
+// Last onboarding step shown, so an interrupted onboarding resumes there.
+inline constexpr char kOnboardingLastStep[] = "nadhr.onboarding.last_step";
+
+// Local state prefs.
+
+// Adaptive Resource Engine mode, a `nadhr::PerformanceMode`.
+inline constexpr char kPerformanceMode[] = "nadhr.performance_mode";
+
+}  // namespace nadhr::prefs
+
+namespace nadhr {
+
+// Values of prefs::kLayout. Persisted: never renumber.
+enum class Layout {
+  kClassic = 0,
+  kModern = 1,
+  kFocus = 2,
+  kMaxValue = kFocus,
+};
+
+// Values of prefs::kPerformanceMode. Persisted: never renumber.
+enum class PerformanceMode {
+  kAdaptive = 0,
+  kUltraLightweight = 1,
+  kBalanced = 2,
+  kPerformance = 3,
+  kMaxValue = kPerformance,
+};
+
+}  // namespace nadhr
+
+#endif  // CHROME_BROWSER_NADHR_NADHR_PREF_NAMES_H_
