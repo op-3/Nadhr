@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Copyright 2026 The Nadhr Authors
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Test harness: renders the real onboarding code (overlay/...) with a fake
+     browser proxy and the real strings. Used by devutils/test_webui.py.
+     Query: ?lang=en|ar&step=N&theme=light|dark -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>pending</title>
+  <link rel="stylesheet" href="/overlay/chrome/browser/resources/nadhr/shared/nadhr_tokens.css">
+  <link rel="stylesheet" href="/overlay/chrome/browser/resources/nadhr/shared/nadhr_components.css">
+  <link rel="stylesheet" href="/overlay/chrome/browser/resources/nadhr/onboarding/onboarding.css">
+</head>
+<body>
+  <main id="app" class="onboarding" aria-live="polite"></main>
+  <script type="module">
+    import {Onboarding, STEPS} from '/overlay/chrome/browser/resources/nadhr/onboarding/app.js';
+    import {stringsFor, recordErrors, done} from '/devutils/webui_test/harness.js';
+
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') || 'en';
+    const step = Number(params.get('step') || 0);
+    recordErrors();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.style.colorScheme = params.get('theme') || 'light';
+
+    const calls = [];
+    const proxy = new Proxy({
+      getOnboardingState: async () => ({
+        step, layout: 1, theme: 0, language: lang, startupLanguage: lang,
+        languages: [{code: 'en-US', name: 'English'}, {code: 'ar', name: 'العربية'}],
+        languageManaged: false, themeManaged: false,
+        searchEngines: [
+          {id: 1, name: 'DuckDuckGo', host: 'duckduckgo.com'},
+          {id: 2, name: 'Brave Search', host: 'search.brave.com'},
+          {id: 3, name: 'Startpage', host: 'www.startpage.com'},
+        ],
+        defaultSearchEngine: 1, searchManaged: false,
+        contentBlockingEnabled: true, threatProtection: true, threatProtectionManaged: false,
+        blockThirdPartyCookies: true, cookiesManaged: true,
+        performanceMode: 0, performanceManaged: false, relaunchNeeded: step === 9,
+      }),
+      getImportProfiles: async () => [
+        {index: 0, name: 'Microsoft Edge', profileName: 'Default', history: true,
+         favorites: true, passwords: true, search: true, autofillFormData: true},
+        {index: 1, name: 'Mozilla Firefox', profileName: 'default-release', history: true,
+         favorites: true, passwords: false, search: true, autofillFormData: false},
+      ],
+      getDefaultBrowserState: async () => ({canBeDefault: true, canPin: true,
+        isDefault: false, isDisabledByPolicy: false, isUnknownError: false}),
+      onImportStatus: () => {},
+    }, {
+      get: (target, name) => target[name] ||
+          ((...args) => calls.push([name, ...args])),
+    });
+
+    const str = await stringsFor(lang, 'onboarding');
+    const app = new Onboarding(document.getElementById('app'), proxy, str);
+    await app.start();
+    // Exercise the controls of this step once, then check nothing threw.
+    for (const input of document.querySelectorAll('input[type=radio]:not(:checked)')) {
+      input.click();
+      break;
+    }
+    if (STEPS[step] === 'import') {
+      document.querySelector('.row-actions button')?.click();
+      const sent = calls.find((c) => c[0] === 'importData');
+      if (!sent || Object.keys(sent[2]).length !== 5) {
+        throw new Error('importData must send all five type keys: ' + JSON.stringify(sent));
+      }
+    }
+    await app.render();
+    done({step: STEPS[step], calls: calls.map((c) => c[0])});
+  </script>
+</body>
+</html>
