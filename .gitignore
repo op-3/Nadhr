@@ -8,3 +8,4 @@ __pycache__/
 # Threat-intel signing keys must never be committed.
 *.pem
 *.key
+devutils/.cache/

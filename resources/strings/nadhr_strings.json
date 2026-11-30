@@ -1,0 +1,12 @@
+{
+  "IDS_NADHR_PRODUCT_TAGLINE": {
+    "desc": "Nadhr's slogan, shown on the welcome screen and About page.",
+    "en": "Fast by nature. Private by design.",
+    "ar": "سريع بطبيعته. خاص بتصميمه."
+  },
+  "IDS_NADHR_TABS_SLEEPING": {
+    "desc": "Performance Center: number of tabs asleep to save memory.",
+    "en": "<ph name=\"COUNT\"><ex>3</ex>$1</ph> sleeping tabs",
+    "ar": "علامات تبويب نائمة: <ph name=\"COUNT\"/>"
+  }
+}
