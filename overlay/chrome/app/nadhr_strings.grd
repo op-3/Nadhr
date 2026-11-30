@@ -333,6 +333,69 @@
       <message name="IDS_NADHR_NEWTAB_CUSTOMIZE" desc="New Tab link to the appearance settings.">
         Customize Nadhr
       </message>
+      <message name="IDS_NADHR_PERFORMANCE_TITLE" desc="Title of the Performance Center page.">
+        Performance Center
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_DETAIL" desc="Performance Center introduction.">
+        How Nadhr and your tabs use this device’s memory and processor.
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_SUMMARY" desc="Accessible name of the summary section.">
+        Summary
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MEMORY_IN_USE" desc="Label: share of the device memory in use.">
+        Device memory in use
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MEMORY_OF" desc="Under the memory figure: total installed memory, e.g. &quot;of 8 GB&quot;.">
+        of <ph name="TOTAL"><ex>8 GB</ex>$1</ph>
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_SLEEPING_TABS" desc="Label: number of tabs put to sleep to save memory.">
+        Sleeping tabs
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_OPEN_TABS" desc="Under the sleeping tabs figure: number of open tabs.">
+        of <ph name="COUNT"><ex>12</ex>$1</ph> open tabs
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MODE_HEADING" desc="Heading of the performance mode selector.">
+        Performance mode
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MANAGED" desc="Shown when an organization policy sets the performance mode.">
+        Your organization manages the performance mode.
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_USAGE_HEADING" desc="Heading of the table of tabs and processes.">
+        Resource use
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_MEASURING" desc="Shown until the first measurement arrives.">
+        Measuring…
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_COLUMN_NAME" desc="Table column: tab or process name.">
+        Name
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_COLUMN_TYPE" desc="Table column: kind of process.">
+        Type
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_COLUMN_MEMORY" desc="Table column: memory use.">
+        Memory
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_COLUMN_CPU" desc="Table column: processor use, in percent.">
+        CPU %
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_TYPE_TAB" desc="Process type: a web page.">
+        Tab
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_TYPE_EXTENSION" desc="Process type: a browser extension.">
+        Extension
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_TYPE_BROWSER" desc="Process type: the browser itself.">
+        Browser
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_TYPE_GPU" desc="Process type: graphics.">
+        Graphics
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_TYPE_UTILITY" desc="Process type: a background service of the browser.">
+        Service
+      </message>
+      <message name="IDS_NADHR_PERFORMANCE_TYPE_OTHER" desc="Process type: anything else.">
+        Other
+      </message>
     </messages>
   </release>
 </grit>

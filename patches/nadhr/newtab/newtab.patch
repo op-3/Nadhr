@@ -1,6 +1,7 @@
-# Nadhr: Nadhr's New Tab page (chrome://nadhr-newtab) for chrome://newtab.
-# Registers the page and returns it from NewTabURLDetails::ForProfile (enterprise
-# policy and extension NTP overrides still take precedence, as before).
+# Nadhr: register Nadhr's New Tab page (chrome://nadhr-newtab) and Performance
+# Center (chrome://nadhr-performance), and use the New Tab page for
+# chrome://newtab (enterprise policy and extension NTP overrides still take
+# precedence, as before).
 
 --- a/chrome/browser/search/search.cc
 +++ b/chrome/browser/search/search.cc
@@ -39,19 +40,23 @@
  
 --- a/chrome/browser/ui/webui/chrome_web_ui_configs.cc
 +++ b/chrome/browser/ui/webui/chrome_web_ui_configs.cc
-@@ -40,6 +40,7 @@
+@@ -40,7 +40,9 @@
  #include "chrome/browser/ui/webui/location_internals/location_internals_ui.h"
  #include "chrome/browser/ui/webui/management/management_ui.h"
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#include "chrome/browser/ui/webui/nadhr/nadhr_newtab_ui.h"
  #include "chrome/browser/ui/webui/nadhr/nadhr_onboarding_ui.h"
++#include "chrome/browser/ui/webui/nadhr/nadhr_performance_ui.h"
  #endif
  #include "chrome/browser/ui/webui/media/media_engagement_ui.h"
-@@ -311,6 +312,7 @@
+ #include "chrome/browser/ui/webui/media/webrtc_logs_ui.h"
+@@ -311,7 +313,9 @@
    map.AddWebUIConfig(std::make_unique<LocationInternalsUIConfig>());
    map.AddWebUIConfig(std::make_unique<ManagementUIConfig>());
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +  map.AddWebUIConfig(std::make_unique<nadhr::NewTabUIConfig>());
    map.AddWebUIConfig(std::make_unique<nadhr::OnboardingUIConfig>());
++  map.AddWebUIConfig(std::make_unique<nadhr::PerformanceUIConfig>());
  #endif
    map.AddWebUIConfig(std::make_unique<MediaEngagementUIConfig>());
+   map.AddWebUIConfig(std::make_unique<MetricsInternalsUIConfig>());

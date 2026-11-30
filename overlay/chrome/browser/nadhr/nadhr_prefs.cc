@@ -19,6 +19,7 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
 void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
   registry->RegisterIntegerPref(prefs::kPerformanceMode,
                                 static_cast<int>(PerformanceMode::kAdaptive));
+  registry->RegisterIntegerPref(prefs::kPerformanceModeApplied, -1);
 }
 
 }  // namespace nadhr

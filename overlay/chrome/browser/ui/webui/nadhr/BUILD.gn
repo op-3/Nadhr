@@ -18,6 +18,10 @@ source_set("nadhr") {
     "nadhr_onboarding_handler.h",
     "nadhr_onboarding_ui.cc",
     "nadhr_onboarding_ui.h",
+    "nadhr_performance_handler.cc",
+    "nadhr_performance_handler.h",
+    "nadhr_performance_ui.cc",
+    "nadhr_performance_ui.h",
     "nadhr_webui_strings.h",
   ]
   deps = [
@@ -32,6 +36,9 @@ source_set("nadhr") {
     "//chrome/browser/profiles:profile",
     "//chrome/browser/resources/nadhr:resources",
     "//chrome/browser/search_engines",
+    "//chrome/browser/task_manager",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/tabs:tab_strip",
     "//chrome/browser/themes",
     "//chrome/browser/ui/webui/settings",
     "//chrome/common:constants",

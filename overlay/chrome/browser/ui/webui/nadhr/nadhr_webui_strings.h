@@ -91,6 +91,38 @@ inline constexpr webui::LocalizedString kOnboardingStrings[] = {
     {"onboardingReadySettingsNote", IDS_NADHR_ONBOARDING_READY_SETTINGS_NOTE},
 };
 
+inline constexpr webui::LocalizedString kPerformanceStrings[] = {
+    {"performanceModeAdaptive", IDS_NADHR_PERFORMANCE_MODE_ADAPTIVE},
+    {"performanceModeAdaptiveDescription", IDS_NADHR_PERFORMANCE_MODE_ADAPTIVE_DESCRIPTION},
+    {"performanceModeUltraLightweight", IDS_NADHR_PERFORMANCE_MODE_ULTRA_LIGHTWEIGHT},
+    {"performanceModeUltraLightweightDescription", IDS_NADHR_PERFORMANCE_MODE_ULTRA_LIGHTWEIGHT_DESCRIPTION},
+    {"performanceModeBalanced", IDS_NADHR_PERFORMANCE_MODE_BALANCED},
+    {"performanceModeBalancedDescription", IDS_NADHR_PERFORMANCE_MODE_BALANCED_DESCRIPTION},
+    {"performanceModePerformance", IDS_NADHR_PERFORMANCE_MODE_PERFORMANCE},
+    {"performanceModePerformanceDescription", IDS_NADHR_PERFORMANCE_MODE_PERFORMANCE_DESCRIPTION},
+    {"performanceTitle", IDS_NADHR_PERFORMANCE_TITLE},
+    {"performanceDetail", IDS_NADHR_PERFORMANCE_DETAIL},
+    {"performanceSummary", IDS_NADHR_PERFORMANCE_SUMMARY},
+    {"performanceMemoryInUse", IDS_NADHR_PERFORMANCE_MEMORY_IN_USE},
+    {"performanceMemoryOf", IDS_NADHR_PERFORMANCE_MEMORY_OF},
+    {"performanceSleepingTabs", IDS_NADHR_PERFORMANCE_SLEEPING_TABS},
+    {"performanceOpenTabs", IDS_NADHR_PERFORMANCE_OPEN_TABS},
+    {"performanceModeHeading", IDS_NADHR_PERFORMANCE_MODE_HEADING},
+    {"performanceManaged", IDS_NADHR_PERFORMANCE_MANAGED},
+    {"performanceUsageHeading", IDS_NADHR_PERFORMANCE_USAGE_HEADING},
+    {"performanceMeasuring", IDS_NADHR_PERFORMANCE_MEASURING},
+    {"performanceColumnName", IDS_NADHR_PERFORMANCE_COLUMN_NAME},
+    {"performanceColumnType", IDS_NADHR_PERFORMANCE_COLUMN_TYPE},
+    {"performanceColumnMemory", IDS_NADHR_PERFORMANCE_COLUMN_MEMORY},
+    {"performanceColumnCpu", IDS_NADHR_PERFORMANCE_COLUMN_CPU},
+    {"performanceTypeTab", IDS_NADHR_PERFORMANCE_TYPE_TAB},
+    {"performanceTypeExtension", IDS_NADHR_PERFORMANCE_TYPE_EXTENSION},
+    {"performanceTypeBrowser", IDS_NADHR_PERFORMANCE_TYPE_BROWSER},
+    {"performanceTypeGpu", IDS_NADHR_PERFORMANCE_TYPE_GPU},
+    {"performanceTypeUtility", IDS_NADHR_PERFORMANCE_TYPE_UTILITY},
+    {"performanceTypeOther", IDS_NADHR_PERFORMANCE_TYPE_OTHER},
+};
+
 }  // namespace nadhr
 
 #endif  // CHROME_BROWSER_UI_WEBUI_NADHR_NADHR_WEBUI_STRINGS_H_

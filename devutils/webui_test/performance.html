@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Copyright 2026 The Nadhr Authors
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Test harness for the Performance Center. ?lang=en|ar&step=0 (live data)
+     or step=1 (mode managed by policy, before the first measurement). -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>pending</title>
+  <link rel="stylesheet" href="/overlay/chrome/browser/resources/nadhr/shared/nadhr_tokens.css">
+  <link rel="stylesheet" href="/overlay/chrome/browser/resources/nadhr/shared/nadhr_components.css">
+  <link rel="stylesheet" href="/overlay/chrome/browser/resources/nadhr/performance/performance.css">
+</head>
+<body>
+  <main id="app" class="performance"></main>
+  <script type="module">
+    import {PerformanceCenter} from '/overlay/chrome/browser/resources/nadhr/performance/app.js';
+    import {stringsFor, recordErrors, done} from '/devutils/webui_test/harness.js';
+
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') || 'en';
+    const step = Number(params.get('step') || 0);
+    recordErrors();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    const GB = 2 ** 30;
+    const state = {mode: 0, modeManaged: step === 1, totalMemory: 8 * GB,
+                   availableMemory: 2.6 * GB, openTabs: 14, sleepingTabs: 5};
+    let listener = null;
+    const modes = [];
+    const proxy = {
+      getPerformanceState: async () => state,
+      setMode: (m) => modes.push(m),
+      onTasks: (cb) => { listener = cb; },
+    };
+    const app = new PerformanceCenter(document.getElementById('app'), proxy,
+                                      await stringsFor(lang, 'performance'), lang);
+    await app.start();
+    if (step === 0) {
+      listener([
+        {title: 'Tab: YouTube - a very long video title that needs to be shortened somehow', type: 'tab', memory: 612 * 2 ** 20, cpu: 12.4},
+        {title: 'علامة تبويب: الجزيرة نت', type: 'tab', memory: 280 * 2 ** 20, cpu: 1.2},
+        {title: 'Extension: uBlock Origin', type: 'extension', memory: 96 * 2 ** 20, cpu: 0.3},
+        {title: 'Browser', type: 'browser', memory: 180 * 2 ** 20, cpu: 0.8},
+        {title: 'GPU Process', type: 'gpu', memory: 150 * 2 ** 20, cpu: 2.0},
+      ], {...state, sleepingTabs: 6});
+      document.querySelector('input[name=mode][value="2"]').click();
+      if (modes[0] !== 2) {
+        throw new Error('mode change not sent');
+      }
+      if (document.querySelectorAll('.usage tbody tr').length !== 5) {
+        throw new Error('usage rows not rendered');
+      }
+    } else if (!document.querySelector('fieldset').disabled) {
+      throw new Error('managed mode must be read-only');
+    }
+    done({step: step === 0 ? 'live' : 'managed'});
+  </script>
+</body>
+</html>

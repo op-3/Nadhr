@@ -1,0 +1,42 @@
+/* Copyright 2026 The Nadhr Authors
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+body { padding: var(--nadhr-space-6) var(--nadhr-space-5); }
+
+.performance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nadhr-space-6);
+  inline-size: min(960px, 100%);
+  margin-inline: auto;
+}
+.performance header { display: flex; flex-direction: column; gap: var(--nadhr-space-2); }
+.performance section { display: flex; flex-direction: column; gap: var(--nadhr-space-3); }
+
+.performance .summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--nadhr-space-3);
+}
+.stat { display: flex; flex-direction: column; gap: var(--nadhr-space-1); }
+.stat .value { font-size: var(--nadhr-text-2xl); font-weight: 600; }
+
+.usage {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--nadhr-text-sm);
+}
+.usage th, .usage td {
+  padding-block: var(--nadhr-space-2);
+  padding-inline: var(--nadhr-space-3);
+  border-block-end: 1px solid var(--nadhr-border);
+  text-align: start;
+}
+.usage th { color: var(--nadhr-text-muted); font-weight: 600; }
+.usage .num { text-align: end; font-variant-numeric: tabular-nums; }
+.usage .name {
+  max-inline-size: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -12,3 +12,4 @@ nadhr/layout/layout-presets.patch
 nadhr/layout/settings-browser-layout.patch
 nadhr/onboarding/onboarding.patch
 nadhr/newtab/newtab.patch
+nadhr/performance/adaptive-resource-engine.patch

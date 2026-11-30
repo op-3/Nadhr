@@ -1,0 +1,126 @@
+# Nadhr: Adaptive Resource Engine (overlay/chrome/browser/nadhr/performance).
+# Lets the engine set Memory Saver's time before inactive tabs are discarded,
+# and owns/starts it next to UserPerformanceTuningManager. All discard
+# protections (audio, capture, forms, pinned, visible) are unchanged.
+
+--- a/chrome/browser/performance_manager/BUILD.gn
++++ b/chrome/browser/performance_manager/BUILD.gn
+@@ -128,6 +128,8 @@
+ 
+ source_set("impl") {
+   sources = [
++    "//chrome/browser/nadhr/performance/performance_mode_manager.cc",
++    "//chrome/browser/nadhr/performance/performance_mode_manager.h",
+     "chrome_browser_main_extra_parts_performance_manager.cc",
+     "chrome_content_browser_client_performance_manager_part.cc",
+     "decorators/helpers/page_live_state_decorator_helper.cc",
+@@ -160,6 +162,7 @@
+   public_deps = [ ":performance_manager" ]
+ 
+   deps = [
++    "//chrome/browser/nadhr:prefs",
+     "//chrome/browser:browser_process",
+     "//chrome/browser/devtools",
+     "//chrome/browser/glic",
+--- a/chrome/browser/performance_manager/chrome_browser_main_extra_parts_performance_manager.cc
++++ b/chrome/browser/performance_manager/chrome_browser_main_extra_parts_performance_manager.cc
+@@ -3,6 +3,8 @@
+ // found in the LICENSE file.
+ 
+ #include "chrome/browser/performance_manager/public/chrome_browser_main_extra_parts_performance_manager.h"
++
++#include "chrome/browser/nadhr/performance/performance_mode_manager.h"
+ 
+ #include <memory>
+ 
+@@ -462,6 +464,9 @@
+   // created after all the extra parts have run their PostCreateThreads.
+   battery_saver_mode_manager_->Start();
+   user_performance_tuning_manager_->Start();
++  nadhr_performance_mode_manager_ =
++      std::make_unique<nadhr::PerformanceModeManager>(g_browser_process->local_state());
++  nadhr_performance_mode_manager_->Start();
+ 
+   // This object is created by the metrics service before threads, but it
+   // needs the UserPerformanceTuningManager to exist. At this point it's
+@@ -490,6 +495,7 @@
+   profile_discard_opt_out_list_helper_.reset();
+ #else
+   battery_saver_mode_manager_.reset();
++  nadhr_performance_mode_manager_.reset();
+   user_performance_tuning_manager_.reset();
+   performance_detection_manager_.reset();
+   profile_discard_opt_out_list_helper_.reset();
+--- a/chrome/browser/performance_manager/policies/memory_saver_mode_policy.cc
++++ b/chrome/browser/performance_manager/policies/memory_saver_mode_policy.cc
+@@ -129,6 +129,18 @@
+ 
+   if (memory_coordinator_policy_) {
+     memory_coordinator_policy_->UpdateState(memory_saver_mode_enabled_, mode_);
++  }
++}
++
++void MemorySaverModePolicy::SetTimeBeforeDiscardOverride(
++    std::optional<base::TimeDelta> time) {
++  if (time == time_before_discard_override_) {
++    return;
++  }
++  time_before_discard_override_ = time;
++  if (memory_saver_mode_enabled_) {
++    active_discard_timers_.clear();
++    StartAllDiscardTimers();
+   }
+ }
+ 
+@@ -219,6 +231,9 @@
+ 
+ base::TimeDelta MemorySaverModePolicy::GetTimeBeforeDiscardForCurrentMode()
+     const {
++  if (time_before_discard_override_) {
++    return *time_before_discard_override_;
++  }
+   switch (mode_) {
+     case MemorySaverModeAggressiveness::kConservative:
+       return base::Hours(6);
+--- a/chrome/browser/performance_manager/policies/memory_saver_mode_policy.h
++++ b/chrome/browser/performance_manager/policies/memory_saver_mode_policy.h
+@@ -45,6 +45,9 @@
+   void OnMemorySaverModeChanged(bool enabled);
+   base::TimeDelta GetTimeBeforeDiscardForTesting() const;
+   void SetMode(user_tuning::prefs::MemorySaverModeAggressiveness mode);
++  // Nadhr: replaces the fixed per-mode time before inactive tabs are
++  // discarded (nullopt restores it). Set by nadhr::PerformanceModeManager.
++  void SetTimeBeforeDiscardOverride(std::optional<base::TimeDelta> time);
+ 
+   // Returns true if Memory Saver mode is enabled, false otherwise. Useful to
+   // get the state of the mode from the Performance Manager sequence.
+@@ -70,6 +73,7 @@
+       user_tuning::prefs::MemorySaverModeAggressiveness::kMedium;
+ 
+   std::optional<MemorySaverMemoryCoordinatorPolicy> memory_coordinator_policy_;
++  std::optional<base::TimeDelta> time_before_discard_override_;
+ };
+ 
+ }  // namespace performance_manager::policies
+--- a/chrome/browser/performance_manager/public/chrome_browser_main_extra_parts_performance_manager.h
++++ b/chrome/browser/performance_manager/public/chrome_browser_main_extra_parts_performance_manager.h
+@@ -56,6 +56,10 @@
+ 
+ // Handles the initialization of the performance manager and a few dependent
+ // classes that create/manage graph nodes.
++namespace nadhr {
++class PerformanceModeManager;
++}
++
+ class ChromeBrowserMainExtraPartsPerformanceManager
+     : public ChromeBrowserMainExtraParts,
+       public ProfileManagerObserver,
+@@ -140,6 +144,8 @@
+   std::unique_ptr<
+       performance_manager::user_tuning::UserPerformanceTuningManager>
+       user_performance_tuning_manager_;
++  // Nadhr's Adaptive Resource Engine; drives the manager above.
++  std::unique_ptr<nadhr::PerformanceModeManager> nadhr_performance_mode_manager_;
+   std::unique_ptr<base::BatteryStateSampler> battery_state_sampler_;
+   std::unique_ptr<performance_manager::user_tuning::PerformanceDetectionManager>
+       performance_detection_manager_;

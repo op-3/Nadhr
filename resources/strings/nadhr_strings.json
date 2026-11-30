@@ -393,7 +393,8 @@
     "ar": "تكيّفي",
     "js": "performanceModeAdaptive",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "performance"
     ]
   },
   "IDS_NADHR_PERFORMANCE_MODE_ADAPTIVE_DESCRIPTION": {
@@ -402,7 +403,8 @@
     "ar": "يتكيّف مع ذاكرة جهازك وحِمله وبطاريته. موصى به.",
     "js": "performanceModeAdaptiveDescription",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "performance"
     ]
   },
   "IDS_NADHR_PERFORMANCE_MODE_ULTRA_LIGHTWEIGHT": {
@@ -411,7 +413,8 @@
     "ar": "خفيف جدًا",
     "js": "performanceModeUltraLightweight",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "performance"
     ]
   },
   "IDS_NADHR_PERFORMANCE_MODE_ULTRA_LIGHTWEIGHT_DESCRIPTION": {
@@ -420,7 +423,8 @@
     "ar": "أقل استهلاك للذاكرة. تُنوَّم علامات التبويب غير النشطة أسرع.",
     "js": "performanceModeUltraLightweightDescription",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "performance"
     ]
   },
   "IDS_NADHR_PERFORMANCE_MODE_BALANCED": {
@@ -429,7 +433,8 @@
     "ar": "متوازن",
     "js": "performanceModeBalanced",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "performance"
     ]
   },
   "IDS_NADHR_PERFORMANCE_MODE_BALANCED_DESCRIPTION": {
@@ -438,7 +443,8 @@
     "ar": "تُنوَّم علامات التبويب غير النشطة بعد بضع ساعات.",
     "js": "performanceModeBalancedDescription",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "performance"
     ]
   },
   "IDS_NADHR_PERFORMANCE_MODE_PERFORMANCE": {
@@ -447,7 +453,8 @@
     "ar": "الأداء العالي",
     "js": "performanceModePerformance",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "performance"
     ],
     "meaning": "Name of the performance mode that keeps tabs active"
   },
@@ -457,7 +464,8 @@
     "ar": "يُبقي علامات التبويب نشطة. يستهلك ذاكرة وبطارية أكثر.",
     "js": "performanceModePerformanceDescription",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "performance"
     ]
   },
   "IDS_NADHR_ONBOARDING_IMPORT_TITLE": {
@@ -701,6 +709,195 @@
     "js": "newtabCustomize",
     "pages": [
       "newtab"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_TITLE": {
+    "desc": "Title of the Performance Center page.",
+    "en": "Performance Center",
+    "ar": "مركز الأداء",
+    "js": "performanceTitle",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_DETAIL": {
+    "desc": "Performance Center introduction.",
+    "en": "How Nadhr and your tabs use this device’s memory and processor.",
+    "ar": "كيف يستخدم نظر وعلامات التبويب ذاكرة هذا الجهاز ومعالجه.",
+    "js": "performanceDetail",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_SUMMARY": {
+    "desc": "Accessible name of the summary section.",
+    "en": "Summary",
+    "ar": "ملخّص",
+    "js": "performanceSummary",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MEMORY_IN_USE": {
+    "desc": "Label: share of the device memory in use.",
+    "en": "Device memory in use",
+    "ar": "ذاكرة الجهاز المستخدمة",
+    "js": "performanceMemoryInUse",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MEMORY_OF": {
+    "desc": "Under the memory figure: total installed memory, e.g. \"of 8 GB\".",
+    "en": "of <ph name=\"TOTAL\"><ex>8 GB</ex>$1</ph>",
+    "ar": "من <ph name=\"TOTAL\"/>",
+    "js": "performanceMemoryOf",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_SLEEPING_TABS": {
+    "desc": "Label: number of tabs put to sleep to save memory.",
+    "en": "Sleeping tabs",
+    "ar": "علامات التبويب النائمة",
+    "js": "performanceSleepingTabs",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_OPEN_TABS": {
+    "desc": "Under the sleeping tabs figure: number of open tabs.",
+    "en": "of <ph name=\"COUNT\"><ex>12</ex>$1</ph> open tabs",
+    "ar": "من أصل <ph name=\"COUNT\"/> علامة تبويب مفتوحة",
+    "js": "performanceOpenTabs",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MODE_HEADING": {
+    "desc": "Heading of the performance mode selector.",
+    "en": "Performance mode",
+    "ar": "وضع الأداء",
+    "js": "performanceModeHeading",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MANAGED": {
+    "desc": "Shown when an organization policy sets the performance mode.",
+    "en": "Your organization manages the performance mode.",
+    "ar": "تدير مؤسستك وضع الأداء.",
+    "js": "performanceManaged",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_USAGE_HEADING": {
+    "desc": "Heading of the table of tabs and processes.",
+    "en": "Resource use",
+    "ar": "استخدام الموارد",
+    "js": "performanceUsageHeading",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_MEASURING": {
+    "desc": "Shown until the first measurement arrives.",
+    "en": "Measuring…",
+    "ar": "جارٍ القياس…",
+    "js": "performanceMeasuring",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_COLUMN_NAME": {
+    "desc": "Table column: tab or process name.",
+    "en": "Name",
+    "ar": "الاسم",
+    "js": "performanceColumnName",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_COLUMN_TYPE": {
+    "desc": "Table column: kind of process.",
+    "en": "Type",
+    "ar": "النوع",
+    "js": "performanceColumnType",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_COLUMN_MEMORY": {
+    "desc": "Table column: memory use.",
+    "en": "Memory",
+    "ar": "الذاكرة",
+    "js": "performanceColumnMemory",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_COLUMN_CPU": {
+    "desc": "Table column: processor use, in percent.",
+    "en": "CPU %",
+    "ar": "المعالج %",
+    "js": "performanceColumnCpu",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_TYPE_TAB": {
+    "desc": "Process type: a web page.",
+    "en": "Tab",
+    "ar": "علامة تبويب",
+    "js": "performanceTypeTab",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_TYPE_EXTENSION": {
+    "desc": "Process type: a browser extension.",
+    "en": "Extension",
+    "ar": "إضافة",
+    "js": "performanceTypeExtension",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_TYPE_BROWSER": {
+    "desc": "Process type: the browser itself.",
+    "en": "Browser",
+    "ar": "المتصفح",
+    "js": "performanceTypeBrowser",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_TYPE_GPU": {
+    "desc": "Process type: graphics.",
+    "en": "Graphics",
+    "ar": "الرسوميات",
+    "js": "performanceTypeGpu",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_TYPE_UTILITY": {
+    "desc": "Process type: a background service of the browser.",
+    "en": "Service",
+    "ar": "خدمة",
+    "js": "performanceTypeUtility",
+    "pages": [
+      "performance"
+    ]
+  },
+  "IDS_NADHR_PERFORMANCE_TYPE_OTHER": {
+    "desc": "Process type: anything else.",
+    "en": "Other",
+    "ar": "أخرى",
+    "js": "performanceTypeOther",
+    "pages": [
+      "performance"
     ]
   }
 }

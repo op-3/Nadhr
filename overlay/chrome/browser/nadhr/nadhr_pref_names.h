@@ -28,6 +28,10 @@ inline constexpr char kThreatProtectionEnabled[] = "nadhr.threat_protection.enab
 // Adaptive Resource Engine mode, a `nadhr::PerformanceMode`.
 inline constexpr char kPerformanceMode[] = "nadhr.performance_mode";
 
+// The mode whose settings were last written (-1: none yet). Lets the default
+// mode apply on first run, without rewriting user changes on later launches.
+inline constexpr char kPerformanceModeApplied[] = "nadhr.performance_mode_applied";
+
 }  // namespace nadhr::prefs
 
 namespace nadhr {

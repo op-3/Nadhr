@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
     'onboarding': range(10),
     'newtab': range(2),
+    'performance': range(2),
 }
 LANGS = ('en', 'ar')
 

@@ -75,7 +75,9 @@ list, and WebUI pages rendered in a real browser with a fake backend.
 | Design system (tokens, components) | 1. implemented; rendered in Edge (English, Arabic, dark) | |
 | First-run onboarding (10 steps) | 2. patch-validated; front end rendered 20/20 (10 steps x en/ar) with a fake backend | C++ handler not compiled |
 | New Tab page (chrome://nadhr-newtab: search classified like the address bar, shortcuts) | 2. patch-validated; front end rendered 4/4 (en/ar, with and without history) | C++ not compiled |
-| Screenshot, performance engine, threat protection in browser, enterprise policies, Linux/macOS packaging | not started in this phase (designs in IMPLEMENTATION_PLAN.md) | |
+| Adaptive Resource Engine (Adaptive default, Ultra Lightweight, Balanced, Performance) | 2. patch-validated | Drives Chromium's Memory Saver, Energy Saver and tab freezing; every discard protection unchanged; default mode applied on first run; managed prefs never written. Timing values are proposals, not yet benchmarked. |
+| Performance Center (chrome://nadhr-performance) | 2. patch-validated; front end rendered 4/4 (en/ar, live and managed) | Task-manager data only while the page is open |
+| Screenshot, threat protection in browser, enterprise policies, Focus auto-hide, Linux/macOS packaging | not started in this phase (designs in IMPLEMENTATION_PLAN.md) | |
 
 ## In progress
 
