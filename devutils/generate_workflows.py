@@ -6,7 +6,7 @@
 GitHub Actions has no loops, and a Chromium build needs several 6-hour jobs,
 so the stage jobs are generated here instead of being edited by hand:
 
-    python devutils/generate_workflows.py   # rewrites .github/workflows/build-*.yml
+    python devutils/generate_workflows.py   # rewrites build-*.yml and smoke.yml
 """
 
 from pathlib import Path
@@ -14,23 +14,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = ROOT / '.github' / 'workflows'
 
-SMOKE = '''      - name: Launch smoke test
-        if: steps.stage.outputs.built_here == 'true'
-        shell: pwsh
+def smoke_steps(exe, condition=''):
+    """Launch smoke test, plus evidence upload. `condition` gates both steps."""
+    gate = f'        if: {condition}\n' if condition else ''
+    upload_if = f'always() && {condition}' if condition else 'always()'
+    return f'''      - name: Launch smoke test
+{gate}        shell: pwsh
         run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
+          # The runner is disposable: the checks may write to LOCALAPPDATA and HKLM policies.
           $extra = @('--check-default-profile')
-          if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
-          }
-          python devutils/smoke_test.py C:\\nadhr\\build\\src\\out\\Default\\chrome.exe @extra | Tee-Object smoke-test.txt
+          if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {{
+            $extra += '--expect-content-blocking', '--check-ublock-policies'
+          }}
+          python devutils/smoke_test.py "{exe}" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
-        if: always() && steps.stage.outputs.built_here == 'true'
+        if: {upload_if}
         with:
           name: smoke-test-evidence
           path: smoke-test.txt
 '''
+
+
+SMOKE = smoke_steps(r'C:\nadhr\build\src\out\Default\chrome.exe',
+                    "steps.stage.outputs.built_here == 'true'")
 
 RESTORE_DEV_TREE = '''      - name: Restore the latest dev tree from main
         if: ${{ !inputs.seed }}
@@ -39,9 +46,11 @@ RESTORE_DEV_TREE = '''      - name: Restore the latest dev tree from main
           GH_TOKEN: ${{ github.token }}
           GITHUB_ACTIONS: ''
         run: |
-          $id = gh run list -R $env:GITHUB_REPOSITORY --workflow build-dev.yml --branch main `
-                --status success -L 1 --json databaseId --jq '.[0].databaseId'
-          if (-not $id) { throw 'No successful dev build on main yet: run build-dev with seed=true on main first.' }
+          # The tree is published as soon as main's build compiles, even if a later
+          # check in that run fails, so take the newest one rather than the newest green run.
+          $id = gh api "repos/$env:GITHUB_REPOSITORY/actions/artifacts?name=dev-tree&per_page=20" `
+                --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "main")][0].workflow_run.id'
+          if (-not $id) { throw 'No dev tree from main (they expire after 7 days): run build-dev with seed=true on main first.' }
           Write-Host "Restoring dev tree from run $id"
           $t = Get-Date
           gh run download $id -R $env:GITHUB_REPOSITORY -n dev-tree -D C:\\nadhr\\build
@@ -100,11 +109,8 @@ def complete_job(last):
 '''
 
 
-RELEASE_SMOKE_JOB = '''  smoke-test:
-    needs: complete
-    runs-on: windows-2022
-    steps:
-      - uses: actions/checkout@v7
+def unpack_portable(download_with):
+    return f'''      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -112,31 +118,49 @@ RELEASE_SMOKE_JOB = '''  smoke-test:
         with:
           name: nadhr-windows-x64
           path: dist
-      - name: Unpack portable build
+{download_with}      - name: Unpack portable build
         shell: pwsh
         run: |
           $zip = Get-ChildItem dist -Filter 'nadhr_*_portable.zip' | Select-Object -First 1
-          if (-not $zip) { throw 'Portable zip not found in build artifact' }
+          if (-not $zip) {{ throw 'Portable zip not found in build artifact' }}
           Expand-Archive $zip.FullName -DestinationPath portable
           $exe = Get-ChildItem portable -Recurse -Filter chrome.exe | Select-Object -First 1
-          if (-not $exe) { throw 'chrome.exe not found in portable zip' }
+          if (-not $exe) {{ throw 'chrome.exe not found in portable zip' }}
           "NADHR_EXE=$($exe.FullName)" >> $env:GITHUB_ENV
-      - name: Launch smoke test
-        shell: pwsh
-        run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
-          $extra = @('--check-default-profile')
-          if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
-          }
-          python devutils/smoke_test.py "$env:NADHR_EXE" @extra | Tee-Object smoke-test.txt
-          exit $LASTEXITCODE
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: smoke-test-evidence
-          path: smoke-test.txt
 '''
+
+
+RELEASE_SMOKE_JOB = ('''  smoke-test:
+    needs: complete
+    runs-on: windows-2022
+    steps:
+''' + unpack_portable('') + smoke_steps('$env:NADHR_EXE'))
+
+
+def smoke_workflow():
+    return '''# GENERATED by devutils/generate_workflows.py - edit that file, not this one.
+# Re-runs the launch smoke test against the packaged browser of an earlier
+# build-windows run, using the smoke test from the branch this is run on.
+# Takes minutes, so test changes do not need a new build.
+name: smoke
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: build-windows run whose nadhr-windows-x64 artifact to test
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  smoke-test:
+    runs-on: windows-2022
+    steps:
+''' + unpack_portable('''          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+''') + smoke_steps('$env:NADHR_EXE')
 
 
 def release_workflow(stages=16):
@@ -201,7 +225,8 @@ def main():
     (WORKFLOWS / 'build-windows.yml').write_text(release_workflow(), encoding='utf-8',
                                                  newline='\n')
     (WORKFLOWS / 'build-dev.yml').write_text(dev_workflow(), encoding='utf-8', newline='\n')
-    print('wrote build-windows.yml and build-dev.yml')
+    (WORKFLOWS / 'smoke.yml').write_text(smoke_workflow(), encoding='utf-8', newline='\n')
+    print('wrote build-windows.yml, build-dev.yml and smoke.yml')
 
 
 if __name__ == '__main__':

@@ -26,11 +26,18 @@ fs.mkdirSync(deep, {recursive: true});
 fs.writeFileSync(path.join(deep, 'long_path_file.cc'), 'int x = 1;\n');
 fs.writeFileSync(path.join(SRC, 'binary.bin'), crypto.randomBytes(8 * 1024 * 1024));
 fs.writeFileSync(path.join(SRC, 'BUILD.gn'), 'group("x") {}\n');
+// Chromium's devtools node_modules\.bin holds symlinks; the real tree archive failed near them.
+fs.mkdirSync(path.join(SRC, 'node_modules', '.bin'), {recursive: true});
+fs.symlinkSync('../acorn/bin/acorn', path.join(SRC, 'node_modules', '.bin', 'acorn'));
 console.log(`deepest path: ${path.join(deep, 'long_path_file.cc').length} characters`);
 
 const before = listing(SRC);
 const archive = await archiveTree('C:\\nadhr\\artifacts');
 console.log(`archive: ${archive} (${fs.statSync(archive).size} bytes)`);
+if (!archive.endsWith('.tar.zst')) {
+    console.log('FAIL: fell back to 7-Zip; the fast tar|zstd path is broken');
+    process.exit(1);
+}
 fs.renameSync(SRC, `${SRC}.orig`);
 const restored = path.join('C:\\nadhr\\build', path.basename(archive));
 fs.renameSync(archive, restored);

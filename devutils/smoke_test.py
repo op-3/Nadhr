@@ -3,18 +3,21 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Launch smoke test for a built Nadhr binary.
 
-Runs the real browser headless and checks that it:
-  1. starts, loads a page over HTTP and executes JavaScript (fresh profile),
+Runs the real browser and checks that it:
+  1. starts, loads a page over HTTP and executes JavaScript (headless, fresh profile),
   2. is branded Nadhr (Windows version resource),
   3. optionally, blocks ads with the built-in uBlock Origin (--expect-content-blocking),
   4. optionally, keeps its default profile in its own directory, separate from
-     Chromium's (--check-default-profile; writes to %LOCALAPPDATA%, so only for
-     disposable CI machines).
+     Chromium's (--check-default-profile; writes to %LOCALAPPDATA%),
+  5. optionally, applies enterprise policy to the built-in uBlock Origin
+     (--check-ublock-policies; writes HKLM\\SOFTWARE\\Policies\\Nadhr).
+Options 4 and 5 change the machine, so use them only on disposable CI runners.
 Prints a transcript to use as test evidence. Exits non-zero on any failure.
 """
 
 import argparse
 import http.server
+import json
 import os
 import subprocess
 import sys
@@ -23,16 +26,21 @@ import threading
 import time
 from pathlib import Path
 
+UBLOCK_ID = 'mhmkochafbhohfaebfieaalahinnplkb'
+POLICY_KEY = r'SOFTWARE\Policies\Nadhr'
+
 JS_PAGE = (b'<!doctype html><title>pending</title>'
            b'<script>document.title = "nadhr-js-" + (6 * 7);</script>')
 
 # The slow image keeps the load event (and so --dump-dom) open in real time.
 # The late requests are made after uBlock Origin has had time to start; the
 # banner path matches EasyList's generic "/banner_ads/*$~xmlhttprequest" rule,
-# which ships inside the uBlock Origin package (works offline).
+# which ships inside the uBlock Origin package (works offline). /managed_ad/
+# is blocked only by the filter that the managed-storage policy test adds.
 BLOCK_PAGE = (b'<!doctype html><title>blocking</title>'
               b'<script>setTimeout(function () {'
               b'  new Image().src = "/banner_ads/late.gif";'
+              b'  new Image().src = "/managed_ad/late.gif";'
               b'  new Image().src = "/ok/late.gif";'
               b'}, 8000);</script>'
               b'<img src="/slow.gif">')
@@ -64,13 +72,82 @@ class _Handler(http.server.BaseHTTPRequestHandler):
         pass
 
 
-def dump_dom(browser, url, profile=None):
-    cmd = [str(browser), '--headless', '--disable-gpu', '--no-first-run']
-    if profile:
-        cmd.append(f'--user-data-dir={profile}')
-    cmd += ['--dump-dom', url]
+def dump_dom(browser, url, profile):
+    cmd = [str(browser), '--headless', '--disable-gpu', '--no-first-run',
+           f'--user-data-dir={profile}', '--dump-dom', url]
     res = subprocess.run(cmd, capture_output=True, text=True, timeout=180, check=False)
     return res.returncode, res.stdout
+
+
+def blocking_run(browser, base):
+    """Loads the blocking page in a fresh profile; returns (exit code, paths requested)."""
+    with tempfile.TemporaryDirectory(prefix='nadhr-smoke-') as profile:
+        _Handler.requested.clear()
+        code, _ = dump_dom(browser, base + '/block', profile)
+        return code, list(_Handler.requested)
+
+
+def launch_default_profile(browser, marker, timeout=90):
+    """Starts the browser with its default profile and waits for `marker` to exist.
+
+    Not headless: headless mode always uses a temporary profile, so it never
+    reveals where the default profile goes."""
+    proc = subprocess.Popen([str(browser), '--no-first-run', '--no-default-browser-check',
+                             'about:blank'])
+    deadline = time.monotonic() + timeout
+    while not marker.exists() and proc.poll() is None and time.monotonic() < deadline:
+        time.sleep(1)
+    early_exit = proc.poll()
+    subprocess.run(['taskkill', '/T', '/F', '/PID', str(proc.pid)],
+                   capture_output=True, check=False)
+    proc.wait(timeout=60)
+    time.sleep(2)  # let child processes finish writing before the Chromium-dir check
+    return 0 if early_exit is None else early_exit
+
+
+def write_policy(subkey, name, value):
+    import winreg  # pylint: disable=import-outside-toplevel
+    with winreg.CreateKeyEx(winreg.HKEY_LOCAL_MACHINE, POLICY_KEY + subkey, 0,
+                            winreg.KEY_WRITE) as key:
+        winreg.SetValueEx(key, name, 0, winreg.REG_SZ, value)
+
+
+def clear_policies():
+    subprocess.run(['reg', 'delete', 'HKLM\\' + POLICY_KEY, '/f'],
+                   capture_output=True, check=False)
+
+
+# (description, policy values, paths that must be blocked, paths that must load).
+# Lists and dictionaries use Chromium's registry encoding: a subkey, with list
+# items as values named 1, 2, ...
+UBLOCK_POLICY_CASES = [
+    ('"*" in ExtensionInstallBlocklist leaves the built-in uBlock Origin on',
+     [(r'\ExtensionInstallBlocklist', '1', '*')],
+     ['/banner_ads/late.gif'], ['/ok/late.gif']),
+    ('its ID in ExtensionInstallBlocklist turns it off',
+     [(r'\ExtensionInstallBlocklist', '1', UBLOCK_ID)],
+     [], ['/banner_ads/late.gif', '/ok/late.gif']),
+    ('ExtensionSettings "installation_mode": "blocked" turns it off',
+     [('', 'ExtensionSettings', json.dumps({UBLOCK_ID: {'installation_mode': 'blocked'}}))],
+     [], ['/banner_ads/late.gif', '/ok/late.gif']),
+    ('managed storage (toOverwrite.filters) adds an admin filter',
+     [(rf'\3rdparty\extensions\{UBLOCK_ID}\policy\toOverwrite\filters', '1', '/managed_ad/*')],
+     ['/managed_ad/late.gif', '/banner_ads/late.gif'], ['/ok/late.gif']),
+]
+
+
+def check_ublock_policies(browser, base, checks):
+    for name, values, blocked, allowed in UBLOCK_POLICY_CASES:
+        clear_policies()
+        for subkey, value_name, value in values:
+            write_policy(subkey, value_name, value)
+        try:
+            code, seen = blocking_run(browser, base)
+        finally:
+            clear_policies()
+        print(f'--- policy: {name} ---\n{json.dumps(values)}\nrequested: {seen}')
+        ok = (all(p not in seen for p in blocked) and all(p in seen for p in allowed))
+        checks.append((f'policy: {name}', ok, code))
 
 
 def main():
@@ -80,6 +157,8 @@ def main():
                         help='Require the built-in uBlock Origin to block a known ad URL')
     parser.add_argument('--check-default-profile', action='store_true',
                         help='Launch with the default profile (CI only: writes to %%LOCALAPPDATA%%)')
+    parser.add_argument('--check-ublock-policies', action='store_true',
+                        help='Test enterprise policy for uBlock Origin (CI only: writes HKLM)')
     args = parser.parse_args()
 
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), _Handler)
@@ -92,17 +171,19 @@ def main():
         checks.append(('page loads and runs JavaScript',
                        code == 0 and '<title>nadhr-js-42</title>' in dom, code))
 
-        if args.expect_content_blocking:
-            _Handler.requested.clear()
-            code, _ = dump_dom(args.browser, base + '/block', profile)
-            seen = list(_Handler.requested)
-            print('--- requests seen by the test server ---\n' + '\n'.join(seen))
-            control = '/ok/late.gif' in seen
-            blocked = '/banner_ads/late.gif' not in seen
-            checks.append(('late control request reached the server (test is conclusive)',
-                           control, code))
-            checks.append(('built-in uBlock Origin blocked /banner_ads/late.gif',
-                           control and blocked, code))
+    if args.expect_content_blocking:
+        code, seen = blocking_run(args.browser, base)
+        print('--- requests seen by the test server ---\n' + '\n'.join(seen))
+        control = '/ok/late.gif' in seen
+        checks.append(('late control request reached the server (test is conclusive)',
+                       control, code))
+        checks.append(('built-in uBlock Origin blocked /banner_ads/late.gif',
+                       control and '/banner_ads/late.gif' not in seen, code))
+        checks.append(('/managed_ad/ loads when no policy adds a filter (control)',
+                       '/managed_ad/late.gif' in seen, code))
+
+    if args.check_ublock_policies:
+        check_ublock_policies(args.browser, base, checks)
     server.shutdown()
 
     if sys.platform == 'win32':
@@ -118,11 +199,13 @@ def main():
         if args.check_default_profile:
             local = Path(os.environ['LOCALAPPDATA'])
             chromium_existed = (local / 'Chromium').exists()
-            code, _ = dump_dom(args.browser, 'about:blank')
             nadhr_dir = local / 'Nadhr' / 'User Data'
-            print(f'--- default profile ---\n{nadhr_dir} exists: {nadhr_dir.exists()}')
+            code = launch_default_profile(args.browser, nadhr_dir / 'Default')
+            print(f'--- default profile ---\n{nadhr_dir} exists: {nadhr_dir.exists()}'
+                  f'\n{local / "Chromium"} existed before: {chromium_existed}, '
+                  f'exists now: {(local / "Chromium").exists()}')
             checks.append(('default profile is in %LOCALAPPDATA%\\Nadhr\\User Data',
-                           nadhr_dir.exists(), code))
+                           (nadhr_dir / 'Default').exists(), code))
             checks.append(('no Chromium profile directory was created',
                            chromium_existed or not (local / 'Chromium').exists(), code))
 

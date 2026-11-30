@@ -38,9 +38,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_ACTIONS: ''
         run: |
-          $id = gh run list -R $env:GITHUB_REPOSITORY --workflow build-dev.yml --branch main `
-                --status success -L 1 --json databaseId --jq '.[0].databaseId'
-          if (-not $id) { throw 'No successful dev build on main yet: run build-dev with seed=true on main first.' }
+          # The tree is published as soon as main's build compiles, even if a later
+          # check in that run fails, so take the newest one rather than the newest green run.
+          $id = gh api "repos/$env:GITHUB_REPOSITORY/actions/artifacts?name=dev-tree&per_page=20" `
+                --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "main")][0].workflow_run.id'
+          if (-not $id) { throw 'No dev tree from main (they expire after 7 days): run build-dev with seed=true on main first.' }
           Write-Host "Restoring dev tree from run $id"
           $t = Get-Date
           gh run download $id -R $env:GITHUB_REPOSITORY -n dev-tree -D C:\nadhr\build
@@ -59,12 +61,12 @@ jobs:
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
+          # The runner is disposable: the checks may write to LOCALAPPDATA and HKLM policies.
           $extra = @('--check-default-profile')
           if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
+            $extra += '--expect-content-blocking', '--check-ublock-policies'
           }
-          python devutils/smoke_test.py C:\nadhr\build\src\out\Default\chrome.exe @extra | Tee-Object smoke-test.txt
+          python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -96,12 +98,12 @@ jobs:
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
+          # The runner is disposable: the checks may write to LOCALAPPDATA and HKLM policies.
           $extra = @('--check-default-profile')
           if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
+            $extra += '--expect-content-blocking', '--check-ublock-policies'
           }
-          python devutils/smoke_test.py C:\nadhr\build\src\out\Default\chrome.exe @extra | Tee-Object smoke-test.txt
+          python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -133,12 +135,12 @@ jobs:
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
+          # The runner is disposable: the checks may write to LOCALAPPDATA and HKLM policies.
           $extra = @('--check-default-profile')
           if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
+            $extra += '--expect-content-blocking', '--check-ublock-policies'
           }
-          python devutils/smoke_test.py C:\nadhr\build\src\out\Default\chrome.exe @extra | Tee-Object smoke-test.txt
+          python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -170,12 +172,12 @@ jobs:
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
+          # The runner is disposable: the checks may write to LOCALAPPDATA and HKLM policies.
           $extra = @('--check-default-profile')
           if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
+            $extra += '--expect-content-blocking', '--check-ublock-policies'
           }
-          python devutils/smoke_test.py C:\nadhr\build\src\out\Default\chrome.exe @extra | Tee-Object smoke-test.txt
+          python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -207,12 +209,12 @@ jobs:
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
+          # The runner is disposable: the checks may write to LOCALAPPDATA and HKLM policies.
           $extra = @('--check-default-profile')
           if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
+            $extra += '--expect-content-blocking', '--check-ublock-policies'
           }
-          python devutils/smoke_test.py C:\nadhr\build\src\out\Default\chrome.exe @extra | Tee-Object smoke-test.txt
+          python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -244,12 +246,12 @@ jobs:
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
+          # The runner is disposable: the checks may write to LOCALAPPDATA and HKLM policies.
           $extra = @('--check-default-profile')
           if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
+            $extra += '--expect-content-blocking', '--check-ublock-policies'
           }
-          python devutils/smoke_test.py C:\nadhr\build\src\out\Default\chrome.exe @extra | Tee-Object smoke-test.txt
+          python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -281,12 +283,12 @@ jobs:
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
+          # The runner is disposable: the checks may write to LOCALAPPDATA and HKLM policies.
           $extra = @('--check-default-profile')
           if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
+            $extra += '--expect-content-blocking', '--check-ublock-policies'
           }
-          python devutils/smoke_test.py C:\nadhr\build\src\out\Default\chrome.exe @extra | Tee-Object smoke-test.txt
+          python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -318,12 +320,12 @@ jobs:
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
+          # The runner is disposable: the checks may write to LOCALAPPDATA and HKLM policies.
           $extra = @('--check-default-profile')
           if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
+            $extra += '--expect-content-blocking', '--check-ublock-policies'
           }
-          python devutils/smoke_test.py C:\nadhr\build\src\out\Default\chrome.exe @extra | Tee-Object smoke-test.txt
+          python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'

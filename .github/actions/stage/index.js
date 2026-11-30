@@ -32,16 +32,29 @@ async function haveZstd() {
 }
 
 // Runs `producer | consumer` with Node streams (no shell, so no quoting issues).
-// Resolves true only if both processes exit with 0.
+// Resolves true only if both processes exit with 0; otherwise logs why.
 function pipe(producer, consumer) {
     return new Promise(resolve => {
-        const a = spawn(producer[0], producer.slice(1), {stdio: ['ignore', 'pipe', 'inherit']});
-        const b = spawn(consumer[0], consumer.slice(1), {stdio: ['pipe', 'inherit', 'inherit']});
+        const report = [];
+        const watch = (cmd, child) => {
+            let err = '';
+            child.stderr.on('data', d => { err = (err + d).slice(-4000); });
+            return new Promise(r => {
+                child.on('error', e => { report.push(`${cmd[0]}: ${e.message}`); r(false); });
+                child.on('close', (code, signal) => {
+                    if (code !== 0) report.push(`${cmd[0]} exited ${code ?? signal}:\n${err}`);
+                    r(code === 0);
+                });
+            });
+        };
+        const a = spawn(producer[0], producer.slice(1), {stdio: ['ignore', 'pipe', 'pipe']});
+        const b = spawn(consumer[0], consumer.slice(1), {stdio: ['pipe', 'inherit', 'pipe']});
         a.stdout.pipe(b.stdin);
-        let pending = 2, ok = true;
-        const done = code => { ok = ok && code === 0; if (--pending === 0) resolve(ok); };
-        a.on('error', () => done(1)).on('close', done);
-        b.on('error', () => done(1)).on('close', done);
+        b.stdin.on('error', () => {});  // consumer died first; reported via its exit code
+        Promise.all([watch(producer, a), watch(consumer, b)]).then(([x, y]) => {
+            if (report.length) console.log(report.join('\n'));
+            resolve(x && y);
+        });
     });
 }
 

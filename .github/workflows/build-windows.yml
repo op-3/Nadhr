@@ -367,10 +367,10 @@ jobs:
       - name: Launch smoke test
         shell: pwsh
         run: |
-          # The runner is disposable, so the default-profile check may write to LOCALAPPDATA.
+          # The runner is disposable: the checks may write to LOCALAPPDATA and HKLM policies.
           $extra = @('--check-default-profile')
           if (Select-String -Quiet -Pattern '^nadhr/ublock/' -Path patches/series) {
-            $extra += '--expect-content-blocking'
+            $extra += '--expect-content-blocking', '--check-ublock-policies'
           }
           python devutils/smoke_test.py "$env:NADHR_EXE" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
