@@ -17,3 +17,4 @@ nadhr/threat_protection/navigation-check.patch
 nadhr/policy/nadhr-policies.patch
 nadhr/screenshot/context-menu.patch
 nadhr/threat_protection/installer-lists.patch
+nadhr/layout/focus-toolbar.patch

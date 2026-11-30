@@ -70,7 +70,7 @@ list, and WebUI pages rendered in a real browser with a fake backend.
 
 | Module | Level | Notes |
 |---|---|---|
-| Layout presets (Classic, Modern default, Focus) + Settings > Appearance selector | 2. patch-validated | Reuses Chromium 158's live vertical tabs; Focus toolbar auto-hide not implemented yet |
+| Layout presets (Classic, Modern default, Focus) + Settings > Appearance selector | 2. patch-validated | Reuses Chromium 158's live vertical tabs |
 | Nadhr strings (GRIT, Arabic) | 2. patch-validated; GRIT resolves all strings in en and ar | |
 | Design system (tokens, components) | 1. implemented; rendered in Edge (English, Arabic, dark) | |
 | First-run onboarding (10 steps) | 2. patch-validated; front end rendered 20/20 (10 steps x en/ar) with a fake backend | C++ handler not compiled |
@@ -82,7 +82,8 @@ list, and WebUI pages rendered in a real browser with a fake backend.
 | Screenshot: page context menu "Take Screenshot" (Select Region, Select Element, Save Visible, Save Full Page), preview with Download PNG / Copy / Cancel, Escape cancels | 2. patch-validated | Region uses Chromium's ScreenshotFlow; element/visible/full page use a browser-side DevTools session (no infobar, nothing injected). Full page capped at 16,384 CSS px. Disabled by the DisableScreenshots policy. |
 | In-browser signed updates for threat lists (C++ TUF client: root rotation, rollback, freeze and mix-and-match checks, Ed25519, length + SHA-256 targets; atomic install) | 2. patch-validated | Off unless policy sets NadhrThreatProtectionUpdateUrl and NadhrThreatProtectionTrustedRoot (https or file:// mirrors). Canonical JSON must match python-tuf byte for byte: to be confirmed against threat_intel/repository.py output in the integration build. |
 | Bundled threat lists (owner decision 2026-11-30) | 2. implemented; `threat_intel.build bundle` dry run on live providers: 3 lists, 131,548 distinct hosts, about 1 MB, all licence gates passed | Built before compiling into out/Default/nadhr_threat_lists, shipped in the installer and portable zip next to chrome.dll; used until a signed update installs newer lists. Protection works from first launch and offline. |
-| Focus auto-hide, Linux/macOS packaging | not started in this phase (designs in IMPLEMENTATION_PLAN.md) | |
+| Focus layout auto-hiding toolbar | 2. patch-validated | Revealed by the pointer at the top edge, address bar focus (Ctrl+L, Alt+D) or keyboard focus in the toolbar; hides 0.7 s after the pointer leaves. Normal windows only. |
+| Linux build and packaging; macOS source integration (build deferred, owner decision) | not started in this phase | |
 
 ## In progress
 

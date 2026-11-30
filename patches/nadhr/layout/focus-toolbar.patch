@@ -1,0 +1,100 @@
+# Nadhr: Focus layout hides the toolbar until it is needed (pointer at the top
+# edge, address bar focus, keyboard focus in the toolbar); see
+# overlay/chrome/browser/nadhr/layout/focus_toolbar_controller.cc. Other
+# layouts are unchanged.
+
+--- a/chrome/browser/ui/views/frame/browser_view.cc
++++ b/chrome/browser/ui/views/frame/browser_view.cc
+@@ -3,6 +3,8 @@
+ // found in the LICENSE file.
+ 
+ #include "chrome/browser/ui/views/frame/browser_view.h"
++
++#include "chrome/browser/nadhr/layout/focus_toolbar_controller.h"
+ 
+ #include <stdint.h>
+ 
+@@ -1127,6 +1129,9 @@
+   // other cleanups that destroy views referenced in the layout manager.
+   SetLayoutManager(nullptr);
+ 
++  // Nadhr: observes child views and the focus manager; goes first.
++  nadhr_focus_toolbar_.reset();
++
+   tab_search_bubble_host_.reset();
+ 
+   global_error_observation_.Reset();
+@@ -2390,6 +2395,11 @@
+     return;
+   }
+ #endif
++  // Nadhr: in the Focus layout, bring the hidden toolbar back first.
++  if (nadhr_focus_toolbar_) {
++    nadhr_focus_toolbar_->Reveal();
++    DeprecatedLayoutImmediately();
++  }
+   if (!IsLocationBarVisible()) {
+     return;
+   }
+@@ -3106,6 +3116,11 @@
+     }
+   }
+ #endif
++
++  // Nadhr: the Focus layout hides the toolbar until it is revealed.
++  if (nadhr_focus_toolbar_ && nadhr_focus_toolbar_->ShouldHideToolbar()) {
++    return false;
++  }
+ 
+   // It's possible to reach here before we've been notified of being added to a
+   // widget, so |toolbar_| is still null.  Return false in this case so callers
+@@ -5220,6 +5235,9 @@
+   fallback_popup_anchor_ = std::make_unique<views::ViewSubregionAnchor>(
+       kFallbackPopupAnchorElementId, *this);
+ 
++  if (GetIsNormalType()) {
++    nadhr_focus_toolbar_ = std::make_unique<nadhr::FocusToolbarController>(this);
++  }
+   initialized_ = true;
+ }
+ 
+--- a/chrome/browser/ui/views/frame/browser_view.h
++++ b/chrome/browser/ui/views/frame/browser_view.h
+@@ -98,6 +98,9 @@
+ class TabStripRegionView;
+ class ToolbarButtonProvider;
+ class ToolbarView;
++namespace nadhr {
++class FocusToolbarController;
++}
+ class TopContainerView;
+ class TopControlsSlideController;
+ class TopControlsSlideControllerTest;
+@@ -1266,6 +1269,9 @@
+   // True if we have already been initialized.
+   bool initialized_ = false;
+ 
++  // Nadhr: hides the toolbar in the Focus layout until it is needed.
++  std::unique_ptr<nadhr::FocusToolbarController> nadhr_focus_toolbar_;
++
+   // True if layout should be suppressed (used during teardown).
+   bool suppress_layout_for_teardown_ = false;
+ 
+--- a/chrome/browser/ui/views/frame/BUILD.gn
++++ b/chrome/browser/ui/views/frame/BUILD.gn
+@@ -750,9 +750,14 @@
+ }
+ 
+ source_set("browser_view") {
+-  sources = [ "browser_view.cc" ]
++  sources = [
++    "//chrome/browser/nadhr/layout/focus_toolbar_controller.cc",
++    "//chrome/browser/nadhr/layout/focus_toolbar_controller.h",
++    "browser_view.cc",
++  ]
+   public_deps = [ ":browser_view_header" ]
+   deps = [
++    "//chrome/browser/nadhr:prefs",
+     ":app_menu_button",
+     ":browser_frame_view",
+     ":browser_native_widget",
