@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "base/files/file_path.h"
+#include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "base/no_destructor.h"
 #include "chrome/browser/nadhr/threat_protection/host_list.h"
@@ -54,6 +55,8 @@ class ThreatListStore {
   void Reload();
 
   bool loaded() const { return loaded_; }
+  // Runs `callback` once the lists have been loaded (immediately if they are).
+  void RunWhenLoaded(base::OnceClosure callback);
   std::optional<ThreatMatch> Match(std::string_view host) const;
 
  private:
@@ -66,6 +69,7 @@ class ThreatListStore {
   std::vector<Entry> lists_;
   bool loaded_ = false;
   bool loading_ = false;
+  std::vector<base::OnceClosure> on_loaded_;
   base::WeakPtrFactory<ThreatListStore> weak_factory_{this};
 };
 

@@ -131,6 +131,20 @@ void ThreatListStore::OnLoaded(std::vector<Entry> lists) {
   lists_ = std::move(lists);
   loaded_ = true;
   loading_ = false;
+  std::vector<base::OnceClosure> callbacks;
+  callbacks.swap(on_loaded_);
+  for (base::OnceClosure& callback : callbacks) {
+    std::move(callback).Run();
+  }
+}
+
+void ThreatListStore::RunWhenLoaded(base::OnceClosure callback) {
+  if (loaded_) {
+    std::move(callback).Run();
+    return;
+  }
+  on_loaded_.push_back(std::move(callback));
+  EnsureLoaded();
 }
 
 std::optional<ThreatMatch> ThreatListStore::Match(std::string_view host) const {

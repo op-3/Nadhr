@@ -98,14 +98,55 @@ def launch_default_profile(browser, marker, timeout=90):
     while not marker.exists() and proc.poll() is None and time.monotonic() < deadline:
         time.sleep(1)
     early_exit = proc.poll()
-    subprocess.run(['taskkill', '/T', '/F', '/PID', str(proc.pid)],
-                   capture_output=True, check=False)
+    if sys.platform == 'win32':
+        subprocess.run(['taskkill', '/T', '/F', '/PID', str(proc.pid)],
+                       capture_output=True, check=False)
+    else:
+        proc.kill()
     proc.wait(timeout=60)
     time.sleep(2)  # let child processes finish writing before the Chromium-dir check
     return 0 if early_exit is None else early_exit
 
 
+LINUX_POLICY_FILE = Path('/etc/nadhr/policies/managed/nadhr-smoke-test.json')
+_linux_policies = {}
+
+
+def _linux_set(subkey, name, value):
+    """Registry-style (subkey, value name, value) to Linux JSON policy.
+
+    '' + name: a top-level policy (JSON text is parsed); one subkey + numbered
+    names: a list policy; 3rdparty\\...\\policy\\a\\b: nested extension policy
+    (the Windows-only "policy" level is dropped)."""
+    parts = [x for x in subkey.split('\\') if x]
+    if not parts:
+        try:
+            _linux_policies[name] = json.loads(value)
+        except ValueError:
+            _linux_policies[name] = value
+        return
+    if parts[0] == '3rdparty':
+        parts = [x for x in parts if x != 'policy']
+    node = _linux_policies
+    for part in parts[:-1]:
+        node = node.setdefault(part, {})
+    if name.isdigit():
+        node.setdefault(parts[-1], []).append(value)
+    else:
+        node.setdefault(parts[-1], {})[name] = value
+
+
+def _linux_write():
+    subprocess.run(['sudo', 'mkdir', '-p', str(LINUX_POLICY_FILE.parent)], check=True)
+    subprocess.run(['sudo', 'tee', str(LINUX_POLICY_FILE)], input=json.dumps(_linux_policies),
+                   text=True, capture_output=True, check=True)
+
+
 def write_policy(subkey, name, value):
+    if sys.platform != 'win32':
+        _linux_set(subkey, name, value)
+        _linux_write()
+        return
     import winreg  # pylint: disable=import-outside-toplevel
     with winreg.CreateKeyEx(winreg.HKEY_LOCAL_MACHINE, POLICY_KEY + subkey, 0,
                             winreg.KEY_WRITE) as key:
@@ -113,6 +154,10 @@ def write_policy(subkey, name, value):
 
 
 def clear_policies():
+    if sys.platform != 'win32':
+        _linux_policies.clear()
+        subprocess.run(['sudo', 'rm', '-f', str(LINUX_POLICY_FILE)], check=False)
+        return
     subprocess.run(['reg', 'delete', 'HKLM\\' + POLICY_KEY, '/f'],
                    capture_output=True, check=False)
 
@@ -161,9 +206,9 @@ def main():
     parser.add_argument('--expect-content-blocking', action='store_true',
                         help='Require the built-in uBlock Origin to block a known ad URL')
     parser.add_argument('--check-default-profile', action='store_true',
-                        help='Launch with the default profile (CI only: writes to %%LOCALAPPDATA%%)')
+                        help='Launch with the default profile (CI only: writes to the user profile)')
     parser.add_argument('--check-ublock-policies', action='store_true',
-                        help='Test enterprise policy for uBlock Origin (CI only: writes HKLM)')
+                        help='Test enterprise policy for uBlock Origin (CI only: writes machine policy)')
     args = parser.parse_args()
 
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), _Handler)
@@ -213,6 +258,16 @@ def main():
                            (nadhr_dir / 'Default').exists(), code))
             checks.append(('no Chromium profile directory was created',
                            chromium_existed or not (local / 'Chromium').exists(), code))
+
+    if sys.platform.startswith('linux') and args.check_default_profile:
+        config = Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config'))
+        chromium_existed = (config / 'chromium').exists()
+        code = launch_default_profile(args.browser, config / 'nadhr' / 'Default')
+        print(f'--- default profile ---\n{config / "nadhr"} exists: {(config / "nadhr").exists()}')
+        checks.append(('default profile is in ~/.config/nadhr',
+                       (config / 'nadhr' / 'Default').exists(), code))
+        checks.append(('no Chromium profile directory was created',
+                       chromium_existed or not (config / 'chromium').exists(), code))
 
     for name, ok, code in checks:
         print(f'{"PASS" if ok else "FAIL"}  {name} (exit {code})')

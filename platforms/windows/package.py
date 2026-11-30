@@ -49,6 +49,10 @@ def main():
                      for p in (BUILD_OUTPUTS / 'nadhr_threat_lists').rglob('*') if p.is_file())
     if not bundled:
         raise RuntimeError('Threat lists missing from the build outputs')
+    # FILES.cfg lists chromedriver for 32-bit only; ship it for automation and
+    # the feature tests (devutils/browser_tests.py).
+    if (BUILD_OUTPUTS / 'chromedriver.exe').exists():
+        bundled.append(Path('chromedriver.exe'))
     filescfg.create_archive(list(files) + bundled, tuple(), BUILD_OUTPUTS,
                             dist / f'{stem}_portable.zip', timestamp)
     print(f'Packages written to {dist}')

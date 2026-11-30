@@ -7,6 +7,7 @@
 #include <string>
 #include <utility>
 
+#include "base/functional/bind.h"
 #include "base/strings/string_util.h"
 #include "chrome/browser/nadhr/nadhr_pref_names.h"
 #include "chrome/browser/nadhr/threat_protection/threat_blocking_page.h"
@@ -66,12 +67,32 @@ ThreatNavigationThrottle::~ThreatNavigationThrottle() = default;
 
 content::NavigationThrottle::ThrottleCheckResult
 ThreatNavigationThrottle::WillStartRequest() {
-  return Check();
+  return CheckOrWait();
 }
 
 content::NavigationThrottle::ThrottleCheckResult
 ThreatNavigationThrottle::WillRedirectRequest() {
-  return Check();
+  return CheckOrWait();
+}
+
+content::NavigationThrottle::ThrottleCheckResult ThreatNavigationThrottle::CheckOrWait() {
+  if (!navigation_handle()->GetURL().SchemeIsHTTPOrHTTPS() ||
+      ThreatListStore::Get()->loaded()) {
+    return Check();
+  }
+  // Lists are still loading (start of the session): wait for them.
+  ThreatListStore::Get()->RunWhenLoaded(base::BindOnce(
+      &ThreatNavigationThrottle::OnListsLoaded, weak_factory_.GetWeakPtr()));
+  return DEFER;
+}
+
+void ThreatNavigationThrottle::OnListsLoaded() {
+  ThrottleCheckResult result = Check();
+  if (result.action() == PROCEED) {
+    Resume();
+  } else {
+    CancelDeferredNavigation(std::move(result));
+  }
 }
 
 const char* ThreatNavigationThrottle::GetNameForLogging() {

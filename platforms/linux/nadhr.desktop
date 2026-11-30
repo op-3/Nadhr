@@ -1,0 +1,27 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Nadhr
+Name[ar]=نظر
+GenericName=Web Browser
+GenericName[ar]=متصفح الويب
+Comment=Fast by nature. Private by design.
+Comment[ar]=سريع بطبيعته. خاص بتصميمه.
+Exec=nadhr %U
+Icon=nadhr
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=nadhr
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Name[ar]=نافذة جديدة
+Exec=nadhr --new-window
+
+[Desktop Action new-private-window]
+Name=New Incognito Window
+Name[ar]=نافذة تصفح متخفٍّ جديدة
+Exec=nadhr --incognito

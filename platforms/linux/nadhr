@@ -1,0 +1,7 @@
+#!/bin/sh
+# Copyright 2026 The Nadhr Authors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Launches Nadhr from the extracted tar.xz (any directory).
+HERE="$(dirname "$(readlink -f "$0")")"
+export CHROME_DESKTOP=nadhr.desktop
+exec "$HERE/chrome" "$@"

@@ -83,7 +83,10 @@ list, and WebUI pages rendered in a real browser with a fake backend.
 | In-browser signed updates for threat lists (C++ TUF client: root rotation, rollback, freeze and mix-and-match checks, Ed25519, length + SHA-256 targets; atomic install) | 2. patch-validated | Off unless policy sets NadhrThreatProtectionUpdateUrl and NadhrThreatProtectionTrustedRoot (https or file:// mirrors). Canonical JSON must match python-tuf byte for byte: to be confirmed against threat_intel/repository.py output in the integration build. |
 | Bundled threat lists (owner decision 2026-11-30) | 2. implemented; `threat_intel.build bundle` dry run on live providers: 3 lists, 131,548 distinct hosts, about 1 MB, all licence gates passed | Built before compiling into out/Default/nadhr_threat_lists, shipped in the installer and portable zip next to chrome.dll; used until a signed update installs newer lists. Protection works from first launch and offline. |
 | Focus layout auto-hiding toolbar | 2. patch-validated | Revealed by the pointer at the top edge, address bar focus (Ctrl+L, Alt+D) or keyboard focus in the toolbar; hides 0.7 s after the pointer leaves. Normal windows only. |
-| Linux build and packaging; macOS source integration (build deferred, owner decision) | not started in this phase | |
+| Linux identity (profile ~/.config/nadhr, /etc/nadhr/policies, nadhr.desktop, icon and URL scheme) | 2. patch-validated | |
+| Linux build pipeline: platforms/linux (upstream portablelinux container + Nadhr layers), build-linux.yml (prepare + 6 stages, tar.xz package, Xvfb smoke and feature tests) | 1. implemented; workflow parses; not run | AppImage not produced yet (tar.xz only) |
+| Runtime feature tests: devutils/browser_tests.py (chromedriver): onboarding, Arabic RTL, New Tab, Performance Center, Adaptive Resource Engine, layouts, threat protection; smoke_test.py now also on Linux | 1. implemented; run after every build | Screenshot needs the native context menu: manual check |
+| macOS source integration (build deferred, owner decision 2026-11-30) | not started | |
 
 ## In progress
 

@@ -374,8 +374,15 @@ jobs:
           }
           python devutils/smoke_test.py "$env:NADHR_EXE" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
+      - name: Nadhr feature tests (onboarding, Arabic, New Tab, layouts, performance, threat protection)
+        shell: pwsh
+        run: |
+          python devutils/browser_tests.py "$env:NADHR_EXE" | Tee-Object browser-tests.txt
+          exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: smoke-test-evidence
-          path: smoke-test.txt
+          path: |
+            smoke-test.txt
+            browser-tests.txt

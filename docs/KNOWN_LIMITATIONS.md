@@ -66,6 +66,6 @@ Runtime-tested on Windows (blocking, policy off switch, managed storage,
   NadhrThreatProtectionUpdateUrl and NadhrThreatProtectionTrustedRoot policies.
 - Coverage of the openly licensed lists is limited (mainly Poland-targeted);
   see THREAT_PROTECTION.md.
-- Until the lists finish loading after startup (a fraction of a second),
-  navigations are not checked.
+- Navigations that start while the lists are still loading (the first moments
+  of a session) wait for them, so the first page may open a little later.
 - "Continue anyway" is remembered for the browsing session only.
