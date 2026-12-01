@@ -819,6 +819,21 @@
       <message name="IDS_NADHR_CUSTOMIZE_SUBTITLE" desc="Settings &gt; Appearance: what the Customize Nadhr row opens.">
         Themes, layout, toolbar and New Tab shortcuts
       </message>
+      <message name="IDS_NADHR_TAB_COPY_LINK" desc="Tab context menu: copy the address of one tab." meaning="Tab context menu: Copy link">
+        Copy link
+      </message>
+      <message name="IDS_NADHR_TAB_COPY_LINKS" desc="Tab context menu: copy the addresses of the selected tabs, one per line." meaning="Tab context menu: Copy links">
+        Copy links
+      </message>
+      <message name="IDS_NADHR_TAB_COPY_ALL_LINKS" desc="Tab context menu: copy the addresses of every tab in the window." meaning="Tab context menu: Copy links of all tabs">
+        Copy links of all tabs
+      </message>
+      <message name="IDS_NADHR_TAB_SUSPEND" desc="Tab context menu: suspend one tab to free memory (it reloads when selected)." meaning="Tab context menu: Suspend tab">
+        Suspend tab
+      </message>
+      <message name="IDS_NADHR_TAB_SUSPEND_TABS" desc="Tab context menu: suspend the selected tabs to free memory." meaning="Tab context menu: Suspend tabs">
+        Suspend tabs
+      </message>
     </messages>
   </release>
 </grit>

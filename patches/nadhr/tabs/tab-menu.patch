@@ -1,0 +1,125 @@
+# Nadhr: tab context menu items "Copy link(s)" (selected tabs, one address
+# per line; Chromium only offered it in web app windows), "Copy links of all
+# tabs" and "Suspend tab(s)" (frees memory; goes through Chromium's discard
+# eligibility policy, so protected tabs are never suspended). Implemented in
+# chrome/browser/nadhr/tabs/tab_actions.{h,cc}.
+
+--- a/chrome/browser/ui/tabs/BUILD.gn
++++ b/chrome/browser/ui/tabs/BUILD.gn
+@@ -180,6 +180,7 @@
+       ":tab_model",
+       ":tab_strip",
+       ":tabs",
++      "//chrome/app:nadhr_strings",
+       "//chrome/app/vector_icons",
+       "//chrome/browser/commerce",
+       "//chrome/browser/contextual_tasks",
+--- a/chrome/browser/ui/tabs/tab_menu_model.cc
++++ b/chrome/browser/ui/tabs/tab_menu_model.cc
+@@ -51,6 +51,7 @@
+ #include "chrome/common/chrome_features.h"
+ #include "chrome/common/webui_url_constants.h"
+ #include "chrome/grit/generated_resources.h"
++#include "chrome/grit/nadhr_strings.h"
+ #include "components/commerce/core/commerce_constants.h"
+ #include "components/commerce/core/commerce_feature_list.h"
+ #include "components/feed/feed_feature_list.h"
+@@ -592,6 +593,18 @@
+             ui::kColorMenuIcon, ui::SimpleMenuModel::kDefaultIconSize));
+   }
+ 
++  // Nadhr: copy the selected tabs' or all tabs' links, and suspend tabs to
++  // free memory (chrome/browser/nadhr/tabs/tab_actions.h).
++  AddSeparator(ui::NORMAL_SEPARATOR);
++  AddItemWithStringId(TabStripModel::CommandCopyURL,
++                      num_tabs > 1 ? IDS_NADHR_TAB_COPY_LINKS
++                                   : IDS_NADHR_TAB_COPY_LINK);
++  AddItemWithStringId(TabStripModel::CommandCopyAllURLs,
++                      IDS_NADHR_TAB_COPY_ALL_LINKS);
++  AddItemWithStringId(TabStripModel::CommandSuspend,
++                      num_tabs > 1 ? IDS_NADHR_TAB_SUSPEND_TABS
++                                   : IDS_NADHR_TAB_SUSPEND);
++
+   const bool show_glic_items =
+       glic::GlicEnabling::IsReadyForProfile(tab_strip_->profile());
+   const bool show_ai_mode_share = tab_strip_->IsContextMenuCommandEnabled(
+--- a/chrome/browser/ui/tabs/tab_strip_model.cc
++++ b/chrome/browser/ui/tabs/tab_strip_model.cc
+@@ -3,6 +3,8 @@
+ // found in the LICENSE file.
+ 
+ #include "chrome/browser/ui/tabs/tab_strip_model.h"
++
++#include "chrome/browser/nadhr/tabs/tab_actions.h"
+ 
+ #include <algorithm>
+ #include <cstddef>
+@@ -2835,8 +2837,17 @@
+     }
+ 
+     case CommandCopyURL:
+-      CHECK(delegate()->IsForWebApp(), base::NotFatalUntil::M162);
++    case CommandCopyAllURLs:
++      // Nadhr: also in normal windows (TabMenuModel::Build).
+       return true;
++
++    case CommandSuspend: {
++      // Nadhr: only background tabs; Chromium's discard eligibility policy
++      // then decides for each one (nadhr::SuspendTabs).
++      const std::vector<int> indices = GetIndicesForCommand(context_index);
++      return std::ranges::any_of(
++          indices, [this](int index) { return index != active_index(); });
++    }
+ 
+     case CommandGoBack:
+       CHECK(delegate()->IsForWebApp(), base::NotFatalUntil::M162);
+@@ -3243,7 +3254,36 @@
+       base::UmaHistogramCounts1000("Tab.ContextMenu.CopyURL.SelectedTabsCount",
+                                    selection_model_.size());
+       base::RecordAction(UserMetricsAction("TabContextMenu_CopyURL"));
+-      delegate()->CopyURL(GetWebContentsAt(context_index));
++      if (delegate()->IsForWebApp()) {
++        delegate()->CopyURL(GetWebContentsAt(context_index));
++      } else {
++        // Nadhr: every selected tab, one address per line.
++        std::vector<content::WebContents*> contents;
++        for (int index : GetIndicesForCommand(context_index)) {
++          contents.push_back(GetWebContentsAt(index));
++        }
++        nadhr::CopyTabUrls(contents);
++      }
++      break;
++    }
++
++    case CommandCopyAllURLs: {
++      std::vector<content::WebContents*> contents;
++      for (int index = 0; index < count(); ++index) {
++        contents.push_back(GetWebContentsAt(index));
++      }
++      nadhr::CopyTabUrls(contents);
++      break;
++    }
++
++    case CommandSuspend: {
++      std::vector<content::WebContents*> contents;
++      for (int index : GetIndicesForCommand(context_index)) {
++        if (index != active_index()) {
++          contents.push_back(GetWebContentsAt(index));
++        }
++      }
++      nadhr::SuspendTabs(contents);
+       break;
+     }
+ 
+--- a/components/tabs/public/tab_context_menu_command.h
++++ b/components/tabs/public/tab_context_menu_command.h
+@@ -42,6 +42,9 @@
+   CommandAiModeCreateNewThread,
+   CommandAiModeUnshare,
+   CommandToggleFocusGroup,
++  // Nadhr (chrome/browser/nadhr/tabs/tab_actions.h).
++  CommandCopyAllURLs,
++  CommandSuspend,
+ };
+ // LINT.ThenChange(//tools/metrics/histograms/metadata/tab/histograms.xml:TabContextMenuCommand)
+ 

@@ -2102,5 +2102,35 @@
     "desc": "Settings > Appearance: what the Customize Nadhr row opens.",
     "en": "Themes, layout, toolbar and New Tab shortcuts",
     "ar": "السمات والتخطيط وشريط الأدوات واختصارات علامة التبويب الجديدة"
+  },
+  "IDS_NADHR_TAB_COPY_LINK": {
+    "desc": "Tab context menu: copy the address of one tab.",
+    "en": "Copy link",
+    "ar": "نسخ الرابط",
+    "meaning": "Tab context menu: Copy link"
+  },
+  "IDS_NADHR_TAB_COPY_LINKS": {
+    "desc": "Tab context menu: copy the addresses of the selected tabs, one per line.",
+    "en": "Copy links",
+    "ar": "نسخ الروابط",
+    "meaning": "Tab context menu: Copy links"
+  },
+  "IDS_NADHR_TAB_COPY_ALL_LINKS": {
+    "desc": "Tab context menu: copy the addresses of every tab in the window.",
+    "en": "Copy links of all tabs",
+    "ar": "نسخ روابط كل علامات التبويب",
+    "meaning": "Tab context menu: Copy links of all tabs"
+  },
+  "IDS_NADHR_TAB_SUSPEND": {
+    "desc": "Tab context menu: suspend one tab to free memory (it reloads when selected).",
+    "en": "Suspend tab",
+    "ar": "تعليق علامة التبويب",
+    "meaning": "Tab context menu: Suspend tab"
+  },
+  "IDS_NADHR_TAB_SUSPEND_TABS": {
+    "desc": "Tab context menu: suspend the selected tabs to free memory.",
+    "en": "Suspend tabs",
+    "ar": "تعليق علامات التبويب",
+    "meaning": "Tab context menu: Suspend tabs"
   }
 }

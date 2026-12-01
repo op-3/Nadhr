@@ -11,6 +11,10 @@ assert(!is_android)
 # chrome://settings). Registered in chrome_web_ui_configs.cc.
 source_set("nadhr") {
   sources = [
+    # Tab context menu actions (header without dependencies, called by
+    # TabStripModel; see chrome/browser/nadhr/tabs/tab_actions.h).
+    "//chrome/browser/nadhr/tabs/tab_actions.cc",
+    "//chrome/browser/nadhr/tabs/tab_actions.h",
     "nadhr_customize_handler.cc",
     "nadhr_customize_handler.h",
     "nadhr_newtab_handler.cc",
@@ -36,6 +40,7 @@ source_set("nadhr") {
     "//chrome/browser/history",
     "//chrome/browser/lifetime",
     "//chrome/browser/nadhr:prefs",
+    "//chrome/browser/performance_manager",
     "//chrome/browser/profiles:profile",
     "//chrome/browser/resources/nadhr:resources",
     "//chrome/browser/search_engines",
@@ -55,11 +60,13 @@ source_set("nadhr") {
     "//components/language/core/browser",
     "//components/prefs",
     "//components/search_engines",
+    "//components/performance_manager",
     "//services/network/public/mojom",
     "//third_party/metrics_proto",
     "//content/public/browser",
     "//skia",
     "//ui/base",
+    "//ui/base/clipboard",
     "//ui/webui",
     "//url",
   ]
