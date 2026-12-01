@@ -110,6 +110,24 @@ class ResyncTest(unittest.TestCase):
         v2 = {'d.patch': _patch('third_party/dep/c.cc', UPSTREAM['third_party/dep/c.cc'], 'int c = 8;\n')}
         self._assert_resync_equals_fresh(v1, v2)
 
+    def test_new_patch_on_crlf_checkout(self):
+        # CI clones with core.autocrlf=true, so files without an eol rule in
+        # Chromium's .gitattributes (*.ts, *.yaml) are CRLF on disk while git
+        # sees them unmodified. A new patch on such a file must still apply.
+        self._set_series(1, {})
+        built = self._fresh_tree('built')
+        tree_state.write_state(built, self._state())
+        subprocess.run(['git', '-c', 'core.autocrlf=true', 'checkout', '--', 'chrome/a.cc'],
+                       cwd=built, check=True, capture_output=True)
+        (built / 'chrome/a.cc').unlink()
+        subprocess.run(['git', '-c', 'core.autocrlf=true', 'checkout', '--', 'chrome/a.cc'],
+                       cwd=built, check=True, capture_output=True)
+        self.assertIn(b'\r\n', (built / 'chrome/a.cc').read_bytes())
+        self._set_series(1, {'n.patch': _patch('chrome/a.cc', UPSTREAM['chrome/a.cc'],
+                                               'int a = 6;\nint keep = 0;\n')})
+        tree_state.resync(built, self.layers, self._state())
+        self.assertEqual((built / 'chrome/a.cc').read_bytes(), b'int a = 6;\nint keep = 0;\n')
+
     def test_unchanged_series_touches_nothing(self):
         v1 = {'n.patch': _patch('chrome/a.cc', UPSTREAM['chrome/a.cc'], 'int a = 5;\nint keep = 0;\n')}
         self.assertEqual(self._assert_resync_equals_fresh(v1, v1), [])
