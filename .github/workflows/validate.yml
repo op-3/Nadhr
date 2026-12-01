@@ -38,6 +38,8 @@ jobs:
           python devutils/check_includes.py
       - name: WebUI resource list is up to date
         run: python devutils/generate_webui_grd.py --check
+      - name: Nadhr's GRIT files build with GRIT (as ninja runs it)
+        run: python devutils/check_grit_builds.py
       - name: Nadhr WebUI pages render in a real browser (English and Arabic)
         run: python devutils/test_webui.py --out webui-screenshots
       - uses: actions/upload-artifact@v7

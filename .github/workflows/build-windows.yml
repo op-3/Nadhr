@@ -5,11 +5,20 @@
 name: build-windows
 on:
   workflow_dispatch:
+    inputs:
+      resume_run:
+        description: >-
+          Optional: id of an earlier build-windows run (within 2 days) whose
+          saved build state to continue from; patch changes are resynced and
+          only affected files recompile.
+        required: false
+        default: ''
   push:
     tags: ['v*']
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: build-windows-${{ github.ref }}
@@ -28,9 +37,12 @@ jobs:
         uses: ./.github/actions/stage
         with:
           finished: false
-          from_artifact: false
+          from_artifact: ${{ inputs.resume_run != '' }}
           mode: release
           jobs: '4'
+          resume_run: ${{ inputs.resume_run }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
     outputs:
       finished: ${{ steps.stage.outputs.finished }}
   stage-2:

@@ -15,6 +15,10 @@ inputs:
     description: Parallel compile jobs (runners have 4 vCPUs; links are limited to 1)
     required: false
     default: '4'
+  resume_run:
+    description: Run id whose build state the first stage continues from (new patches are resynced)
+    required: false
+    default: ''
   publish_tree:
     description: dev mode, when the build finishes - upload the tree as the base for incremental builds
     required: false

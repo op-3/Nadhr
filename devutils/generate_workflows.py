@@ -85,14 +85,26 @@ def stage_job(index, mode, extra_steps_first='', extra_steps_last=''):
     if index == 1:
         body += extra_steps_first
     skip = f"        if: needs.{prev}.outputs.finished != 'true'\n" if index > 1 else ''
+    resumable = index == 1 and mode == 'release'
+    if index > 1:
+        from_artifact = 'true'
+    elif resumable:
+        from_artifact = "${{ inputs.resume_run != '' }}"
+    else:
+        from_artifact = 'false'
     body += f'''      - id: stage
         uses: ./.github/actions/stage
 {skip}        with:
           finished: {finished}
-          from_artifact: {'false' if index == 1 else 'true'}
+          from_artifact: {from_artifact}
           mode: {mode}
           jobs: '4'
 '''
+    if resumable:
+        # Continue another run's saved build state (new patches are resynced).
+        body += ('          resume_run: ${{ inputs.resume_run }}\n'
+                 '        env:\n'
+                 '          GITHUB_TOKEN: ${{ github.token }}\n')
     if mode == 'dev':
         body += "          publish_tree: ${{ github.ref == 'refs/heads/main' }}\n"
     body += extra_steps_last
@@ -178,11 +190,20 @@ def release_workflow(stages=16):
 name: build-windows
 on:
   workflow_dispatch:
+    inputs:
+      resume_run:
+        description: >-
+          Optional: id of an earlier build-windows run (within 2 days) whose
+          saved build state to continue from; patch changes are resynced and
+          only affected files recompile.
+        required: false
+        default: ''
   push:
     tags: ['v*']
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: build-windows-${{ github.ref }}

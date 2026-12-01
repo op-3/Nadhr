@@ -109,6 +109,8 @@ async function run() {
     const fromArtifact = core.getBooleanInput('from_artifact', {required: true});
     const mode = core.getInput('mode') || 'release';
     const jobs = core.getInput('jobs') || '4';
+    // Another run whose build state this run continues from (its first stage).
+    const resumeRun = core.getInput('resume_run');
     const stateArtifact = `build-state-windows-x64-${mode}`;
     console.log(`finished: ${finished}, from_artifact: ${fromArtifact}, mode: ${mode}, jobs: ${jobs}`);
     core.setOutput('built_here', false);
@@ -120,7 +122,8 @@ async function run() {
     const artifact = new DefaultArtifactClient();
     if (fromArtifact) {
         await timed('download state', () => exec.exec(process.execPath,
-            [`${import.meta.dirname}\\download.js`, stateArtifact, BUILD]));
+            [`${import.meta.dirname}\\download.js`, stateArtifact, BUILD,
+             ...(resumeRun ? [resumeRun] : [])]));
         const archive = ['artifacts.tar.zst', 'artifacts.zip'].map(n => `${BUILD}\\${n}`)
             .find(p => fs.existsSync(p));
         if (!archive) throw new Error('Downloaded build state contains no archive');
@@ -132,8 +135,10 @@ async function run() {
     const args = ['platforms\\windows\\build.py', '--ci', '-j', jobs];
     if (mode === 'dev') {
         args.push('--dev');
-        if (fs.existsSync(`${BUILD}\\src\\.nadhr-tree-state.json`)) args.push('--resync');
     }
+    // Brings a restored tree up to this commit's patches and overlay: a no-op
+    // between stages of one run, real work when resuming another run's state.
+    if (fs.existsSync(`${BUILD}\\src\\.nadhr-tree-state.json`)) args.push('--resync');
     const retCode = await timed('build.py', () => exec.exec('python', args,
         {cwd: WORK, ignoreReturnCode: true}));
 
