@@ -9,7 +9,7 @@
 // handlers for import and default browser; see onboarding.js.
 
 import {h, replaceChildren} from '../shared/dom.js';
-import {layoutPreview} from '../shared/layout_preview.js';
+import '../shared/layout_picker.js';
 
 export const STEPS = [
   'welcome', 'language', 'layout', 'theme', 'search', 'privacy', 'performance',
@@ -166,20 +166,19 @@ export class Onboarding {
 
   render_layout() {
     const s = this.state;
-    const layouts = ['Classic', 'Modern', 'Focus'];
+    // The same gallery as Settings > Appearance (shared/layout_picker.js).
+    const picker = h('nadhr-layout-picker');
+    picker.strings = {...this.str, label: this.str.onboardingLayoutTitle};
+    picker.value = s.layout;
+    picker.disabled = !!s.layoutManaged;
+    picker.addEventListener('layout-change', (e) => {
+      s.layout = e.detail.value;
+      this.proxy.setLayout(e.detail.value);
+    });
     return [
       ...this.heading(this.str.onboardingLayoutTitle, this.str.onboardingLayoutDetail),
-      this.choices(this.str.onboardingLayoutTitle, 'layout',
-          layouts.map((n, i) => ({
-            value: i,
-            title: this.str['layout' + n],
-            detail: this.str['layout' + n + 'Description'],
-            picture: layoutPreview(i),
-          })), s.layout,
-          (value) => {
-            s.layout = value;
-            this.proxy.setLayout(value);
-          }),
+      picker,
+      this.managedNote(s.layoutManaged),
     ];
   }
 

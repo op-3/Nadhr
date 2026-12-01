@@ -12,7 +12,8 @@
 namespace nadhr {
 
 void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
-  registry->RegisterIntegerPref(prefs::kLayout, static_cast<int>(Layout::kModern));
+  registry->RegisterIntegerPref(prefs::kLayout, static_cast<int>(Layout::kCompact));
+  registry->RegisterIntegerPref(prefs::kLayoutApplied, -1);
   registry->RegisterBooleanPref(prefs::kOnboardingCompleted, false);
   registry->RegisterIntegerPref(prefs::kOnboardingLastStep, 0);
   registry->RegisterBooleanPref(prefs::kThreatProtectionEnabled, true);

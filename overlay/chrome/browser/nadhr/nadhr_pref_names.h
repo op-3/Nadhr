@@ -12,6 +12,11 @@ namespace nadhr::prefs {
 // Chromium prefs each layout is made of (see nadhr_layout_controller.cc).
 inline constexpr char kLayout[] = "nadhr.layout";
 
+// The layout whose Chromium prefs were last written (-1: none yet), so a new
+// profile gets its default layout once, without rewriting the user's own
+// adjustments on every launch.
+inline constexpr char kLayoutApplied[] = "nadhr.layout_applied";
+
 // Whether the first-run onboarding (chrome://nadhr-welcome) was finished or
 // skipped in this profile.
 inline constexpr char kOnboardingCompleted[] = "nadhr.onboarding.completed";
@@ -52,12 +57,15 @@ inline constexpr char kThreatProtectionTrustedRoot[] =
 
 namespace nadhr {
 
-// Values of prefs::kLayout. Persisted: never renumber.
+// Values of prefs::kLayout. Persisted: never renumber. kVertical was called
+// Modern before Dynamic and Compact existed; the stored value is unchanged.
 enum class Layout {
   kClassic = 0,
-  kModern = 1,
+  kVertical = 1,
   kFocus = 2,
-  kMaxValue = kFocus,
+  kDynamic = 3,
+  kCompact = 4,
+  kMaxValue = kCompact,
 };
 
 // Values of prefs::kPerformanceMode. Persisted: never renumber.

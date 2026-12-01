@@ -28,10 +28,10 @@ def smoke_steps(exe, condition=''):
           }}
           python devutils/smoke_test.py "{exe}" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
-      - name: Nadhr feature tests (onboarding, Arabic, New Tab, layouts, performance, threat protection)
+      - name: Nadhr feature tests (onboarding, Arabic, New Tab, Settings, layouts, performance, threat protection)
 {gate}        shell: pwsh
         run: |
-          python devutils/browser_tests.py "{exe}" | Tee-Object browser-tests.txt
+          python devutils/browser_tests.py "{exe}" --screenshots layout-screenshots | Tee-Object browser-tests.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: {upload_if}
@@ -40,6 +40,7 @@ def smoke_steps(exe, condition=''):
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots
 '''
 
 
@@ -407,6 +408,7 @@ jobs:
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots
 '''
     return head + jobs + smoke
 

@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Copyright 2026 The Nadhr Authors
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Test harness for the shared elements Settings and onboarding use:
+     <nadhr-layout-picker> (step 0: interactive, step 1: managed) and
+     <nadhr-settings-home> (both steps). Used by devutils/test_webui.py.
+     Query: ?lang=en|ar&step=N -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>pending</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; margin: 24px; max-width: 880px; }
+  </style>
+</head>
+<body>
+  <nadhr-layout-picker id="picker"></nadhr-layout-picker>
+  <nadhr-settings-home id="home"></nadhr-settings-home>
+  <script type="module">
+    import {LAYOUTS} from '/overlay/chrome/browser/resources/nadhr/shared/layout_picker.js';
+    import '/overlay/chrome/browser/resources/nadhr/shared/settings_home.js';
+    import {recordErrors, done} from '/devutils/webui_test/harness.js';
+
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') || 'en';
+    const step = Number(params.get('step') || 0);
+    const managed = step === 1;
+    recordErrors();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    const all = await (await fetch('/resources/strings/nadhr_strings.json')).json();
+    const t = (id) => {
+      if (!all[id]) {
+        throw new Error('missing string ' + id);
+      }
+      return lang === 'en' ? all[id].en : all[id][lang];
+    };
+    const check = (cond, msg) => {
+      if (!cond) {
+        throw new Error(msg);
+      }
+    };
+
+    // Layout gallery, set up the way Settings does (properties before the
+    // element upgrades are covered by the module being imported first here).
+    const picker = document.getElementById('picker');
+    const strings = {label: t('IDS_NADHR_SETTINGS_BROWSER_LAYOUT')};
+    for (const {name} of LAYOUTS) {
+      const key = name.toUpperCase();
+      strings['layout' + name] = t(`IDS_NADHR_LAYOUT_${key}`);
+      strings[`layout${name}Description`] = t(`IDS_NADHR_LAYOUT_${key}_DESCRIPTION`);
+    }
+    picker.strings = strings;
+    picker.value = 4;  // Compact, the default
+    picker.disabled = managed;
+    const changes = [];
+    picker.addEventListener('layout-change', (e) => changes.push(e.detail.value));
+
+    const root = picker.shadowRoot;
+    const cards = [...root.querySelectorAll('.card')];
+    check(cards.map((c) => c.dataset.layout).join() ===
+          'classic,dynamic,compact,vertical,focus', 'card order');
+    check(new Set(cards.map((c) => c.querySelector('svg').innerHTML)).size === 5,
+          'five distinct previews');
+    const checked = root.querySelectorAll('input:checked');
+    check(checked.length === 1 && checked[0].value === '4', 'Compact preselected');
+    check(cards.every((c) => c.querySelector('.name').textContent &&
+                             c.querySelector('.indicator')), 'name + indicator per card');
+    // Five in one row at this width; in RTL the first card is on the right.
+    const xs = cards.map((c) => c.getBoundingClientRect().left);
+    const ys = new Set(cards.map((c) => Math.round(c.getBoundingClientRect().top)));
+    check(ys.size === 1, 'one row at 880px: ' + [...ys]);
+    check(lang === 'ar' ? xs[0] > xs[4] : xs[0] < xs[4], 'reading order follows direction');
+
+    root.querySelector('input[value="0"]').click();
+    if (managed) {
+      check(changes.length === 0 && picker.value === 4, 'managed: no change');
+    } else {
+      check(changes.join() === '0' && picker.value === 0, 'click selects Classic');
+      check(root.querySelector('input:checked').value === '0', 'Classic checked');
+    }
+
+    // Settings home.
+    const home = document.getElementById('home');
+    const sections = ['APPEARANCE', 'PRIVACY', 'PERFORMANCE', 'SEARCH', 'PROFILES',
+      'EXTENSIONS', 'DOWNLOADS', 'LANGUAGES', 'ACCESSIBILITY', 'SYSTEM', 'POLICIES', 'ABOUT'];
+    home.heading = t('IDS_NADHR_SETTINGS_TITLE');
+    home.subtitle = t('IDS_NADHR_SETTINGS_HOME_SUBTITLE');
+    home.items = sections.map((k) => ({
+      id: k === 'ACCESSIBILITY' ? 'accessibility' : k.toLowerCase(),
+      path: ['EXTENSIONS', 'POLICIES'].includes(k) ? `chrome://${k.toLowerCase()}` :
+                                                     '/' + k.toLowerCase(),
+      title: t(`IDS_NADHR_SETTINGS_SECTION_${k}`),
+      description: t(`IDS_NADHR_SETTINGS_SECTION_${k}_DESCRIPTION`),
+      external: ['EXTENSIONS', 'POLICIES'].includes(k),
+    }));
+    const navigations = [];
+    home.addEventListener('nadhr-settings-navigate', (e) => navigations.push(e.detail.path));
+    const links = [...home.shadowRoot.querySelectorAll('a')];
+    check(links.length === 12, '12 cards');
+    check(home.shadowRoot.querySelector('h1').textContent === t('IDS_NADHR_SETTINGS_TITLE'),
+          'heading');
+    links[0].click();
+    check(navigations.join() === '/appearance', 'card navigates in place');
+    const search = await home.searchContents('x');
+    check(search.matchCount === 0 && !search.wasClearSearch, 'hidden from search');
+
+    done({step: managed ? 'managed' : 'interactive', calls: changes.map(String)});
+  </script>
+</body>
+</html>

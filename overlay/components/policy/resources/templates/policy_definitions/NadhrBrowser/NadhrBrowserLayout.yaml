@@ -3,21 +3,29 @@ default: null
 desc: |-
   Sets the browser layout and prevents users from changing it.
 
-  If this policy is unset, users choose the layout in Settings and during first-run setup.
+  If this policy is unset, users choose the layout in Settings and during first-run setup, and new profiles start with Compact (4).
+
+  Values 0 to 2 keep the meaning they had in earlier versions (1, now named Vertical, was Modern).
 example_value: 0
 features:
   dynamic_refresh: true
   per_profile: true
 items:
-- caption: Classic (tabs across the top)
+- caption: Classic (tabs across the top, bookmarks bar, home button)
   name: Classic
   value: 0
-- caption: Modern (vertical tab sidebar)
-  name: Modern
+- caption: Vertical (vertical tab sidebar; called Modern in earlier versions)
+  name: Vertical
   value: 1
-- caption: Focus (minimal controls)
+- caption: Focus (collapsed tab rail, toolbar hidden until needed)
   name: Focus
   value: 2
+- caption: Dynamic (tabs across the top, slimmer controls)
+  name: Dynamic
+  value: 3
+- caption: Compact (tabs across the top, smallest controls; the default)
+  name: Compact
+  value: 4
 owners:
 - file://components/policy/OWNERS
 schema:
@@ -25,6 +33,8 @@ schema:
   - 0
   - 1
   - 2
+  - 3
+  - 4
   type: integer
 supported_on:
 - chrome.*:158-

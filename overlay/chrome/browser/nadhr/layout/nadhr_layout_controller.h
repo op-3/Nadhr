@@ -17,11 +17,16 @@ namespace nadhr {
 // Applies the Nadhr layout preset (prefs::kLayout) to one browser window.
 //
 // A layout is a combination of settings Chromium already applies live to
-// every open window (vertical tabs, bookmark bar, toolbar buttons) plus the
-// window's tab rail collapse state. When the preset changes, this writes
-// those settings; the existing controllers then update the window in place,
-// so tabs, sessions and navigation state are untouched and only one tab strip
-// view exists at a time. Nothing is written at startup, so a user's later
+// every open window (vertical tabs, bookmark bar, toolbar buttons), the
+// window's tab rail collapse state, and the browser chrome density (tab strip,
+// toolbar and address bar heights; SetNadhrDensity()). When the preset
+// changes, this writes those settings; the existing controllers then update
+// the window in place, so tabs, sessions and navigation state are untouched
+// and only one tab strip view exists at a time.
+//
+// The Chromium prefs are written when the preset changes, and once for a
+// profile that has never had its preset applied (a new profile gets the
+// default, Compact). Later launches only restore the density, so a user's
 // adjustments of the individual settings are kept.
 class LayoutController {
  public:
@@ -31,6 +36,7 @@ class LayoutController {
   ~LayoutController();
 
  private:
+  void ApplyIfNeverApplied();
   void OnLayoutChanged();
   void ApplyCollapseState(bool collapsed);
 

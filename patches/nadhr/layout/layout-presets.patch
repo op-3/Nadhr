@@ -1,7 +1,8 @@
-# Nadhr: browser layout presets (Classic, Modern, Focus).
-# Registers Nadhr's prefs, makes vertical tabs (Modern) the default, creates a
-# nadhr::LayoutController per normal window (overlay/chrome/browser/nadhr/layout),
-# and lets Settings read and write the nadhr.layout pref.
+# Nadhr: browser layout presets (Classic, Dynamic, Compact, Vertical, Focus).
+# Registers Nadhr's prefs, creates a nadhr::LayoutController per normal window
+# (overlay/chrome/browser/nadhr/layout), which applies the preset and its
+# toolbar density, and lets Settings read and write the nadhr.layout pref.
+# Compact, the default, keeps Chromium's horizontal tab strip default.
 
 --- a/chrome/browser/extensions/api/settings_private/prefs_util.cc
 +++ b/chrome/browser/extensions/api/settings_private/prefs_util.cc
@@ -80,12 +81,13 @@
        "browser_window_features.cc",
        "browser_window_interface_iterator_non_android.cc",
        "create_browser_window_non_android.cc",
-@@ -176,6 +178,8 @@
+@@ -176,6 +178,9 @@
        "//components/profile_metrics",
        "//components/saved_tab_groups/public",
        "//components/search",
 +      "//chrome/browser/nadhr:prefs",
 +      "//components/bookmarks/common",
++      "//chrome/browser/ui:layout_constants",
      ]
  
      if (is_win || is_mac) {
@@ -110,15 +112,3 @@
  
    // Must come after fullscreen_controller_.
    std::unique_ptr<WindowFeatureController> window_feature_controller_;
---- a/chrome/browser/ui/tabs/tab_strip_prefs.cc
-+++ b/chrome/browser/ui/tabs/tab_strip_prefs.cc
-@@ -25,7 +25,8 @@
-   registry->RegisterBooleanPref(prefs::kOrganizerPanelPinnedToTabstrip, true);
-   registry->RegisterBooleanPref(prefs::kEverythingMenuPinnedToTabstrip, true);
-   registry->RegisterBooleanPref(prefs::kTabScrollButtonsPinnedToTabstrip, true);
--  registry->RegisterBooleanPref(prefs::kVerticalTabsEnabled, false);
-+  // Nadhr: the default layout (Modern) uses vertical tabs.
-+  registry->RegisterBooleanPref(prefs::kVerticalTabsEnabled, true);
-   registry->RegisterBooleanPref(prefs::kVerticalTabsExpandOnHoverEnabled, true);
-   registry->RegisterBooleanPref(prefs::kVerticalTabsEnabledFirstTime, false);
-   registry->RegisterBooleanPref(prefs::kVerticalTabsCollapsedState, false);

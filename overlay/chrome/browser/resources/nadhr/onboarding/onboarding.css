@@ -44,13 +44,9 @@ body {
 }
 .actions .spacer { flex: 1; }
 
-.nadhr-layout-preview {
-  inline-size: 100%;
-  block-size: auto;
-  color: var(--nadhr-text);
+nadhr-layout-picker {
+  margin-block: var(--nadhr-space-2);
 }
-/* The real browser mirrors its layout in right-to-left languages. */
-:dir(rtl) .nadhr-layout-preview { transform: scaleX(-1); }
 
 .import-types {
   display: flex;

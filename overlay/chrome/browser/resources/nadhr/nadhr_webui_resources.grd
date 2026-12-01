@@ -26,9 +26,10 @@
       <include name="IDR_NADHR_PERFORMANCE_PERFORMANCE_HTML" file="performance/performance.html" resource_path="performance/performance.html" type="chrome_html" />
       <include name="IDR_NADHR_PERFORMANCE_PERFORMANCE_JS" file="performance/performance.js" resource_path="performance/performance.js" type="chrome_html" />
       <include name="IDR_NADHR_SHARED_DOM_JS" file="shared/dom.js" resource_path="shared/dom.js" type="chrome_html" />
-      <include name="IDR_NADHR_SHARED_LAYOUT_PREVIEW_JS" file="shared/layout_preview.js" resource_path="shared/layout_preview.js" type="chrome_html" />
+      <include name="IDR_NADHR_SHARED_LAYOUT_PICKER_JS" file="shared/layout_picker.js" resource_path="shared/layout_picker.js" type="chrome_html" />
       <include name="IDR_NADHR_SHARED_NADHR_COMPONENTS_CSS" file="shared/nadhr_components.css" resource_path="shared/nadhr_components.css" type="BINDATA" />
       <include name="IDR_NADHR_SHARED_NADHR_TOKENS_CSS" file="shared/nadhr_tokens.css" resource_path="shared/nadhr_tokens.css" type="BINDATA" />
+      <include name="IDR_NADHR_SHARED_SETTINGS_HOME_JS" file="shared/settings_home.js" resource_path="shared/settings_home.js" type="chrome_html" />
     </includes>
   </release>
 </grit>

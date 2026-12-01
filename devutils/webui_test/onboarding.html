@@ -29,7 +29,7 @@
     const calls = [];
     const proxy = new Proxy({
       getOnboardingState: async () => ({
-        step, layout: 1, theme: 0, language: lang, startupLanguage: lang,
+        step, layout: 4, layoutManaged: false, theme: 0, language: lang, startupLanguage: lang,
         languages: [{code: 'en-US', name: 'English'}, {code: 'ar', name: 'العربية'}],
         languageManaged: false, themeManaged: false,
         searchEngines: [
@@ -63,6 +63,18 @@
     for (const input of document.querySelectorAll('input[type=radio]:not(:checked)')) {
       input.click();
       break;
+    }
+    if (STEPS[step] === 'layout') {
+      // The shared gallery: five cards, Compact preselected, a pick is sent.
+      const picker = document.querySelector('nadhr-layout-picker');
+      const inputs = picker.shadowRoot.querySelectorAll('input[type=radio]');
+      if (inputs.length !== 5 || picker.shadowRoot.querySelector('input:checked').value !== '4') {
+        throw new Error('layout step: expected 5 cards with Compact selected');
+      }
+      picker.shadowRoot.querySelector('input[value="1"]').click();
+      if (!calls.some((c) => c[0] === 'setLayout' && c[1] === 1)) {
+        throw new Error('layout step: picking Vertical did not call setLayout(1)');
+      }
     }
     if (STEPS[step] === 'import') {
       document.querySelector('.row-actions button')?.click();

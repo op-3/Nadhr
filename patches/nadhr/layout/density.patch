@@ -1,0 +1,184 @@
+# Nadhr: browser chrome density for the Compact and Dynamic layouts.
+# Shrinks the tab strip, toolbar, toolbar buttons and address bar heights
+# (standard / dynamic / compact: tabs 34/32/28, buttons 34/32/28 px; touch UI
+# unchanged) and relayouts open windows through the touch-UI callbacks those
+# views already observe, so switching is live. Set by nadhr::LayoutController.
+
+--- a/chrome/browser/ui/layout_constants.cc
++++ b/chrome/browser/ui/layout_constants.cc
+@@ -16,6 +16,43 @@
+ #if BUILDFLAG(IS_CHROMEOS)
+ #include "chromeos/constants/chromeos_features.h"
+ #endif
++
++namespace {
++
++NadhrDensity g_nadhr_density = NadhrDensity::kStandard;
++
++// The value for the current Nadhr density (standard, dynamic, compact). Touch
++// UI keeps its own, larger values.
++int Dense(bool touch_ui, int standard, int dynamic, int compact) {
++  if (touch_ui) {
++    return standard;
++  }
++  switch (g_nadhr_density) {
++    case NadhrDensity::kStandard:
++      return standard;
++    case NadhrDensity::kDynamic:
++      return dynamic;
++    case NadhrDensity::kCompact:
++      return compact;
++  }
++  NOTREACHED();
++}
++
++}  // namespace
++
++NadhrDensity GetNadhrDensity() {
++  return g_nadhr_density;
++}
++
++void SetNadhrDensity(NadhrDensity density) {
++  if (g_nadhr_density == density) {
++    return;
++  }
++  g_nadhr_density = density;
++  // The tab strip, toolbar, address bar and toolbar buttons re-measure on
++  // this notification, as they do when touch UI turns on or off.
++  ui::TouchUiController::Get()->NotifyLayoutChanged();
++}
+ 
+ int GetLayoutConstant(LayoutConstant constant) {
+   const bool touch_ui = ui::TouchUiController::Get()->touch_ui();
+@@ -34,7 +71,7 @@
+              bookmark_bar_attached_vertical_margin;
+     }
+     case LayoutConstant::kBookmarkBarButtonHeight:
+-      return touch_ui ? 36 : 28;
++      return touch_ui ? 36 : Dense(touch_ui, 28, 28, 24);
+     case LayoutConstant::kBookmarkBarButtonPadding:
+       return GetLayoutConstant(LayoutConstant::kToolbarElementPadding);
+     case LayoutConstant::kBookmarkBarButtonImageLabelPadding:
+@@ -84,7 +121,7 @@
+     case LayoutConstant::kLocationBarTrailingDecorationInnerPadding:
+       return touch_ui ? 3 : 8;
+     case LayoutConstant::kLocationBarHeight:
+-      return touch_ui ? 36 : 34;
++      return touch_ui ? 36 : Dense(touch_ui, 34, 32, 28);
+     // LINT.IfChange(LocationBarIconSize)
+     case LayoutConstant::kLocationBarIconSize:
+       return touch_ui ? 20 : 16;
+@@ -110,14 +147,15 @@
+     case LayoutConstant::kTabCloseButtonSize:
+       return touch_ui ? 24 : (features::IsRoundedIconsEnabled() ? 14 : 16);
+     case LayoutConstant::kTabHeight:
+-      return 34 + GetLayoutConstant(LayoutConstant::kTabstripToolbarOverlap);
++      return Dense(touch_ui, 34, 32, 28) +
++             GetLayoutConstant(LayoutConstant::kTabstripToolbarOverlap);
+     case LayoutConstant::kTabStripHeight:
+       return GetLayoutConstant(LayoutConstant::kTabHeight) +
+              GetLayoutConstant(LayoutConstant::kTabStripPadding);
+     case LayoutConstant::kTabStripPadding:
+-      return 6;
++      return Dense(touch_ui, 6, 5, 3);
+     case LayoutConstant::kTabSeparatorHeight:
+-      return touch_ui ? 24 : 20;
++      return touch_ui ? 24 : Dense(touch_ui, 20, 18, 16);
+     case LayoutConstant::kTabPreTitlePadding:
+       return 8;
+     case LayoutConstant::kTabVerticalPadding:
+@@ -129,7 +167,7 @@
+     case LayoutConstant::kTabstripToolbarOverlap:
+       return 1;
+     case LayoutConstant::kToolbarButtonHeight:
+-      return touch_ui ? 48 : 34;
++      return touch_ui ? 48 : Dense(touch_ui, 34, 32, 28);
+     case LayoutConstant::kToolbarButtonIconSize:
+       return touch_ui ? kDefaultTouchableIconSize
+                       : kDefaultIconSizeChromeRefresh;
+@@ -142,13 +180,13 @@
+     case LayoutConstant::kToolbarDividerWidth:
+       return 2;
+     case LayoutConstant::kToolbarElementPadding:
+-      return touch_ui ? 0 : 4;
++      return touch_ui ? 0 : Dense(touch_ui, 4, 4, 2);
+     case LayoutConstant::kToolbarIconDefaultMargin:
+       return touch_ui ? 0 : 2;
+     case LayoutConstant::kToolbarButtonRefreshExpandedMargin:
+       return 5;
+     case LayoutConstant::kLocationBarMargin:
+-      return touch_ui ? 12 : 9;
++      return touch_ui ? 12 : Dense(touch_ui, 9, 8, 6);
+     case LayoutConstant::kSidePanelInset:
+       return 8;
+     case LayoutConstant::kPageInfoIconSize:
+@@ -223,13 +261,14 @@
+     }
+ 
+     case TOOLBAR_BUTTON:
+-      return gfx::Insets(touch_ui ? 12 : 7);
++      return gfx::Insets(touch_ui ? 12 : Dense(touch_ui, 7, 6, 4));
+ 
+     case BROWSER_APP_MENU_CHIP_PADDING:
+       if (touch_ui) {
+         return GetLayoutInsets(TOOLBAR_BUTTON);
+       } else {
+-        return gfx::Insets::TLBR(7, 4, 7, 6);
++        const int v = Dense(touch_ui, 7, 6, 4);
++        return gfx::Insets::TLBR(v, 4, v, 6);
+       }
+ 
+     case WEB_APP_APP_MENU_CHIP_PADDING:
+@@ -242,11 +281,14 @@
+       if (touch_ui) {
+         return GetLayoutInsets(TOOLBAR_BUTTON);
+       } else {
+-        return gfx::Insets::TLBR(7, 10, 7, 4);
++        const int v = Dense(touch_ui, 7, 6, 4);
++        return gfx::Insets::TLBR(v, 10, v, 4);
+       }
+ 
+     case TOOLBAR_INTERIOR_MARGIN:
+-      return touch_ui ? gfx::Insets::VH(4, 0) : gfx::Insets::VH(6, 6);
++      return touch_ui ? gfx::Insets::VH(4, 0)
++                      : gfx::Insets::VH(Dense(touch_ui, 6, 4, 2),
++                                        Dense(touch_ui, 6, 6, 4));
+ 
+     case WEBUI_TAB_STRIP_TOOLBAR_INTERIOR_MARGIN:
+       return gfx::Insets::VH(4, 0);
+--- a/chrome/browser/ui/layout_constants.h
++++ b/chrome/browser/ui/layout_constants.h
+@@ -372,6 +372,19 @@
+ // Default icon size for toolbar buttons in touch mode.
+ inline constexpr int kDefaultTouchableIconSize = 24;
+ 
++// Nadhr: browser chrome density, chosen by the layout preset
++// (chrome/browser/nadhr/layout/nadhr_layout_controller.cc). Compact and
++// Dynamic shrink the tab strip, toolbar and address bar heights; touch UI
++// ignores it. Process-wide, like touch UI.
++enum class NadhrDensity {
++  kStandard,
++  kDynamic,
++  kCompact,
++};
++NadhrDensity GetNadhrDensity();
++// Relayouts every browser window when the density changes.
++void SetNadhrDensity(NadhrDensity density);
++
+ int GetLayoutConstant(LayoutConstant constant);
+ 
+ gfx::Insets GetLayoutInsets(LayoutInset inset);
+--- a/ui/base/pointer/touch_ui_controller.h
++++ b/ui/base/pointer/touch_ui_controller.h
+@@ -95,6 +95,11 @@
+ #endif  // BUILDFLAG(IS_WIN)
+ 
+   void OnTabletModeToggled(bool enabled);
++
++  // Nadhr: runs the touch mode callbacks without a touch mode change, so
++  // views re-measure after the browser chrome density changed
++  // (SetNadhrDensity() in chrome/browser/ui/layout_constants.cc).
++  void NotifyLayoutChanged() { touch_mode_callback_list_.Notify(); }
+ #if BUILDFLAG(IS_WIN)
+   // Check whether a device is in tablet or desktop mode in a threadpool thread,
+   // and notify listeners.

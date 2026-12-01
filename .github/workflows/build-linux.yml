@@ -435,3 +435,4 @@ jobs:
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots

@@ -68,11 +68,11 @@ jobs:
           }
           python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
-      - name: Nadhr feature tests (onboarding, Arabic, New Tab, layouts, performance, threat protection)
+      - name: Nadhr feature tests (onboarding, Arabic, New Tab, Settings, layouts, performance, threat protection)
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" | Tee-Object browser-tests.txt
+          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" --screenshots layout-screenshots | Tee-Object browser-tests.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -81,6 +81,7 @@ jobs:
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots
     outputs:
       finished: ${{ steps.stage.outputs.finished }}
   stage-2:
@@ -113,11 +114,11 @@ jobs:
           }
           python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
-      - name: Nadhr feature tests (onboarding, Arabic, New Tab, layouts, performance, threat protection)
+      - name: Nadhr feature tests (onboarding, Arabic, New Tab, Settings, layouts, performance, threat protection)
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" | Tee-Object browser-tests.txt
+          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" --screenshots layout-screenshots | Tee-Object browser-tests.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -126,6 +127,7 @@ jobs:
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots
     outputs:
       finished: ${{ steps.stage.outputs.finished || needs.stage-1.outputs.finished }}
   stage-3:
@@ -158,11 +160,11 @@ jobs:
           }
           python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
-      - name: Nadhr feature tests (onboarding, Arabic, New Tab, layouts, performance, threat protection)
+      - name: Nadhr feature tests (onboarding, Arabic, New Tab, Settings, layouts, performance, threat protection)
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" | Tee-Object browser-tests.txt
+          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" --screenshots layout-screenshots | Tee-Object browser-tests.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -171,6 +173,7 @@ jobs:
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots
     outputs:
       finished: ${{ steps.stage.outputs.finished || needs.stage-2.outputs.finished }}
   stage-4:
@@ -203,11 +206,11 @@ jobs:
           }
           python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
-      - name: Nadhr feature tests (onboarding, Arabic, New Tab, layouts, performance, threat protection)
+      - name: Nadhr feature tests (onboarding, Arabic, New Tab, Settings, layouts, performance, threat protection)
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" | Tee-Object browser-tests.txt
+          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" --screenshots layout-screenshots | Tee-Object browser-tests.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -216,6 +219,7 @@ jobs:
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots
     outputs:
       finished: ${{ steps.stage.outputs.finished || needs.stage-3.outputs.finished }}
   stage-5:
@@ -248,11 +252,11 @@ jobs:
           }
           python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
-      - name: Nadhr feature tests (onboarding, Arabic, New Tab, layouts, performance, threat protection)
+      - name: Nadhr feature tests (onboarding, Arabic, New Tab, Settings, layouts, performance, threat protection)
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" | Tee-Object browser-tests.txt
+          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" --screenshots layout-screenshots | Tee-Object browser-tests.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -261,6 +265,7 @@ jobs:
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots
     outputs:
       finished: ${{ steps.stage.outputs.finished || needs.stage-4.outputs.finished }}
   stage-6:
@@ -293,11 +298,11 @@ jobs:
           }
           python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
-      - name: Nadhr feature tests (onboarding, Arabic, New Tab, layouts, performance, threat protection)
+      - name: Nadhr feature tests (onboarding, Arabic, New Tab, Settings, layouts, performance, threat protection)
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" | Tee-Object browser-tests.txt
+          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" --screenshots layout-screenshots | Tee-Object browser-tests.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -306,6 +311,7 @@ jobs:
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots
     outputs:
       finished: ${{ steps.stage.outputs.finished || needs.stage-5.outputs.finished }}
   stage-7:
@@ -338,11 +344,11 @@ jobs:
           }
           python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
-      - name: Nadhr feature tests (onboarding, Arabic, New Tab, layouts, performance, threat protection)
+      - name: Nadhr feature tests (onboarding, Arabic, New Tab, Settings, layouts, performance, threat protection)
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" | Tee-Object browser-tests.txt
+          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" --screenshots layout-screenshots | Tee-Object browser-tests.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -351,6 +357,7 @@ jobs:
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots
     outputs:
       finished: ${{ steps.stage.outputs.finished || needs.stage-6.outputs.finished }}
   stage-8:
@@ -383,11 +390,11 @@ jobs:
           }
           python devutils/smoke_test.py "C:\nadhr\build\src\out\Default\chrome.exe" @extra | Tee-Object smoke-test.txt
           exit $LASTEXITCODE
-      - name: Nadhr feature tests (onboarding, Arabic, New Tab, layouts, performance, threat protection)
+      - name: Nadhr feature tests (onboarding, Arabic, New Tab, Settings, layouts, performance, threat protection)
         if: steps.stage.outputs.built_here == 'true'
         shell: pwsh
         run: |
-          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" | Tee-Object browser-tests.txt
+          python devutils/browser_tests.py "C:\nadhr\build\src\out\Default\chrome.exe" --screenshots layout-screenshots | Tee-Object browser-tests.txt
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always() && steps.stage.outputs.built_here == 'true'
@@ -396,6 +403,7 @@ jobs:
           path: |
             smoke-test.txt
             browser-tests.txt
+            layout-screenshots
     outputs:
       finished: ${{ steps.stage.outputs.finished || needs.stage-7.outputs.finished }}
   complete:

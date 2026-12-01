@@ -19,7 +19,7 @@
     "ar": "تخطيط المتصفح"
   },
   "IDS_NADHR_LAYOUT_CLASSIC": {
-    "desc": "Name of the Classic browser layout (horizontal tabs, traditional toolbar).",
+    "desc": "Name of the Classic browser layout (tabs on top, bookmarks bar, home button).",
     "en": "Classic",
     "ar": "كلاسيكي",
     "js": "layoutClassic",
@@ -27,17 +27,35 @@
       "onboarding"
     ]
   },
-  "IDS_NADHR_LAYOUT_MODERN": {
-    "desc": "Name of the Modern browser layout (vertical tab sidebar). The default.",
-    "en": "Modern",
-    "ar": "عصري",
-    "js": "layoutModern",
+  "IDS_NADHR_LAYOUT_DYNAMIC": {
+    "desc": "Name of the Dynamic browser layout (tabs on top, slimmer controls).",
+    "en": "Dynamic",
+    "ar": "ديناميكي",
+    "js": "layoutDynamic",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_LAYOUT_COMPACT": {
+    "desc": "Name of the Compact browser layout (small tabs, slim toolbar). The default.",
+    "en": "Compact",
+    "ar": "مضغوط",
+    "js": "layoutCompact",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_LAYOUT_VERTICAL": {
+    "desc": "Name of the Vertical browser layout (tabs in a sidebar).",
+    "en": "Vertical",
+    "ar": "عمودي",
+    "js": "layoutVertical",
     "pages": [
       "onboarding"
     ]
   },
   "IDS_NADHR_LAYOUT_FOCUS": {
-    "desc": "Name of the Focus browser layout (minimal browser controls).",
+    "desc": "Name of the Focus browser layout (toolbar hidden until needed, tab rail).",
     "en": "Focus",
     "ar": "تركيز",
     "js": "layoutFocus",
@@ -54,23 +72,188 @@
       "onboarding"
     ]
   },
-  "IDS_NADHR_LAYOUT_MODERN_DESCRIPTION": {
-    "desc": "Description of the Modern layout, shown when choosing a layout.",
-    "en": "Tabs in a sidebar, leaving more room for pages.",
-    "ar": "علامات التبويب في شريط جانبي، لتتسع الصفحات أكثر.",
-    "js": "layoutModernDescription",
+  "IDS_NADHR_LAYOUT_DYNAMIC_DESCRIPTION": {
+    "desc": "Description of the Dynamic layout, shown when choosing a layout.",
+    "en": "Tabs across the top with slimmer controls. Bookmarks appear on the New Tab page.",
+    "ar": "علامات التبويب في الأعلى بعناصر تحكم أنحف. تظهر الإشارات المرجعية في صفحة علامة التبويب الجديدة.",
+    "js": "layoutDynamicDescription",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_LAYOUT_COMPACT_DESCRIPTION": {
+    "desc": "Description of the Compact layout, shown when choosing a layout.",
+    "en": "Small tabs and a slim toolbar, so pages get the most room while controls stay visible.",
+    "ar": "علامات تبويب صغيرة وشريط أدوات رفيع، لتحصل الصفحات على أكبر مساحة مع بقاء عناصر التحكم ظاهرة.",
+    "js": "layoutCompactDescription",
+    "pages": [
+      "onboarding"
+    ]
+  },
+  "IDS_NADHR_LAYOUT_VERTICAL_DESCRIPTION": {
+    "desc": "Description of the Vertical layout, shown when choosing a layout.",
+    "en": "Tabs in a sidebar you can collapse, leaving more room for pages.",
+    "ar": "علامات التبويب في شريط جانبي يمكنك طيّه، لتتسع الصفحات أكثر.",
+    "js": "layoutVerticalDescription",
     "pages": [
       "onboarding"
     ]
   },
   "IDS_NADHR_LAYOUT_FOCUS_DESCRIPTION": {
     "desc": "Description of the Focus layout, shown when choosing a layout.",
-    "en": "Minimal controls. Tabs stay in a narrow rail that expands on hover.",
-    "ar": "أقل قدر من عناصر التحكم. تبقى علامات التبويب في شريط ضيق يتسع عند المرور فوقه.",
+    "en": "Minimal controls. The toolbar hides until you need it, and tabs stay in a narrow rail.",
+    "ar": "أقل قدر من عناصر التحكم. يختفي شريط الأدوات حتى تحتاج إليه، وتبقى علامات التبويب في شريط ضيق.",
     "js": "layoutFocusDescription",
     "pages": [
       "onboarding"
     ]
+  },
+  "IDS_NADHR_SETTINGS_TITLE": {
+    "desc": "Title of the Settings page (toolbar, window title and home page heading).",
+    "en": "Nadhr Settings",
+    "ar": "إعدادات نظر"
+  },
+  "IDS_NADHR_SETTINGS_HOME": {
+    "desc": "Settings menu: the Nadhr Settings home page.",
+    "en": "Overview",
+    "ar": "نظرة عامة"
+  },
+  "IDS_NADHR_SETTINGS_HOME_SUBTITLE": {
+    "desc": "Nadhr Settings home page: text under the heading.",
+    "en": "Choose how Nadhr looks, protects you and uses your computer.",
+    "ar": "اختر مظهر نظر وطريقة حمايته لك واستخدامه لجهازك."
+  },
+  "IDS_NADHR_SETTINGS_SECTION_APPEARANCE": {
+    "desc": "Nadhr Settings home: name of the Appearance card.",
+    "en": "Appearance",
+    "ar": "المظهر",
+    "meaning": "Settings home card title: Appearance"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_APPEARANCE_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the Appearance card contains.",
+    "en": "Layout, theme, toolbar and fonts",
+    "ar": "التخطيط والمظهر وشريط الأدوات والخطوط"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_PRIVACY": {
+    "desc": "Nadhr Settings home: name of the Privacy and security card.",
+    "en": "Privacy and security",
+    "ar": "الخصوصية والأمان",
+    "meaning": "Settings home card title: Privacy and security"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_PRIVACY_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the Privacy and security card contains.",
+    "en": "Cookies, site permissions, security and browsing data",
+    "ar": "ملفات تعريف الارتباط وأذونات المواقع والأمان وبيانات التصفح"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_PERFORMANCE": {
+    "desc": "Nadhr Settings home: name of the Performance card.",
+    "en": "Performance",
+    "ar": "الأداء",
+    "meaning": "Settings home card title: Performance"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_PERFORMANCE_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the Performance card contains.",
+    "en": "Memory Saver, Energy Saver and tab activity",
+    "ar": "توفير الذاكرة وتوفير الطاقة ونشاط علامات التبويب"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_SEARCH": {
+    "desc": "Nadhr Settings home: name of the Search engine card.",
+    "en": "Search engine",
+    "ar": "محرك البحث",
+    "meaning": "Settings home card title: Search engine"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_SEARCH_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the Search engine card contains.",
+    "en": "The search engine used in the address bar",
+    "ar": "محرك البحث المستخدم في شريط العناوين"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_PROFILES": {
+    "desc": "Nadhr Settings home: name of the Profiles card.",
+    "en": "Profiles",
+    "ar": "الملفات الشخصية",
+    "meaning": "Settings home card title: Profiles"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_PROFILES_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the Profiles card contains.",
+    "en": "Your profile, and importing bookmarks and settings",
+    "ar": "ملفك الشخصي، واستيراد الإشارات المرجعية والإعدادات"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_EXTENSIONS": {
+    "desc": "Nadhr Settings home: name of the Extensions card.",
+    "en": "Extensions",
+    "ar": "الإضافات",
+    "meaning": "Settings home card title: Extensions"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_EXTENSIONS_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the Extensions card contains.",
+    "en": "Installed extensions, including uBlock Origin",
+    "ar": "الإضافات المثبتة، ومنها uBlock Origin"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_DOWNLOADS": {
+    "desc": "Nadhr Settings home: name of the Downloads card.",
+    "en": "Downloads",
+    "ar": "التنزيلات",
+    "meaning": "Settings home card title: Downloads"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_DOWNLOADS_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the Downloads card contains.",
+    "en": "Where files are saved, and download prompts",
+    "ar": "مكان حفظ الملفات وتنبيهات التنزيل"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_LANGUAGES": {
+    "desc": "Nadhr Settings home: name of the Languages card.",
+    "en": "Languages",
+    "ar": "اللغات",
+    "meaning": "Settings home card title: Languages"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_LANGUAGES_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the Languages card contains.",
+    "en": "Display language and spell check",
+    "ar": "لغة العرض والتدقيق الإملائي"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_ACCESSIBILITY": {
+    "desc": "Nadhr Settings home: name of the Accessibility card.",
+    "en": "Accessibility",
+    "ar": "تسهيل الاستخدام",
+    "meaning": "Settings home card title: Accessibility"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_ACCESSIBILITY_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the Accessibility card contains.",
+    "en": "Captions, highlighting and other aids",
+    "ar": "الشرح المصاحب للوسائط وتمييز العناصر ووسائل مساعدة أخرى"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_SYSTEM": {
+    "desc": "Nadhr Settings home: name of the System card.",
+    "en": "System",
+    "ar": "النظام",
+    "meaning": "Settings home card title: System"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_SYSTEM_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the System card contains.",
+    "en": "Proxy, graphics acceleration and background apps",
+    "ar": "الخادم الوكيل وتسريع الرسومات والتطبيقات في الخلفية"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_POLICIES": {
+    "desc": "Nadhr Settings home: name of the Enterprise policies card.",
+    "en": "Enterprise policies",
+    "ar": "سياسات المؤسسة",
+    "meaning": "Settings home card title: Enterprise policies"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_POLICIES_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the Enterprise policies card contains.",
+    "en": "Policies set by your organization",
+    "ar": "السياسات التي حددتها مؤسستك"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_ABOUT": {
+    "desc": "Nadhr Settings home: name of the About Nadhr card.",
+    "en": "About Nadhr",
+    "ar": "حول نظر",
+    "meaning": "Settings home card title: About Nadhr"
+  },
+  "IDS_NADHR_SETTINGS_SECTION_ABOUT_DESCRIPTION": {
+    "desc": "Nadhr Settings home: what the About Nadhr card contains.",
+    "en": "Version and updates",
+    "ar": "الإصدار والتحديثات"
   },
   "IDS_NADHR_ONBOARDING_PROGRESS": {
     "desc": "Accessible name of the onboarding step indicator.",

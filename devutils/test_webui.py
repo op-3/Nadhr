@@ -34,6 +34,7 @@ PAGES = {
     'onboarding': range(10),
     'newtab': range(2),
     'performance': range(2),
+    'layouts': range(2),
 }
 LANGS = ('en', 'ar')
 

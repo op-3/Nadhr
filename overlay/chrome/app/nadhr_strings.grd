@@ -105,23 +105,116 @@
       <message name="IDS_NADHR_SETTINGS_BROWSER_LAYOUT" desc="Settings &gt; Appearance: label of the browser layout selector.">
         Browser layout
       </message>
-      <message name="IDS_NADHR_LAYOUT_CLASSIC" desc="Name of the Classic browser layout (horizontal tabs, traditional toolbar).">
+      <message name="IDS_NADHR_LAYOUT_CLASSIC" desc="Name of the Classic browser layout (tabs on top, bookmarks bar, home button).">
         Classic
       </message>
-      <message name="IDS_NADHR_LAYOUT_MODERN" desc="Name of the Modern browser layout (vertical tab sidebar). The default.">
-        Modern
+      <message name="IDS_NADHR_LAYOUT_DYNAMIC" desc="Name of the Dynamic browser layout (tabs on top, slimmer controls).">
+        Dynamic
       </message>
-      <message name="IDS_NADHR_LAYOUT_FOCUS" desc="Name of the Focus browser layout (minimal browser controls).">
+      <message name="IDS_NADHR_LAYOUT_COMPACT" desc="Name of the Compact browser layout (small tabs, slim toolbar). The default.">
+        Compact
+      </message>
+      <message name="IDS_NADHR_LAYOUT_VERTICAL" desc="Name of the Vertical browser layout (tabs in a sidebar).">
+        Vertical
+      </message>
+      <message name="IDS_NADHR_LAYOUT_FOCUS" desc="Name of the Focus browser layout (toolbar hidden until needed, tab rail).">
         Focus
       </message>
       <message name="IDS_NADHR_LAYOUT_CLASSIC_DESCRIPTION" desc="Description of the Classic layout, shown when choosing a layout.">
         Tabs across the top, with the bookmarks bar and home button.
       </message>
-      <message name="IDS_NADHR_LAYOUT_MODERN_DESCRIPTION" desc="Description of the Modern layout, shown when choosing a layout.">
-        Tabs in a sidebar, leaving more room for pages.
+      <message name="IDS_NADHR_LAYOUT_DYNAMIC_DESCRIPTION" desc="Description of the Dynamic layout, shown when choosing a layout.">
+        Tabs across the top with slimmer controls. Bookmarks appear on the New Tab page.
+      </message>
+      <message name="IDS_NADHR_LAYOUT_COMPACT_DESCRIPTION" desc="Description of the Compact layout, shown when choosing a layout.">
+        Small tabs and a slim toolbar, so pages get the most room while controls stay visible.
+      </message>
+      <message name="IDS_NADHR_LAYOUT_VERTICAL_DESCRIPTION" desc="Description of the Vertical layout, shown when choosing a layout.">
+        Tabs in a sidebar you can collapse, leaving more room for pages.
       </message>
       <message name="IDS_NADHR_LAYOUT_FOCUS_DESCRIPTION" desc="Description of the Focus layout, shown when choosing a layout.">
-        Minimal controls. Tabs stay in a narrow rail that expands on hover.
+        Minimal controls. The toolbar hides until you need it, and tabs stay in a narrow rail.
+      </message>
+      <message name="IDS_NADHR_SETTINGS_TITLE" desc="Title of the Settings page (toolbar, window title and home page heading).">
+        Nadhr Settings
+      </message>
+      <message name="IDS_NADHR_SETTINGS_HOME" desc="Settings menu: the Nadhr Settings home page.">
+        Overview
+      </message>
+      <message name="IDS_NADHR_SETTINGS_HOME_SUBTITLE" desc="Nadhr Settings home page: text under the heading.">
+        Choose how Nadhr looks, protects you and uses your computer.
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_APPEARANCE" desc="Nadhr Settings home: name of the Appearance card." meaning="Settings home card title: Appearance">
+        Appearance
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_APPEARANCE_DESCRIPTION" desc="Nadhr Settings home: what the Appearance card contains.">
+        Layout, theme, toolbar and fonts
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_PRIVACY" desc="Nadhr Settings home: name of the Privacy and security card." meaning="Settings home card title: Privacy and security">
+        Privacy and security
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_PRIVACY_DESCRIPTION" desc="Nadhr Settings home: what the Privacy and security card contains.">
+        Cookies, site permissions, security and browsing data
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_PERFORMANCE" desc="Nadhr Settings home: name of the Performance card." meaning="Settings home card title: Performance">
+        Performance
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_PERFORMANCE_DESCRIPTION" desc="Nadhr Settings home: what the Performance card contains.">
+        Memory Saver, Energy Saver and tab activity
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_SEARCH" desc="Nadhr Settings home: name of the Search engine card." meaning="Settings home card title: Search engine">
+        Search engine
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_SEARCH_DESCRIPTION" desc="Nadhr Settings home: what the Search engine card contains.">
+        The search engine used in the address bar
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_PROFILES" desc="Nadhr Settings home: name of the Profiles card." meaning="Settings home card title: Profiles">
+        Profiles
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_PROFILES_DESCRIPTION" desc="Nadhr Settings home: what the Profiles card contains.">
+        Your profile, and importing bookmarks and settings
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_EXTENSIONS" desc="Nadhr Settings home: name of the Extensions card." meaning="Settings home card title: Extensions">
+        Extensions
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_EXTENSIONS_DESCRIPTION" desc="Nadhr Settings home: what the Extensions card contains.">
+        Installed extensions, including uBlock Origin
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_DOWNLOADS" desc="Nadhr Settings home: name of the Downloads card." meaning="Settings home card title: Downloads">
+        Downloads
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_DOWNLOADS_DESCRIPTION" desc="Nadhr Settings home: what the Downloads card contains.">
+        Where files are saved, and download prompts
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_LANGUAGES" desc="Nadhr Settings home: name of the Languages card." meaning="Settings home card title: Languages">
+        Languages
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_LANGUAGES_DESCRIPTION" desc="Nadhr Settings home: what the Languages card contains.">
+        Display language and spell check
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_ACCESSIBILITY" desc="Nadhr Settings home: name of the Accessibility card." meaning="Settings home card title: Accessibility">
+        Accessibility
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_ACCESSIBILITY_DESCRIPTION" desc="Nadhr Settings home: what the Accessibility card contains.">
+        Captions, highlighting and other aids
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_SYSTEM" desc="Nadhr Settings home: name of the System card." meaning="Settings home card title: System">
+        System
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_SYSTEM_DESCRIPTION" desc="Nadhr Settings home: what the System card contains.">
+        Proxy, graphics acceleration and background apps
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_POLICIES" desc="Nadhr Settings home: name of the Enterprise policies card." meaning="Settings home card title: Enterprise policies">
+        Enterprise policies
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_POLICIES_DESCRIPTION" desc="Nadhr Settings home: what the Enterprise policies card contains.">
+        Policies set by your organization
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_ABOUT" desc="Nadhr Settings home: name of the About Nadhr card." meaning="Settings home card title: About Nadhr">
+        About Nadhr
+      </message>
+      <message name="IDS_NADHR_SETTINGS_SECTION_ABOUT_DESCRIPTION" desc="Nadhr Settings home: what the About Nadhr card contains.">
+        Version and updates
       </message>
       <message name="IDS_NADHR_ONBOARDING_PROGRESS" desc="Accessible name of the onboarding step indicator.">
         Setup progress

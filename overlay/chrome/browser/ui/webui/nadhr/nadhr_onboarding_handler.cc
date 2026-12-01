@@ -117,6 +117,7 @@ base::DictValue OnboardingHandler::BuildState() {
 
   state.Set("step", prefs->GetInteger(prefs::kOnboardingLastStep));
   state.Set("layout", prefs->GetInteger(prefs::kLayout));
+  state.Set("layoutManaged", prefs->IsManagedPreference(prefs::kLayout));
 
   // Language (local state; applies after a relaunch).
   const std::string startup = g_browser_process->GetApplicationLocale();
@@ -205,6 +206,9 @@ void OnboardingHandler::HandleSetLanguage(const base::ListValue& args) {
 }
 
 void OnboardingHandler::HandleSetLayout(const base::ListValue& args) {
+  if (profile()->GetPrefs()->IsManagedPreference(prefs::kLayout)) {
+    return;  // Set by policy.
+  }
   if (auto layout = IntArg(args, 0, 0, static_cast<int>(Layout::kMaxValue))) {
     // LayoutController applies it to every open window.
     profile()->GetPrefs()->SetInteger(prefs::kLayout, *layout);
