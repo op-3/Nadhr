@@ -390,9 +390,9 @@ def main():
     ninja = ['third_party\\ninja\\ninja.exe', '-C', OUT_DIR, *targets]
     if args.thread_count:
         ninja[1:1] = ['-j', str(args.thread_count)]
-    if args.dev:
-        # Keep going past failures: one dev build reports every compile error.
-        ninja[1:1] = ['-k', '0']
+    # Keep going past failures: each stage reports every compile error it
+    # reaches instead of stopping at the first (the build still fails).
+    ninja[1:1] = ['-k', '0']
     if args.ci:
         run_msvc_with_timeout(*ninja, timeout=CI_NINJA_TIMEOUT_SECONDS)
     else:
