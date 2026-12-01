@@ -69,3 +69,16 @@ Runtime-tested on Windows (blocking, policy off switch, managed storage,
 - Navigations that start while the lists are still loading (the first moments
   of a session) wait for them, so the first page may open a little later.
 - "Continue anyway" is remembered for the browsing session only.
+
+## Layouts (2026-12-01)
+
+- Browser chrome density (Compact, Dynamic) is process-wide, like touch UI:
+  with two profiles open in different layouts, the density of the most
+  recently applied one is used in every window.
+- Dynamic differs from Classic in density, bookmarks bar (New Tab page only)
+  and home button. Tab shapes are Chromium's own in every layout.
+- The first launch after updating to the five-layout version writes the
+  current layout's prefs once (vertical tabs, bookmarks bar, home and forward
+  buttons). Profiles that never chose a layout move from the old default
+  (Modern) to Compact; explicit choices keep their stored value.
+- Not compiled or runtime-tested yet (see DEVELOPMENT_STATUS.md).

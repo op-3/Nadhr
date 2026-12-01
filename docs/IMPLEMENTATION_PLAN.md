@@ -19,7 +19,7 @@ claim that something works.
 - Compile errors are expected in the first integration build; they are fixed
   with `build-dev.yml` incremental builds on the dev tree, not new full builds.
 
-## Layouts (Classic, Modern default, Focus)
+## Layouts (Classic, Dynamic, Compact default, Vertical, Focus)
 
 Chromium 158 already has native vertical tabs that switch live without losing
 tabs: pref `vertical_tabs.enabled` (`prefs::kVerticalTabsEnabled`, registered in
@@ -28,14 +28,16 @@ tabs: pref `vertical_tabs.enabled` (`prefs::kVerticalTabsEnabled`, registered in
 `BrowserWindowFeatures::Init()`), which makes `BrowserView` swap the tab strip
 region in place. Only one tab strip view tree exists at a time.
 
-Design: one integer profile pref `nadhr.layout` (0 Classic, 1 Modern, 2 Focus;
-default 1) acting as a preset. A per-window `NadhrLayoutController` observes it
+Design: one integer profile pref `nadhr.layout` (0 Classic, 1 Vertical (was
+Modern), 2 Focus, 3 Dynamic, 4 Compact; default 4) acting as a preset. A per-window `NadhrLayoutController` observes it
 and writes the existing prefs, which every window already applies live:
 
 | Layout | vertical tabs | bookmark bar | home | forward | collapse |
 |---|---|---|---|---|---|
 | Classic | off | shown | on | on | - |
-| Modern | on | hidden | off | on | expanded, expand on hover |
+| Dynamic | off | New Tab page only | off | on | - (density: dynamic) |
+| Compact | off | hidden | off | on | - (density: compact) |
+| Vertical | on | hidden | off | on | expanded, expand on hover |
 | Focus | on | hidden | off | off | collapsed rail (56 px), expand on hover |
 
 Patches: `tab_strip_prefs.cc` default true; `browser_prefs.cc` registration;
@@ -45,6 +47,22 @@ Patches: `tab_strip_prefs.cc` default true; `browser_prefs.cc` registration;
 Focus phase 2 (toolbar auto-hide) needs new native code at
 `BrowserView::IsToolbarVisible()` / `BrowserViewLayoutDelegateImpl::IsToolbarVisible()`;
 Windows has no immersive mode (`ImmersiveModeControllerStub`).
+
+Density (2026-12-01): `NadhrDensity` in `chrome/browser/ui/layout_constants`
+(patch `layout/density.patch`) scales tab height 34/32/28, toolbar buttons and
+address bar 34/32/28, tab strip padding 6/5/3 and toolbar margins for
+standard/dynamic/compact. `SetNadhrDensity()` calls
+`ui::TouchUiController::NotifyLayoutChanged()`, which runs the callbacks the
+tab strip, toolbar, address bar and toolbar buttons already use for touch
+mode, so the change is live. The prefs of a layout are written once for a
+profile that never had one applied (`nadhr.layout_applied`), and on every
+change; launches only restore the density.
+
+Settings home: `chrome://settings` (route BASIC) shows `<nadhr-settings-home>`
+(view `nadhrHome` in settings_main) instead of the first section; menu item
+Overview. The gallery `<nadhr-layout-picker>` and the home page are plain JS
+modules in `resources/nadhr/shared`, served to Settings by settings_ui.cc and
+loaded with a dynamic import (outside the TypeScript build).
 
 Theme: complete upstream (`browser.theme.color_scheme2`, `ThemeService`,
 settings already offers Light/Dark/System and accent via `kUserColor`).

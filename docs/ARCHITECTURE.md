@@ -89,9 +89,13 @@ Rules for Nadhr patches:
 These are design directions, not implemented features. Each will be recorded in
 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) only when it is built and verified.
 
-- **Layouts (Classic, Modern, Focus):** a single browser view tree whose
-  tab strip, toolbar and side panel are configured by a layout preference,
-  rather than three separate UI trees. Chromium already ships vertical tabs and
+- **Layouts (Classic, Dynamic, Compact, Vertical, Focus; Compact is the
+  default):** a single browser view tree whose tab strip, toolbar and side
+  panel are configured by a layout preference (`nadhr.layout`), rather than
+  separate UI trees. Each layout is a set of Chromium prefs (vertical tabs,
+  bookmarks bar, toolbar buttons, tab rail collapse) plus a browser chrome
+  density (standard, dynamic, compact) read by `GetLayoutConstant()`; a
+  change relayouts open windows through the touch-UI callbacks. Chromium already ships vertical tabs and
   side panels in Views; the layout layer selects and arranges them.
   Helium's `helium/ui/layout-*` patches are an engineering reference.
 - **Content blocking:** full uBlock Origin (MV2) bundled as a component

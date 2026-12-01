@@ -7,7 +7,8 @@ product, not separate reduced releases. Status lives in
 1. **Foundation:** pinned upstream, patch system, Windows build pipeline,
    first working Nadhr build launched and smoke-tested.
 2. **Identity and interface:** complete branding (strings, icons, `nadhr://`
-   scheme), the Classic, Modern and Focus layouts with live switching,
+   scheme), the five layouts (Classic, Dynamic, Compact default, Vertical, Focus)
+   with live switching,
    appearance settings, onboarding, Arabic/English localization with RTL.
 3. **Privacy and security:** bundled full uBlock Origin, privacy defaults,
    a phishing/malware protection replacement for Safe Browsing, permissions.

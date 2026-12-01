@@ -42,10 +42,20 @@ Status: runtime-tested on Windows (2026-11-30): the ID block turns it off,
 `toOverwrite.filters` takes effect. Checked on every uBlock build by
 `devutils/smoke_test.py --check-ublock-policies`.
 
-## Planned Nadhr-specific policies
+## Nadhr-specific policies
 
-Layout lock, performance mode, update channel, update server URL and update
-deferral. Each will be added as a regular Chromium policy definition so that
+Defined in `components/policy/.../NadhrBrowser/` (patch-validated, not yet
+runtime-tested):
+
+- `NadhrBrowserLayout` (integer): 0 Classic, 1 Vertical (called Modern before
+  2026-12-01; same value), 2 Focus, 3 Dynamic, 4 Compact. Unset: users choose;
+  new profiles start with Compact. When set, Settings > Appearance and
+  onboarding show the gallery locked with a managed indicator, and the
+  onboarding handler ignores layout changes.
+- `NadhrPerformanceMode`, `NadhrSkipOnboarding`, and the threat protection
+  policies (`NadhrThreatProtection*`).
+
+Still planned: update channel, update server URL and update deferral. Each will be added as a regular Chromium policy definition so that
 the existing validation and precedence rules apply.
 
 ## What a browser can and cannot enforce

@@ -70,7 +70,7 @@ list, and WebUI pages rendered in a real browser with a fake backend.
 
 | Module | Level | Notes |
 |---|---|---|
-| Layout presets (Classic, Modern default, Focus) + Settings > Appearance selector | 2. patch-validated | Reuses Chromium 158's live vertical tabs |
+| Five layouts: Classic, Dynamic, Compact (default for new profiles), Vertical (formerly Modern; same stored value), Focus. Browser chrome density for Compact/Dynamic. Shared five-card layout gallery in Settings > Appearance and onboarding. Nadhr Settings home page at chrome://settings | 2. patch-validated (branch five-layouts); gallery and home page rendered 8/8 (en/ar, interactive and managed) | Reuses Chromium 158's live vertical tabs; density changes layout constants and relayouts through the touch-UI callbacks. Owner request 2026-12-01. Not compiled yet; runtime checks (prefs, live geometry, screenshots) are in browser_tests.py. |
 | Nadhr strings (GRIT, Arabic) | 2. patch-validated; GRIT resolves all strings in en and ar | |
 | Design system (tokens, components) | 1. implemented; rendered in Edge (English, Arabic, dark) | |
 | First-run onboarding (10 steps) | 2. patch-validated; front end rendered 20/20 (10 steps x en/ar) with a fake backend | C++ handler not compiled |

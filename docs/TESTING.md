@@ -21,7 +21,7 @@
 | Launch smoke test (chromedriver: start, load page, quit) | planned | planned | planned |
 | Install, update, uninstall | planned | planned | planned |
 | Policy enforcement | planned | planned | planned |
-| Layout switching keeps tabs | planned | planned | planned |
+| Layout switching keeps tabs (browser_tests.py layouts, layout-ui: five layouts, live geometry, screenshots) | written, not run yet | planned | planned |
 | uBlock Origin blocking (local fixture pages) | planned | planned | planned |
 | Arabic RTL screenshots | planned | planned | planned |
 | Performance regression suite | planned | planned | planned |

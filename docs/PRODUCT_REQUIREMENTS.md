@@ -22,12 +22,19 @@ implemented **and** verified with recorded evidence in
 
 ## Interface
 
-- Three layouts, switchable live without restart or tab loss, from one shared
-  UI implementation:
-  - **Classic:** horizontal tabs, full toolbar, bookmarks bar.
-  - **Modern** (default): collapsible vertical tab sidebar, workspaces,
-    pinned tabs, tab groups, split view, side panels, left or right placement.
+- Five layouts (owner decision 2026-12-01, replacing the earlier three),
+  switchable live without restart or tab loss, from one shared UI
+  implementation, chosen from a visual gallery (miniature, name, radio
+  indicator) in Settings > Appearance and onboarding:
+  - **Classic:** horizontal tabs, full toolbar, bookmarks bar, home button.
+  - **Dynamic:** horizontal tabs with slimmer controls; bookmarks on the
+    New Tab page.
+  - **Compact** (default for new profiles): small tabs and a slim toolbar,
+    controls always visible, the most page space.
+  - **Vertical** (formerly Modern): collapsible vertical tab sidebar,
+    workspaces, pinned tabs, tab groups, split view, side panels.
   - **Focus:** minimal chrome, auto-hiding toolbar, keyboard-driven.
+- Settings opens on a **Nadhr Settings** home page (إعدادات نظر).
 - Light, dark and system themes; accent colours; reduced motion; keyboard
   navigation; high-DPI and multi-monitor support.
 - Redesigned New Tab, Settings (including `nadhr://settings/appearance`),
