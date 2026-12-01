@@ -163,8 +163,14 @@ def _reset_file(tree, rel):
         known = subprocess.run(['git', '-C', str(root), 'cat-file', '-e', f'HEAD:{inner}'],
                                capture_output=True, check=False).returncode == 0
         if known:
-            subprocess.run(['git', '-C', str(root), '-c', 'core.autocrlf=false', 'checkout',
-                            'HEAD', '--', inner], check=True, capture_output=True)
+            # The committed bytes, which the patches were made against. CI
+            # clones with core.autocrlf=true, leaving files without an eol
+            # rule (*.ts, *.yaml) CRLF on disk; `git checkout` may keep such
+            # a file as it is, and an LF patch then fails (runs 46677553730,
+            # 46718371003).
+            blob = subprocess.run(['git', '-C', str(root), 'cat-file', 'blob', f'HEAD:{inner}'],
+                                  check=True, capture_output=True).stdout
+            path.write_bytes(blob)
             return 'reset'
     if path.exists():
         path.unlink()  # created by a patch
