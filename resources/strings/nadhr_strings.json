@@ -24,7 +24,8 @@
     "ar": "كلاسيكي",
     "js": "layoutClassic",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "customize"
     ]
   },
   "IDS_NADHR_LAYOUT_DYNAMIC": {
@@ -33,7 +34,8 @@
     "ar": "ديناميكي",
     "js": "layoutDynamic",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "customize"
     ]
   },
   "IDS_NADHR_LAYOUT_COMPACT": {
@@ -42,7 +44,8 @@
     "ar": "مضغوط",
     "js": "layoutCompact",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "customize"
     ]
   },
   "IDS_NADHR_LAYOUT_VERTICAL": {
@@ -51,7 +54,8 @@
     "ar": "عمودي",
     "js": "layoutVertical",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "customize"
     ]
   },
   "IDS_NADHR_LAYOUT_FOCUS": {
@@ -60,7 +64,8 @@
     "ar": "تركيز",
     "js": "layoutFocus",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "customize"
     ]
   },
   "IDS_NADHR_LAYOUT_CLASSIC_DESCRIPTION": {
@@ -69,7 +74,8 @@
     "ar": "علامات التبويب في الأعلى، مع شريط الإشارات المرجعية وزر الصفحة الرئيسية.",
     "js": "layoutClassicDescription",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "customize"
     ]
   },
   "IDS_NADHR_LAYOUT_DYNAMIC_DESCRIPTION": {
@@ -78,7 +84,8 @@
     "ar": "علامات التبويب في الأعلى بعناصر تحكم أنحف. تظهر الإشارات المرجعية في صفحة علامة التبويب الجديدة.",
     "js": "layoutDynamicDescription",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "customize"
     ]
   },
   "IDS_NADHR_LAYOUT_COMPACT_DESCRIPTION": {
@@ -87,7 +94,8 @@
     "ar": "علامات تبويب صغيرة وشريط أدوات رفيع، لتحصل الصفحات على أكبر مساحة مع بقاء عناصر التحكم ظاهرة.",
     "js": "layoutCompactDescription",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "customize"
     ]
   },
   "IDS_NADHR_LAYOUT_VERTICAL_DESCRIPTION": {
@@ -96,7 +104,8 @@
     "ar": "علامات التبويب في شريط جانبي يمكنك طيّه، لتتسع الصفحات أكثر.",
     "js": "layoutVerticalDescription",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "customize"
     ]
   },
   "IDS_NADHR_LAYOUT_FOCUS_DESCRIPTION": {
@@ -105,7 +114,8 @@
     "ar": "أقل قدر من عناصر التحكم. يختفي شريط الأدوات حتى تحتاج إليه، وتبقى علامات التبويب في شريط ضيق.",
     "js": "layoutFocusDescription",
     "pages": [
-      "onboarding"
+      "onboarding",
+      "customize"
     ]
   },
   "IDS_NADHR_SETTINGS_TITLE": {
@@ -1167,5 +1177,930 @@
     "desc": "Screenshot preview button: copy the image to the clipboard.",
     "en": "Copy",
     "ar": "نسخ"
+  },
+  "IDS_NADHR_CUSTOMIZE_TITLE": {
+    "desc": "Customize Nadhr panel: heading.",
+    "en": "Customize Nadhr",
+    "ar": "تخصيص نظر",
+    "js": "customizeTitle",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: title"
+  },
+  "IDS_NADHR_CUSTOMIZE_OPEN": {
+    "desc": "Button that opens the Customize Nadhr panel.",
+    "en": "Customize Nadhr",
+    "ar": "تخصيص نظر",
+    "js": "customizeOpen",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: open"
+  },
+  "IDS_NADHR_CUSTOMIZE_CLOSE": {
+    "desc": "Button that closes the panel.",
+    "en": "Close",
+    "ar": "إغلاق",
+    "js": "customizeClose",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: close"
+  },
+  "IDS_NADHR_CUSTOMIZE_SECTION_APPEARANCE": {
+    "desc": "Panel section: appearance and color themes.",
+    "en": "Appearance and themes",
+    "ar": "المظهر والألوان",
+    "js": "customizeAppearance",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: section_appearance"
+  },
+  "IDS_NADHR_CUSTOMIZE_SECTION_LAYOUT": {
+    "desc": "Panel section: choose the browser layout.",
+    "en": "Browser layout",
+    "ar": "تخطيط المتصفح",
+    "js": "customizeLayout",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: section_layout"
+  },
+  "IDS_NADHR_CUSTOMIZE_SECTION_LAYOUT_OPTIONS": {
+    "desc": "Panel section: options of the selected layout.",
+    "en": "Customize layout",
+    "ar": "تخصيص التخطيط",
+    "js": "customizeLayoutOptions",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: section_layout_options"
+  },
+  "IDS_NADHR_CUSTOMIZE_SECTION_TOOLBAR": {
+    "desc": "Panel section: toolbar buttons.",
+    "en": "Toolbar",
+    "ar": "شريط الأدوات",
+    "js": "customizeToolbar",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: section_toolbar"
+  },
+  "IDS_NADHR_CUSTOMIZE_SECTION_NEWTAB": {
+    "desc": "Panel section: New Tab page and shortcuts.",
+    "en": "New Tab and shortcuts",
+    "ar": "علامة التبويب الجديدة والاختصارات",
+    "js": "customizeNewTab",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: section_newtab"
+  },
+  "IDS_NADHR_CUSTOMIZE_MODE": {
+    "desc": "Label of the Light / Dark / Device control.",
+    "en": "Mode",
+    "ar": "الوضع",
+    "js": "customizeMode",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: mode"
+  },
+  "IDS_NADHR_CUSTOMIZE_MODE_LIGHT": {
+    "desc": "Appearance mode: always light.",
+    "en": "Light",
+    "ar": "فاتح",
+    "js": "customizeModeLight",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: mode_light"
+  },
+  "IDS_NADHR_CUSTOMIZE_MODE_DARK": {
+    "desc": "Appearance mode: always dark.",
+    "en": "Dark",
+    "ar": "داكن",
+    "js": "customizeModeDark",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: mode_dark"
+  },
+  "IDS_NADHR_CUSTOMIZE_MODE_DEVICE": {
+    "desc": "Appearance mode: follow the operating system.",
+    "en": "Device",
+    "ar": "الجهاز",
+    "js": "customizeModeDevice",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: mode_device"
+  },
+  "IDS_NADHR_CUSTOMIZE_COLORS": {
+    "desc": "Label of the color theme swatches.",
+    "en": "Color",
+    "ar": "اللون",
+    "js": "customizeColors",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: colors"
+  },
+  "IDS_NADHR_CUSTOMIZE_FOLLOW_DEVICE": {
+    "desc": "Toggle: use the accent color of Windows.",
+    "en": "Follow device colors",
+    "ar": "اتباع ألوان الجهاز",
+    "js": "customizeFollowDevice",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: follow_device"
+  },
+  "IDS_NADHR_CUSTOMIZE_FOLLOW_DEVICE_DETAIL": {
+    "desc": "Explains the device colors toggle.",
+    "en": "Use the accent color set in Windows. Your themes stay saved.",
+    "ar": "استخدام لون التمييز المحدد في ويندوز. تبقى سماتك محفوظة.",
+    "js": "customizeFollowDeviceDetail",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: follow_device_detail"
+  },
+  "IDS_NADHR_CUSTOMIZE_POLICY_COLOR": {
+    "desc": "Shown when the color is set by the organization.",
+    "en": "Your organization sets the browser color.",
+    "ar": "تحدد مؤسستك لون المتصفح.",
+    "js": "customizePolicyColor",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: policy_color"
+  },
+  "IDS_NADHR_CUSTOMIZE_MANAGED": {
+    "desc": "Shown next to a setting locked by the organization.",
+    "en": "Managed by your organization",
+    "ar": "تديره مؤسستك",
+    "js": "customizeManaged",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: managed"
+  },
+  "IDS_NADHR_CUSTOMIZE_CREATE_THEME": {
+    "desc": "Button: create a custom color theme.",
+    "en": "Create custom theme",
+    "ar": "إنشاء سمة مخصصة",
+    "js": "customizeCreateTheme",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: create_theme"
+  },
+  "IDS_NADHR_CUSTOMIZE_EDIT_THEME": {
+    "desc": "Button: edit the selected custom theme.",
+    "en": "Edit",
+    "ar": "تعديل",
+    "js": "customizeEditTheme",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: edit_theme"
+  },
+  "IDS_NADHR_CUSTOMIZE_DELETE_THEME": {
+    "desc": "Button: delete a custom theme.",
+    "en": "Delete",
+    "ar": "حذف",
+    "js": "customizeDeleteTheme",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: delete_theme"
+  },
+  "IDS_NADHR_CUSTOMIZE_THEME_NAME": {
+    "desc": "Custom theme editor: name field.",
+    "en": "Name",
+    "ar": "الاسم",
+    "js": "customizeThemeName",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: theme_name"
+  },
+  "IDS_NADHR_CUSTOMIZE_THEME_PRIMARY": {
+    "desc": "Custom theme editor: main color.",
+    "en": "Main color",
+    "ar": "اللون الأساسي",
+    "js": "customizeThemePrimary",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: theme_primary"
+  },
+  "IDS_NADHR_CUSTOMIZE_THEME_SECONDARY": {
+    "desc": "Custom theme editor: optional second color.",
+    "en": "Second color (optional)",
+    "ar": "اللون الثانوي (اختياري)",
+    "js": "customizeThemeSecondary",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: theme_secondary"
+  },
+  "IDS_NADHR_CUSTOMIZE_THEME_SECONDARY_DETAIL": {
+    "desc": "Explains where the second color is used.",
+    "en": "Used on Nadhr pages. The browser derives its other colors from the main color.",
+    "ar": "يُستخدم في صفحات نظر. يشتق المتصفح ألوانه الأخرى من اللون الأساسي.",
+    "js": "customizeThemeSecondaryDetail",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: theme_secondary_detail"
+  },
+  "IDS_NADHR_CUSTOMIZE_THEME_STYLE": {
+    "desc": "Custom theme editor: palette style.",
+    "en": "Style",
+    "ar": "النمط",
+    "js": "customizeThemeStyle",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: theme_style"
+  },
+  "IDS_NADHR_CUSTOMIZE_STYLE_TONAL": {
+    "desc": "Palette style: balanced.",
+    "en": "Balanced",
+    "ar": "متوازن",
+    "js": "customizeStyleTonal",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: style_tonal"
+  },
+  "IDS_NADHR_CUSTOMIZE_STYLE_NEUTRAL": {
+    "desc": "Palette style: muted.",
+    "en": "Muted",
+    "ar": "هادئ",
+    "js": "customizeStyleNeutral",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: style_neutral"
+  },
+  "IDS_NADHR_CUSTOMIZE_STYLE_VIBRANT": {
+    "desc": "Palette style: vivid.",
+    "en": "Vivid",
+    "ar": "زاهٍ",
+    "js": "customizeStyleVibrant",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: style_vibrant"
+  },
+  "IDS_NADHR_CUSTOMIZE_STYLE_EXPRESSIVE": {
+    "desc": "Palette style: expressive.",
+    "en": "Expressive",
+    "ar": "معبّر",
+    "js": "customizeStyleExpressive",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: style_expressive"
+  },
+  "IDS_NADHR_CUSTOMIZE_INVALID_COLOR": {
+    "desc": "Error: color is not a valid hex value.",
+    "en": "Enter a color like #5B5FC7.",
+    "ar": "أدخل لونًا مثل ‎#5B5FC7.",
+    "js": "customizeInvalidColor",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: invalid_color"
+  },
+  "IDS_NADHR_CUSTOMIZE_INVALID_NAME": {
+    "desc": "Error: theme name is empty.",
+    "en": "Give the theme a name.",
+    "ar": "أدخل اسمًا للسمة.",
+    "js": "customizeInvalidName",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: invalid_name"
+  },
+  "IDS_NADHR_CUSTOMIZE_SAVE": {
+    "desc": "Button: save the custom theme.",
+    "en": "Save",
+    "ar": "حفظ",
+    "js": "customizeSave",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: save"
+  },
+  "IDS_NADHR_CUSTOMIZE_CANCEL": {
+    "desc": "Button: cancel editing.",
+    "en": "Cancel",
+    "ar": "إلغاء",
+    "js": "customizeCancel",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: cancel"
+  },
+  "IDS_NADHR_CUSTOMIZE_PREVIEW": {
+    "desc": "Label of the live preview of a custom theme.",
+    "en": "Preview",
+    "ar": "معاينة",
+    "js": "customizePreview",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: preview"
+  },
+  "IDS_NADHR_CUSTOMIZE_RESET": {
+    "desc": "Button: reset all customization to default.",
+    "en": "Reset to default",
+    "ar": "استعادة الإعدادات الافتراضية",
+    "js": "customizeReset",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: reset"
+  },
+  "IDS_NADHR_CUSTOMIZE_RESET_LAYOUT": {
+    "desc": "Button: reset the options of the selected layout.",
+    "en": "Reset layout to default",
+    "ar": "إعادة التخطيط إلى الافتراضي",
+    "js": "customizeResetLayout",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: reset_layout"
+  },
+  "IDS_NADHR_CUSTOMIZE_DENSITY": {
+    "desc": "Layout option: tab and toolbar density.",
+    "en": "Density",
+    "ar": "الكثافة",
+    "js": "customizeDensity",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: density"
+  },
+  "IDS_NADHR_CUSTOMIZE_DENSITY_COMPACT": {
+    "desc": "Density value.",
+    "en": "Compact",
+    "ar": "مضغوطة",
+    "js": "customizeDensityCompact",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: density_compact"
+  },
+  "IDS_NADHR_CUSTOMIZE_DENSITY_COMFORTABLE": {
+    "desc": "Density value.",
+    "en": "Comfortable",
+    "ar": "مريحة",
+    "js": "customizeDensityComfortable",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: density_comfortable"
+  },
+  "IDS_NADHR_CUSTOMIZE_BOOKMARKS": {
+    "desc": "Layout option: bookmarks bar.",
+    "en": "Bookmarks bar",
+    "ar": "شريط الإشارات المرجعية",
+    "js": "customizeBookmarks",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: bookmarks"
+  },
+  "IDS_NADHR_CUSTOMIZE_BOOKMARKS_ALWAYS": {
+    "desc": "Bookmarks bar value.",
+    "en": "Always",
+    "ar": "دائمًا",
+    "js": "customizeBookmarksAlways",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: bookmarks_always"
+  },
+  "IDS_NADHR_CUSTOMIZE_BOOKMARKS_NTP": {
+    "desc": "Bookmarks bar value: only on the New Tab page.",
+    "en": "New Tab only",
+    "ar": "في علامة التبويب الجديدة فقط",
+    "js": "customizeBookmarksNtp",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: bookmarks_ntp"
+  },
+  "IDS_NADHR_CUSTOMIZE_BOOKMARKS_HIDDEN": {
+    "desc": "Bookmarks bar value.",
+    "en": "Hidden",
+    "ar": "مخفي",
+    "js": "customizeBookmarksHidden",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: bookmarks_hidden"
+  },
+  "IDS_NADHR_CUSTOMIZE_HOME": {
+    "desc": "Toolbar button: Home.",
+    "en": "Home button",
+    "ar": "زر الصفحة الرئيسية",
+    "js": "customizeHome",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: home"
+  },
+  "IDS_NADHR_CUSTOMIZE_FORWARD": {
+    "desc": "Toolbar button: Forward.",
+    "en": "Forward button",
+    "ar": "زر التقدّم",
+    "js": "customizeForward",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: forward"
+  },
+  "IDS_NADHR_CUSTOMIZE_WIDTH": {
+    "desc": "Vertical layout option: sidebar width.",
+    "en": "Sidebar width",
+    "ar": "عرض الشريط الجانبي",
+    "js": "customizeWidth",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: width"
+  },
+  "IDS_NADHR_CUSTOMIZE_WIDTH_NARROW": {
+    "desc": "Sidebar width value.",
+    "en": "Narrow",
+    "ar": "ضيق",
+    "js": "customizeWidthNarrow",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: width_narrow"
+  },
+  "IDS_NADHR_CUSTOMIZE_WIDTH_NORMAL": {
+    "desc": "Sidebar width value.",
+    "en": "Normal",
+    "ar": "عادي",
+    "js": "customizeWidthNormal",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: width_normal"
+  },
+  "IDS_NADHR_CUSTOMIZE_WIDTH_WIDE": {
+    "desc": "Sidebar width value.",
+    "en": "Wide",
+    "ar": "عريض",
+    "js": "customizeWidthWide",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: width_wide"
+  },
+  "IDS_NADHR_CUSTOMIZE_AUTO_COLLAPSE": {
+    "desc": "Vertical layout option: keep the sidebar collapsed until hovered.",
+    "en": "Collapse the sidebar automatically",
+    "ar": "طيّ الشريط الجانبي تلقائيًا",
+    "js": "customizeAutoCollapse",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: auto_collapse"
+  },
+  "IDS_NADHR_CUSTOMIZE_SIDEBAR_SIDE": {
+    "desc": "Vertical layout: explains which side the sidebar is on.",
+    "en": "The sidebar is on the side where reading starts: left in English, right in Arabic.",
+    "ar": "يكون الشريط الجانبي في جهة بداية القراءة: اليسار في الإنجليزية واليمين في العربية.",
+    "js": "customizeSidebarSide",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: sidebar_side"
+  },
+  "IDS_NADHR_CUSTOMIZE_AUTO_HIDE": {
+    "desc": "Focus layout option: hide the toolbar until needed.",
+    "en": "Hide the toolbar until needed",
+    "ar": "إخفاء شريط الأدوات حتى الحاجة إليه",
+    "js": "customizeAutoHide",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: auto_hide"
+  },
+  "IDS_NADHR_CUSTOMIZE_REVEAL_HOVER": {
+    "desc": "Focus layout option: show the toolbar when the pointer reaches the top edge.",
+    "en": "Show it when the pointer reaches the top edge",
+    "ar": "إظهاره عند وصول المؤشر إلى الحافة العلوية",
+    "js": "customizeRevealHover",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: reveal_hover"
+  },
+  "IDS_NADHR_CUSTOMIZE_REVEAL_KEYBOARD": {
+    "desc": "Focus layout: keyboard always reveals the toolbar.",
+    "en": "The address bar shortcut (Ctrl+L) and keyboard navigation always show it.",
+    "ar": "يظهر دائمًا باختصار شريط العناوين (Ctrl+L) وعند التنقل بلوحة المفاتيح.",
+    "js": "customizeRevealKeyboard",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: reveal_keyboard"
+  },
+  "IDS_NADHR_CUSTOMIZE_TOOLBAR_DETAIL": {
+    "desc": "Toolbar section explanation.",
+    "en": "Choose which buttons appear next to the address bar. Back, reload and the site information button always stay.",
+    "ar": "اختر الأزرار التي تظهر بجانب شريط العناوين. يبقى زر الرجوع وإعادة التحميل وزر معلومات الموقع دائمًا.",
+    "js": "customizeToolbarDetail",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: toolbar_detail"
+  },
+  "IDS_NADHR_CUSTOMIZE_TB_DOWNLOADS": {
+    "desc": "Toolbar button: Downloads.",
+    "en": "Downloads",
+    "ar": "التنزيلات",
+    "js": "customizeTbDownloads",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: tb_downloads"
+  },
+  "IDS_NADHR_CUSTOMIZE_TB_BOOKMARKS": {
+    "desc": "Toolbar button: Bookmarks side panel.",
+    "en": "Bookmarks",
+    "ar": "الإشارات المرجعية",
+    "js": "customizeTbBookmarks",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: tb_bookmarks"
+  },
+  "IDS_NADHR_CUSTOMIZE_TB_READING_LIST": {
+    "desc": "Toolbar button: Reading list side panel.",
+    "en": "Reading list",
+    "ar": "قائمة القراءة",
+    "js": "customizeTbReadingList",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: tb_reading_list"
+  },
+  "IDS_NADHR_CUSTOMIZE_TB_TAB_SEARCH": {
+    "desc": "Toolbar button: Tab search.",
+    "en": "Tab search",
+    "ar": "البحث في علامات التبويب",
+    "js": "customizeTbTabSearch",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: tb_tab_search"
+  },
+  "IDS_NADHR_CUSTOMIZE_TB_SPLIT": {
+    "desc": "Toolbar button: Split view.",
+    "en": "Split view",
+    "ar": "العرض المقسّم",
+    "js": "customizeTbSplit",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: tb_split"
+  },
+  "IDS_NADHR_CUSTOMIZE_TB_TASK_MANAGER": {
+    "desc": "Toolbar button: Task manager.",
+    "en": "Task manager",
+    "ar": "إدارة المهام",
+    "js": "customizeTbTaskManager",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: tb_task_manager"
+  },
+  "IDS_NADHR_CUSTOMIZE_TB_PRINT": {
+    "desc": "Toolbar button: Print.",
+    "en": "Print",
+    "ar": "طباعة",
+    "js": "customizeTbPrint",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: tb_print"
+  },
+  "IDS_NADHR_CUSTOMIZE_TB_COPY_LINK": {
+    "desc": "Toolbar button: Copy link.",
+    "en": "Copy link",
+    "ar": "نسخ الرابط",
+    "js": "customizeTbCopyLink",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: tb_copy_link"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHOW_SHORTCUTS": {
+    "desc": "New Tab option: show shortcuts.",
+    "en": "Show shortcuts",
+    "ar": "إظهار الاختصارات",
+    "js": "customizeShowShortcuts",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: show_shortcuts"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUTS_MOST_VISITED": {
+    "desc": "Shortcut source: most visited sites.",
+    "en": "Most visited sites",
+    "ar": "المواقع الأكثر زيارة",
+    "js": "customizeShortcutsMostVisited",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcuts_most_visited"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUTS_MOST_VISITED_DETAIL": {
+    "desc": "Explains most visited shortcuts.",
+    "en": "Suggested from your browsing history on this device.",
+    "ar": "مقترحة من سجل التصفح على هذا الجهاز.",
+    "js": "customizeShortcutsMostVisitedDetail",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcuts_most_visited_detail"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUTS_MINE": {
+    "desc": "Shortcut source: the user's own list.",
+    "en": "My shortcuts",
+    "ar": "اختصاراتي",
+    "js": "customizeShortcutsMine",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcuts_mine"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUTS_MINE_DETAIL": {
+    "desc": "Explains my shortcuts.",
+    "en": "Websites you choose.",
+    "ar": "مواقع تختارها بنفسك.",
+    "js": "customizeShortcutsMineDetail",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcuts_mine_detail"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUT_ADD": {
+    "desc": "Button: add a shortcut.",
+    "en": "Add shortcut",
+    "ar": "إضافة اختصار",
+    "js": "customizeShortcutAdd",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcut_add"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUT_URL": {
+    "desc": "Shortcut editor: address field.",
+    "en": "Address",
+    "ar": "العنوان",
+    "js": "customizeShortcutUrl",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcut_url"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUT_TITLE": {
+    "desc": "Shortcut editor: name field.",
+    "en": "Name",
+    "ar": "الاسم",
+    "js": "customizeShortcutTitle",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcut_title"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUT_REMOVE": {
+    "desc": "Button: remove a shortcut.",
+    "en": "Remove",
+    "ar": "إزالة",
+    "js": "customizeShortcutRemove",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcut_remove"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUT_UP": {
+    "desc": "Button: move a shortcut earlier.",
+    "en": "Move up",
+    "ar": "نقل لأعلى",
+    "js": "customizeShortcutUp",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcut_up"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUT_DOWN": {
+    "desc": "Button: move a shortcut later.",
+    "en": "Move down",
+    "ar": "نقل لأسفل",
+    "js": "customizeShortcutDown",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcut_down"
+  },
+  "IDS_NADHR_CUSTOMIZE_INVALID_URL": {
+    "desc": "Error: shortcut address is not a web address.",
+    "en": "Enter a web address starting with https:// or http://.",
+    "ar": "أدخل عنوان ويب يبدأ بـ ‎https://‎ أو ‎http://‎.",
+    "js": "customizeInvalidUrl",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: invalid_url"
+  },
+  "IDS_NADHR_CUSTOMIZE_SHORTCUTS_FULL": {
+    "desc": "Error: the shortcut list is full.",
+    "en": "You can have up to 12 shortcuts.",
+    "ar": "يمكنك إضافة 12 اختصارًا كحد أقصى.",
+    "js": "customizeShortcutsFull",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: shortcuts_full"
+  },
+  "IDS_NADHR_THEME_INDIGO": {
+    "desc": "Name of the Nadhr Indigo color theme preset.",
+    "en": "Nadhr Indigo",
+    "ar": "نيلي نظر",
+    "js": "themeIndigo",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Nadhr Indigo"
+  },
+  "IDS_NADHR_THEME_OCEAN": {
+    "desc": "Name of the Ocean Blue color theme preset.",
+    "en": "Ocean Blue",
+    "ar": "أزرق المحيط",
+    "js": "themeOcean",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Ocean Blue"
+  },
+  "IDS_NADHR_THEME_SLATE": {
+    "desc": "Name of the Slate Blue color theme preset.",
+    "en": "Slate Blue",
+    "ar": "أزرق أردوازي",
+    "js": "themeSlate",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Slate Blue"
+  },
+  "IDS_NADHR_THEME_TEAL": {
+    "desc": "Name of the Teal color theme preset.",
+    "en": "Teal",
+    "ar": "أزرق مخضر",
+    "js": "themeTeal",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Teal"
+  },
+  "IDS_NADHR_THEME_EMERALD": {
+    "desc": "Name of the Emerald color theme preset.",
+    "en": "Emerald",
+    "ar": "زمردي",
+    "js": "themeEmerald",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Emerald"
+  },
+  "IDS_NADHR_THEME_FOREST": {
+    "desc": "Name of the Forest Green color theme preset.",
+    "en": "Forest Green",
+    "ar": "أخضر الغابة",
+    "js": "themeForest",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Forest Green"
+  },
+  "IDS_NADHR_THEME_OLIVE": {
+    "desc": "Name of the Olive color theme preset.",
+    "en": "Olive",
+    "ar": "زيتوني",
+    "js": "themeOlive",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Olive"
+  },
+  "IDS_NADHR_THEME_AMBER": {
+    "desc": "Name of the Amber color theme preset.",
+    "en": "Amber",
+    "ar": "كهرماني",
+    "js": "themeAmber",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Amber"
+  },
+  "IDS_NADHR_THEME_TERRACOTTA": {
+    "desc": "Name of the Terracotta color theme preset.",
+    "en": "Terracotta",
+    "ar": "طيني",
+    "js": "themeTerracotta",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Terracotta"
+  },
+  "IDS_NADHR_THEME_ROSE": {
+    "desc": "Name of the Rose color theme preset.",
+    "en": "Rose",
+    "ar": "وردي",
+    "js": "themeRose",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Rose"
+  },
+  "IDS_NADHR_THEME_BURGUNDY": {
+    "desc": "Name of the Burgundy color theme preset.",
+    "en": "Burgundy",
+    "ar": "عنابي",
+    "js": "themeBurgundy",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Burgundy"
+  },
+  "IDS_NADHR_THEME_VIOLET": {
+    "desc": "Name of the Violet color theme preset.",
+    "en": "Violet",
+    "ar": "بنفسجي",
+    "js": "themeViolet",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Violet"
+  },
+  "IDS_NADHR_THEME_LAVENDER": {
+    "desc": "Name of the Lavender color theme preset.",
+    "en": "Lavender",
+    "ar": "خزامى",
+    "js": "themeLavender",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Lavender"
+  },
+  "IDS_NADHR_THEME_GRAPHITE": {
+    "desc": "Name of the Graphite color theme preset.",
+    "en": "Graphite",
+    "ar": "جرافيتي",
+    "js": "themeGraphite",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Graphite"
+  },
+  "IDS_NADHR_THEME_NEUTRAL": {
+    "desc": "Name of the Neutral Gray color theme preset.",
+    "en": "Neutral Gray",
+    "ar": "رمادي محايد",
+    "js": "themeNeutral",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Neutral Gray"
+  },
+  "IDS_NADHR_THEME_MIDNIGHT": {
+    "desc": "Name of the Midnight Blue color theme preset.",
+    "en": "Midnight Blue",
+    "ar": "أزرق ليلي",
+    "js": "themeMidnight",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Color theme preset: Midnight Blue"
+  },
+  "IDS_NADHR_CUSTOMIZE_SUBTITLE": {
+    "desc": "Settings > Appearance: what the Customize Nadhr row opens.",
+    "en": "Themes, layout, toolbar and New Tab shortcuts",
+    "ar": "السمات والتخطيط وشريط الأدوات واختصارات علامة التبويب الجديدة"
   }
 }

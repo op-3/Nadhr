@@ -1,0 +1,312 @@
+<!doctype html>
+<!-- Copyright 2026 The Nadhr Authors
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Test harness for <nadhr-customize-panel> with a fake CustomizeHandler.
+     Steps: 0 appearance and layout options, 1 custom theme create/edit/
+     delete and validation, 2 New Tab shortcuts, 3 managed (policy) state and
+     reset. Used by devutils/test_webui.py. Query: ?lang=en|ar&step=N -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>pending</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; }
+  </style>
+</head>
+<body>
+  <nadhr-customize-panel id="panel"></nadhr-customize-panel>
+  <script type="module">
+    import '/overlay/chrome/browser/resources/nadhr/shared/customize_panel.js';
+    import {PRESETS} from '/overlay/chrome/browser/resources/nadhr/shared/themes.js';
+    import {stringsFor, recordErrors, done} from '/devutils/webui_test/harness.js';
+
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') || 'en';
+    const step = Number(params.get('step') || 0);
+    recordErrors();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const check = (cond, msg) => {
+      if (!cond) {
+        throw new Error(msg);
+      }
+    };
+    const tick = () => new Promise((r) => setTimeout(r, 0));
+
+    const str = await stringsFor(lang, 'customize');
+    const strings = {};
+    for (const key of Object.keys(await (async () => {
+      const all = await (await fetch('/resources/strings/nadhr_strings.json')).json();
+      return Object.fromEntries(Object.values(all)
+          .filter((e) => (e.pages || []).includes('customize')).map((e) => [e.js, 1]));
+    })())) {
+      strings[key] = str[key];
+    }
+
+    const managed = step === 3;
+    const state = {
+      strings, colorScheme: 0, colorSchemeManaged: false, selection: 'indigo',
+      userColor: '#5b5fc7', variant: 1, grayscale: false, policyColor: managed,
+      followDevice: false, followDeviceSupported: true, customThemes: [],
+      layout: 4, layoutManaged: managed, layoutOptions: {},
+      toolbar: {home: false, forward: true, downloads: false, bookmarks: false,
+        readingList: false, tabSearch: true, splitView: false, taskManager: false,
+        print: false, copyLink: false},
+      toolbarManaged: {home: managed},
+      shortcutsVisible: true, shortcutsMode: 0, shortcuts: [],
+    };
+    const calls = [];
+    let listener = null;
+    const push = () => listener && listener(structuredClone(state));
+    const isHex = (v) => /^#[0-9a-f]{6}$/i.test(v);
+    // Mirrors nadhr::CustomizeHandler's validation.
+    const proxy = {
+      getState: async () => structuredClone(state),
+      onStateChanged: (cb) => {
+        listener = cb;
+      },
+      setColorScheme: (v) => {
+        calls.push(['setColorScheme', v]);
+        state.colorScheme = v;
+        push();
+      },
+      applyTheme: (sel, seed, variant, gray) => {
+        calls.push(['applyTheme', sel, seed, variant, gray]);
+        if (state.policyColor || !isHex(seed)) {
+          return;
+        }
+        Object.assign(state, {selection: sel, userColor: seed, variant, grayscale: gray,
+          followDevice: false});
+        push();
+      },
+      saveCustomTheme: async (t) => {
+        calls.push(['saveCustomTheme', t.name]);
+        if (!t.name || !t.name.trim()) {
+          return {error: 'name'};
+        }
+        if (!isHex(t.primary) || (t.secondary && !isHex(t.secondary))) {
+          return {error: 'color'};
+        }
+        const id = t.id || String(state.customThemes.length + 1);
+        const entry = {id, name: t.name, primary: t.primary, secondary: t.secondary,
+          variant: t.variant};
+        const i = state.customThemes.findIndex((x) => x.id === id);
+        if (i >= 0) {
+          state.customThemes[i] = entry;
+        } else {
+          state.customThemes.push(entry);
+        }
+        push();
+        return {id};
+      },
+      deleteCustomTheme: (id) => {
+        calls.push(['deleteCustomTheme', id]);
+        state.customThemes = state.customThemes.filter((t) => t.id !== id);
+        if (state.selection === 'custom:' + id) {
+          state.selection = 'indigo';
+        }
+        push();
+      },
+      setFollowDeviceColors: (on) => {
+        calls.push(['setFollowDeviceColors', on]);
+        state.followDevice = on;
+        push();
+      },
+      setLayout: (v) => {
+        calls.push(['setLayout', v]);
+        if (!state.layoutManaged) {
+          state.layout = v;
+          push();
+        }
+      },
+      setLayoutOption: (layout, key, value) => {
+        calls.push(['setLayoutOption', layout, key, value]);
+        (state.layoutOptions[layout] ||= {})[key] = value;
+        push();
+      },
+      resetLayout: (layout) => {
+        calls.push(['resetLayout', layout]);
+        delete state.layoutOptions[layout];
+        push();
+      },
+      setToolbarItem: (id, on) => {
+        calls.push(['setToolbarItem', id, on]);
+        state.toolbar[id] = on;
+        push();
+      },
+      setShortcutsVisible: (on) => {
+        state.shortcutsVisible = on;
+        push();
+      },
+      setShortcutsMode: (m) => {
+        calls.push(['setShortcutsMode', m]);
+        state.shortcutsMode = m;
+        push();
+      },
+      setShortcuts: (list) => {
+        calls.push(['setShortcuts', list.length]);
+        state.shortcuts = list;
+        push();
+      },
+      resetAll: () => {
+        calls.push(['resetAll']);
+        push();
+      },
+    };
+
+    try {
+    const panel = document.getElementById('panel');
+    panel.proxy = proxy;
+    await panel.open();
+    const root = panel.shadowRoot;
+    const q = (sel) => {
+      const found = root.querySelector(sel);
+      if (!found) {
+        throw new Error('missing ' + sel);
+      }
+      return found;
+    };
+    const has = (sel) => !!root.querySelector(sel);
+    const openAll = () => root.querySelectorAll('details').forEach((d) => {
+      if (!d.open) {
+        d.open = true;
+      }
+    });
+    check(q('dialog').open, 'dialog opens');
+    check(root.querySelectorAll('details').length === 5, 'five sections');
+    check(q('h2').textContent === str.customizeTitle, 'title');
+
+    if (step === 0) {
+      // Light / Dark / Device: Device selected by default.
+      check(q('input[name="cp-mode"]:checked').value === '0', 'Device is the default mode');
+      q('input[name="cp-mode"][value="2"]').click();
+      check(state.colorScheme === 2, 'Dark applied');
+      check(q('input[name="cp-mode"]:checked').value === '2', 'Dark shown selected');
+      // 16 presets, Indigo selected; picking one applies its seed and variant.
+      check(root.querySelectorAll('input[name="cp-theme"]').length === PRESETS.length,
+            'all presets shown');
+      check(PRESETS.length >= 12 && PRESETS.length <= 16, '12-16 presets');
+      check(q('input[name="cp-theme"]:checked').value === 'indigo', 'Indigo selected');
+      check([...root.querySelectorAll('input[name="cp-theme"]')]
+                .every((i) => i.getAttribute('aria-label')), 'swatches labelled');
+      q('input[value="teal"]').click();
+      check(state.selection === 'teal' && state.userColor === '#0f8b8d', 'Teal applied');
+      check(q('input[name="cp-theme"]:checked').value === 'teal', 'Teal shown selected');
+      q('[data-key="follow-device"]').click();
+      check(state.followDevice && !has('input[name="cp-theme"]:checked'),
+            'device colors: no preset selected');
+      // Compact options; Vertical shows its own; per-layout storage.
+      openAll();
+      check(q('input[name="cp-density"]:checked').value === 'compact', 'Compact density');
+      q('input[name="cp-bookmarks"][value="always"]').click();
+      check(state.layoutOptions[4].bookmarks === 'always', 'Compact option saved');
+      const picker = q('nadhr-layout-picker');
+      picker.shadowRoot.querySelector('input[value="1"]').click();
+      await tick();
+      check(state.layout === 1, 'Vertical selected');
+      openAll();
+      check(has('input[name="cp-width"]') && !has('input[name="cp-density"]'),
+            'Vertical shows only its options');
+      q('input[name="cp-width"][value="wide"]').click();
+      check(state.layoutOptions[1].width === 'wide' &&
+            state.layoutOptions[4].bookmarks === 'always', 'options kept per layout');
+      q('[data-key="reset-layout"]').click();
+      check(!state.layoutOptions[1] && state.layoutOptions[4], 'reset only Vertical');
+      // Toolbar: toggles write the item.
+      q('[data-key="tb-downloads"]').click();
+      check(state.toolbar.downloads === true, 'Downloads button shown');
+      // Escape / close returns focus; panel stays reusable.
+      panel.close();
+      check(!q('dialog').open, 'closes');
+    } else if (step === 1) {
+      openAll();
+      q('[data-key="create-theme"]').click();
+      check(q('form.editor'), 'editor opens');
+      // Empty name and bad hex are refused without calling the backend.
+      const name = q('[data-key="editor-name"]');
+      const primary = q('[data-key="primary"]');
+      primary.value = '#12345';
+      primary.dispatchEvent(new Event('input'));
+      q('[data-key="editor-save"]').click();
+      await tick();
+      check(q('[data-key="editor-name"]').getAttribute('aria-invalid') === 'true',
+            'empty name flagged');
+      check(!calls.some((c) => c[0] === 'saveCustomTheme'), 'invalid theme not sent');
+      q('[data-key="editor-name"]').value = 'Sunset';
+      q('[data-key="editor-name"]').dispatchEvent(new Event('input'));
+      q('[data-key="editor-save"]').click();
+      await tick();
+      check(q('[data-key="primary"]').getAttribute('aria-invalid') === 'true',
+            'bad hex flagged');
+      const p2 = q('[data-key="primary"]');
+      p2.value = '#e0712c';
+      p2.dispatchEvent(new Event('input'));
+      q('[data-key="editor-save"]').click();
+      await tick();
+      await tick();
+      check(state.customThemes.length === 1 && state.selection === 'custom:1',
+            'saved and applied');
+      // Edit (rename), then delete.
+      q('[data-key="edit-theme"]').click();
+      const n2 = q('[data-key="editor-name"]');
+      n2.value = 'Dusk';
+      n2.dispatchEvent(new Event('input'));
+      q('[data-key="editor-save"]').click();
+      await tick();
+      await tick();
+      check(state.customThemes[0].name === 'Dusk' && state.customThemes.length === 1,
+            'renamed in place');
+      q('[data-key="delete-theme"]').click();
+      check(state.customThemes.length === 0 && state.selection === 'indigo', 'deleted');
+    } else if (step === 2) {
+      openAll();
+      q('[data-key="shortcuts-mode-1"]').click();
+      check(state.shortcutsMode === 1, 'My shortcuts');
+      openAll();
+      const url = q('[data-key="shortcut-url"]');
+      url.value = 'javascript:alert(1)';
+      url.dispatchEvent(new Event('input'));
+      q('[data-key="shortcut-add"]').click();
+      check(state.shortcuts.length === 0 &&
+            q('[data-key="shortcut-url"]').getAttribute('aria-invalid') === 'true',
+            'non-web address refused');
+      for (const site of ['example.com', 'https://nadhr.test/']) {
+        const u = q('[data-key="shortcut-url"]');
+        u.value = site;
+        u.dispatchEvent(new Event('input'));
+        q('[data-key="shortcut-add"]').click();
+      }
+      check(state.shortcuts.map((s) => s.url).join() ===
+            'https://example.com,https://nadhr.test/', 'added with https');
+      q('[data-key="down-0"]').click();
+      check(state.shortcuts[0].url === 'https://nadhr.test/', 'reordered');
+      q('[data-key="remove-0"]').click();
+      check(state.shortcuts.length === 1, 'removed');
+      q('[data-key="show-shortcuts"]').click();
+      check(!state.shortcutsVisible && !has('[data-key="shortcuts-mode-1"]'), 'hidden');
+    } else {
+      // Managed: layout and color locked, notes shown, nothing written.
+      openAll();
+      const picker = q('nadhr-layout-picker');
+      check(picker.disabled, 'layout gallery locked');
+      picker.shadowRoot.querySelector('input[value="0"]').click();
+      check(state.layout === 4, 'managed layout unchanged');
+      check(q('input[value="teal"]').closest('fieldset').disabled, 'colors locked');
+      check(root.querySelectorAll('.managed').length >= 2, 'managed notes');
+      check(q('[data-key="tb-home"]').disabled, 'managed toolbar item locked');
+      q('[data-key="reset"]').click();
+      check(!calls.some((c) => c[0] === 'resetAll') && has('[data-key="reset-confirm"]'),
+            'reset asks first');
+      q('[data-key="reset-confirm"]').click();
+      check(calls.some((c) => c[0] === 'resetAll'), 'reset sent');
+    }
+    done({step: ['appearance', 'custom-theme', 'shortcuts', 'managed'][step],
+      calls: calls.map((c) => c[0])});
+    } catch (e) {
+      window.dispatchEvent(new ErrorEvent('error', {message: e.message}));
+      done({step: 'failed', calls: calls.map((c) => c[0])});
+    }
+  </script>
+</body>
+</html>

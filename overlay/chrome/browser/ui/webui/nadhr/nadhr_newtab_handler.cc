@@ -58,6 +58,15 @@ void NewTabHandler::HandleGetState(const base::ListValue& args) {
   }
   AllowJavascript();
   Profile* profile = Profile::FromWebUI(web_ui());
+  const PrefService& prefs = *profile->GetPrefs();
+  // Customize Nadhr > New Tab: no shortcuts, or the user's own list; neither
+  // needs history.
+  if (!prefs.GetBoolean(prefs::kNtpShortcutsVisible) ||
+      prefs.GetInteger(prefs::kNtpShortcutsMode) ==
+          static_cast<int>(ShortcutsMode::kMine)) {
+    OnTopSites(args[0].Clone(), {});
+    return;
+  }
   scoped_refptr<history::TopSites> top_sites = TopSitesFactory::GetForProfile(profile);
   if (!top_sites) {
     OnTopSites(args[0].Clone(), {});
@@ -69,7 +78,16 @@ void NewTabHandler::HandleGetState(const base::ListValue& args) {
 
 void NewTabHandler::OnTopSites(base::Value callback_id,
                                const history::MostVisitedURLList& urls) {
+  Profile* profile = Profile::FromWebUI(web_ui());
+  const PrefService& prefs = *profile->GetPrefs();
+  const bool visible = prefs.GetBoolean(prefs::kNtpShortcutsVisible);
+  const bool mine = prefs.GetInteger(prefs::kNtpShortcutsMode) ==
+                    static_cast<int>(ShortcutsMode::kMine);
   base::ListValue tiles;
+  if (visible && mine) {
+    // Validated when saved (CustomizeHandler::HandleSetShortcuts).
+    tiles = prefs.GetList(prefs::kNtpShortcuts).Clone();
+  }
   for (const history::MostVisitedURL& site : urls) {
     if (tiles.size() >= kMaxTiles) {
       break;
@@ -79,11 +97,12 @@ void NewTabHandler::OnTopSites(base::Value callback_id,
     }
     tiles.Append(base::DictValue().Set("url", site.url.spec()).Set("title", site.title));
   }
-  Profile* profile = Profile::FromWebUI(web_ui());
   ResolveJavascriptCallback(
       callback_id,
       base::DictValue()
           .Set("tiles", std::move(tiles))
+          .Set("shortcutsVisible", visible)
+          .Set("shortcutsMode", prefs.GetInteger(prefs::kNtpShortcutsMode))
           .Set("layout", profile->GetPrefs()->GetInteger(prefs::kLayout)));
 }
 

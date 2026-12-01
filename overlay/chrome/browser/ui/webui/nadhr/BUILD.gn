@@ -7,9 +7,12 @@ assert(!is_android)
 
 # Nadhr's WebUI pages: onboarding (chrome://nadhr-welcome), New Tab
 # (chrome://nadhr-newtab) and the Performance Center
-# (chrome://nadhr-performance). Registered in chrome_web_ui_configs.cc.
+# (chrome://nadhr-performance), and the Customize Nadhr handler (also used by
+# chrome://settings). Registered in chrome_web_ui_configs.cc.
 source_set("nadhr") {
   sources = [
+    "nadhr_customize_handler.cc",
+    "nadhr_customize_handler.h",
     "nadhr_newtab_handler.cc",
     "nadhr_newtab_handler.h",
     "nadhr_newtab_ui.cc",
@@ -37,7 +40,10 @@ source_set("nadhr") {
     "//chrome/browser/resources/nadhr:resources",
     "//chrome/browser/search_engines",
     "//chrome/browser/task_manager",
+    "//chrome/browser/ui/actions:actions_headers",
     "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/toolbar",
+    "//chrome/browser/ui/toolbar/pinned_toolbar",
     "//chrome/browser/ui/tabs:tab_strip",
     "//chrome/browser/themes",
     "//chrome/browser/ui/webui/settings",
@@ -52,6 +58,7 @@ source_set("nadhr") {
     "//services/network/public/mojom",
     "//third_party/metrics_proto",
     "//content/public/browser",
+    "//skia",
     "//ui/base",
     "//ui/webui",
     "//url",

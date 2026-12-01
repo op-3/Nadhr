@@ -31,9 +31,29 @@
       {url: 'https://www.aljazeera.net/', title: 'الجزيرة نت'},
       {url: 'https://example.com/a/very/long/path', title: 'A site with a rather long title that must be cut'},
     ] : [];
+    const customizeStrings = {};
+    if (step === 3) {
+      const all = await (await fetch('/resources/strings/nadhr_strings.json')).json();
+      for (const e of Object.values(all)) {
+        if ((e.pages || []).includes('customize')) {
+          customizeStrings[e.js] = lang === 'en' ? e.en : e[lang];
+        }
+      }
+    }
+    let changed = null;
     const proxy = {
-      getNewTabState: async () => ({tiles, layout: 1}),
+      getNewTabState: async () => ({tiles, layout: 4, shortcutsVisible: step !== 2,
+        shortcutsMode: 0}),
       navigate: (text) => navigated.push(text),
+      onCustomizeChanged: (cb) => {
+        changed = cb;
+      },
+      customize: {
+        getState: async () => ({strings: customizeStrings, colorScheme: 0, selection: 'indigo',
+          customThemes: [], layout: 4, layoutOptions: {}, toolbar: {}, toolbarManaged: {},
+          shortcutsVisible: true, shortcutsMode: 0, shortcuts: []}),
+        onStateChanged: () => {},
+      },
     };
     const app = new NewTab(document.getElementById('app'), proxy, await stringsFor(lang, 'newtab'));
     await app.start();
@@ -55,7 +75,24 @@
     if (faviconUrl('https://a.b/?x=1&y=2').includes('&y=2')) {
       throw new Error('page URL not encoded in favicon request');
     }
-    done({step: step === 0 ? 'shortcuts' : 'empty'});
+    if (step === 2 && document.querySelector('nav.tiles')) {
+      throw new Error('shortcuts shown although hidden');
+    }
+    if (step === 3) {
+      document.querySelector('button.customize').click();
+      await new Promise((r) => setTimeout(r, 300));
+      const panel = document.querySelector('nadhr-customize-panel');
+      if (!panel || !panel.shadowRoot.querySelector('dialog[open]')) {
+        throw new Error('Customize Nadhr did not open');
+      }
+      // A settings change refreshes the tiles without touching the search box.
+      document.getElementById('q').value = 'typed';
+      await changed();
+      if (document.getElementById('q').value !== 'typed') {
+        throw new Error('refresh replaced the search box');
+      }
+    }
+    done({step: ['shortcuts', 'empty', 'hidden', 'customize'][step]});
   </script>
 </body>
 </html>

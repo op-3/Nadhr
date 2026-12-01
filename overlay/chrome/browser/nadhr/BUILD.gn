@@ -9,6 +9,7 @@ source_set("prefs") {
     "nadhr_prefs.h",
   ]
   deps = [
+    "//base",
     "//components/pref_registry",
     "//components/prefs",
   ]

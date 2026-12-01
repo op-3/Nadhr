@@ -7,6 +7,7 @@
 
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/webui/favicon_source.h"
+#include "chrome/browser/ui/webui/nadhr/nadhr_customize_handler.h"
 #include "chrome/browser/ui/webui/nadhr/nadhr_newtab_handler.h"
 #include "chrome/browser/ui/webui/nadhr/nadhr_webui_strings.h"
 #include "chrome/browser/ui/webui/theme_source.h"
@@ -37,6 +38,8 @@ NewTabUI::NewTabUI(content::WebUI* web_ui) : content::WebUIController(web_ui) {
   content::URLDataSource::Add(
       profile, std::make_unique<FaviconSource>(profile, chrome::FaviconUrlFormat::kFavicon2));
   web_ui->AddMessageHandler(std::make_unique<NewTabHandler>());
+  // Customize Nadhr panel (shared/customize_panel.js), opened from the page.
+  web_ui->AddMessageHandler(std::make_unique<CustomizeHandler>());
 }
 
 NewTabUI::~NewTabUI() = default;

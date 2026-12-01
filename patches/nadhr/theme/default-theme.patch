@@ -1,0 +1,23 @@
+# Nadhr: Nadhr Indigo (#5B5FC7, tonal spot) is the default color theme of new
+# profiles instead of Chromium's baseline. Users change it in Customize Nadhr;
+# the BrowserThemeColor policy still overrides it.
+
+--- a/chrome/browser/themes/theme_service.cc
++++ b/chrome/browser/themes/theme_service.cc
+@@ -322,10 +322,14 @@
+   registry->RegisterIntegerPref(
+       prefs::kBrowserColorScheme,
+       std::to_underlying(ThemeService::BrowserColorScheme::kSystem));
+-  registry->RegisterIntegerPref(prefs::kUserColor, SK_ColorTRANSPARENT);
++  // Nadhr: Nadhr Indigo is the default color theme (Customize Nadhr >
++  // Appearance; nadhr_customize_handler.cc). The BrowserThemeColor policy
++  // still takes precedence.
++  registry->RegisterIntegerPref(prefs::kUserColor,
++                                SkColorSetRGB(0x5B, 0x5F, 0xC7));
+   registry->RegisterIntegerPref(
+       prefs::kBrowserColorVariant,
+-      static_cast<int>(ui::mojom::BrowserColorVariant::kSystem));
++      static_cast<int>(ui::mojom::BrowserColorVariant::kTonalSpot));
+   registry->RegisterBooleanPref(prefs::kGrayscaleThemeEnabled, false);
+   registry->RegisterBooleanPref(prefs::kBrowserFollowsSystemThemeColors,
+                                 BUILDFLAG(IS_CHROMEOS));

@@ -21,7 +21,7 @@ function build(element, attrs, children) {
       element.setAttribute(key, String(value));
     }
   }
-  for (const child of children.flat()) {
+  for (const child of children.flat(Infinity)) {
     if (child === undefined || child === null || child === false) {
       continue;
     }
@@ -40,5 +40,5 @@ export function svg(tag, attrs, ...children) {
 
 // Replaces the children of `parent` (no innerHTML).
 export function replaceChildren(parent, ...children) {
-  parent.replaceChildren(...children.flat().filter((c) => c !== null && c !== undefined));
+  parent.replaceChildren(...children.flat(Infinity).filter((c) => c !== null && c !== undefined));
 }

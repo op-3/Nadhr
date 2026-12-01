@@ -82,3 +82,20 @@ Runtime-tested on Windows (blocking, policy off switch, managed storage,
   buttons). Profiles that never chose a layout move from the old default
   (Modern) to Compact; explicit choices keep their stored value.
 - Not compiled or runtime-tested yet (see DEVELOPMENT_STATUS.md).
+
+## Personalization (2026-12-01)
+
+- Chromium derives the browser palette from one seed color. A custom
+  theme's optional second color is shown on Nadhr pages and in its swatch,
+  not in the browser frame.
+- Follow device colors exists on Windows only (Chromium has no Linux
+  equivalent; Linux has the GTK/Qt system theme instead).
+- The vertical tab sidebar is always on the side where reading starts (left
+  in English, right in Arabic); Chromium 158 has no setting to move it.
+- Reload cannot be hidden from the toolbar (no Chromium pref).
+- In Focus, the address bar shortcut and keyboard focus always reveal the
+  toolbar, for accessibility; only the top-edge reveal can be turned off.
+- Theme changes reach Nadhr's own pages through the customize-state event;
+  other open WebUI pages pick up new colors when reloaded.
+- Not compiled or runtime-tested yet.
+

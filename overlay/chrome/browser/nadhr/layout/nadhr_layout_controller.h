@@ -24,6 +24,9 @@ namespace nadhr {
 // the window in place, so tabs, sessions and navigation state are untouched
 // and only one tab strip view exists at a time.
 //
+// Each layout's Customize Layout options (prefs::kLayoutOptions) adjust its
+// defaults; changing them re-applies the current layout.
+//
 // The Chromium prefs are written when the preset changes, and once for a
 // profile that has never had its preset applied (a new profile gets the
 // default, Compact). Later launches only restore the density, so a user's
@@ -38,7 +41,7 @@ class LayoutController {
  private:
   void ApplyIfNeverApplied();
   void OnLayoutChanged();
-  void ApplyCollapseState(bool collapsed);
+  void ApplyCollapseState(bool collapsed, int width);
 
   const raw_ref<BrowserWindowInterface> browser_;
   const raw_ptr<PrefService> prefs_;

@@ -32,9 +32,10 @@ ROOT = Path(__file__).resolve().parent.parent
 # (harness page, steps): each step is rendered separately.
 PAGES = {
     'onboarding': range(10),
-    'newtab': range(2),
+    'newtab': range(4),
     'performance': range(2),
     'layouts': range(2),
+    'customize': range(4),
 }
 LANGS = ('en', 'ar')
 

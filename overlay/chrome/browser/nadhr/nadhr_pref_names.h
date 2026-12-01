@@ -17,6 +17,28 @@ inline constexpr char kLayout[] = "nadhr.layout";
 // adjustments on every launch.
 inline constexpr char kLayoutApplied[] = "nadhr.layout_applied";
 
+// Per-layout customization, a dictionary keyed by the layout value ("0".."4")
+// whose values are dictionaries of that layout's options (see
+// nadhr_prefs.h, LayoutOption*). A missing key means the layout default, so
+// "Reset layout" removes one entry and leaves the other layouts alone.
+inline constexpr char kLayoutOptions[] = "nadhr.layout_options";
+
+// Customize Nadhr > Appearance: the selected theme, a preset id (e.g.
+// "indigo") or "custom:<id>" for a saved custom theme. The colors themselves
+// are Chromium's (ThemeService user color + variant); this only records which
+// card is selected.
+inline constexpr char kThemeSelection[] = "nadhr.theme.selection";
+
+// Saved custom themes: a list of {id, name, primary, secondary, variant}
+// (colors "#rrggbb"). Local to the profile, never synced.
+inline constexpr char kCustomThemes[] = "nadhr.theme.custom";
+
+// New Tab page shortcuts: shown or not, which kind (a `nadhr::ShortcutsMode`)
+// and the user's own list of {url, title}.
+inline constexpr char kNtpShortcutsVisible[] = "nadhr.ntp.shortcuts_visible";
+inline constexpr char kNtpShortcutsMode[] = "nadhr.ntp.shortcuts_mode";
+inline constexpr char kNtpShortcuts[] = "nadhr.ntp.shortcuts";
+
 // Whether the first-run onboarding (chrome://nadhr-welcome) was finished or
 // skipped in this profile.
 inline constexpr char kOnboardingCompleted[] = "nadhr.onboarding.completed";
@@ -66,6 +88,13 @@ enum class Layout {
   kDynamic = 3,
   kCompact = 4,
   kMaxValue = kCompact,
+};
+
+// Values of prefs::kNtpShortcutsMode. Persisted: never renumber.
+enum class ShortcutsMode {
+  kMostVisited = 0,
+  kMine = 1,
+  kMaxValue = kMine,
 };
 
 // Values of prefs::kPerformanceMode. Persisted: never renumber.

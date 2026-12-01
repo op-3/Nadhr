@@ -11,6 +11,7 @@ nadhr/strings/nadhr-strings.patch
 nadhr/layout/layout-presets.patch
 nadhr/layout/density.patch
 nadhr/settings/nadhr-settings.patch
+nadhr/theme/default-theme.patch
 nadhr/onboarding/onboarding.patch
 nadhr/newtab/newtab.patch
 nadhr/performance/adaptive-resource-engine.patch

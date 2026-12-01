@@ -1,16 +1,26 @@
 # Nadhr Settings: chrome://settings opens on the Nadhr Settings home page
 # (Overview menu item; cards for each settings area that exists here), the
 # toolbar and window title read "Nadhr Settings", and Settings > Appearance
-# shows the browser layout gallery (Classic, Dynamic, Compact, Vertical,
-# Focus) shared with onboarding. The two elements are plain JS modules from
-# chrome/browser/resources/nadhr/shared, served by settings_ui.cc.
+# opens Customize Nadhr and shows the browser layout gallery (Classic,
+# Dynamic, Compact, Vertical, Focus) shared with onboarding. The elements are
+# plain JS modules from chrome/browser/resources/nadhr/shared, served by
+# settings_ui.cc, with nadhr::CustomizeHandler as their backend.
 
 --- a/chrome/browser/resources/settings/appearance_page/appearance_page.html.ts
 +++ b/chrome/browser/resources/settings/appearance_page/appearance_page.html.ts
-@@ -161,6 +161,24 @@
+@@ -159,6 +159,31 @@
+ </if>
  
-     <div class="cr-row">
-       <div class="flex cr-padded-text" aria-hidden="true">
+ 
++    <cr-link-row id="nadhrCustomizeRow" class="hr"
++        label="$i18n{nadhrCustomizeTitle}"
++        sub-label="$i18n{nadhrCustomizeSubtitle}"
++        @click="${this.onNadhrCustomizeClick_}">
++    </cr-link-row>
++    <nadhr-customize-panel id="nadhrCustomize"></nadhr-customize-panel>
++
++    <div class="cr-row">
++      <div class="flex cr-padded-text" aria-hidden="true">
 +        $i18n{nadhrBrowserLayout}
 +      </div>
 +      ${this.isNadhrLayoutManaged_() ? html`
@@ -27,11 +37,9 @@
 +      </nadhr-layout-picker>
 +    </div>
 +
-+    <div class="cr-row">
-+      <div class="flex cr-padded-text" aria-hidden="true">
+     <div class="cr-row">
+       <div class="flex cr-padded-text" aria-hidden="true">
          $i18n{tabStripPosition}
-       </div>
-       <settings-dropdown-menu id="tabStripPosition"
 --- a/chrome/browser/resources/settings/appearance_page/appearance_page.ts
 +++ b/chrome/browser/resources/settings/appearance_page/appearance_page.ts
 @@ -12,6 +12,7 @@
@@ -99,10 +107,22 @@
        'webkit.webprefs.default_font_size': 'defaultFontSizePref_',
      });
  
-@@ -470,6 +500,16 @@
+@@ -470,6 +500,28 @@
      PrefService.getInstance().setPrefValue(
          'webkit.webprefs.default_fixed_font_size',
          this.defaultFontSizePref_!.value - SIZE_DIFFERENCE_FIXED_STANDARD);
++  }
++
++  // Nadhr: opens the Customize Nadhr panel (plain JS modules served by
++  // settings_ui.cc, loaded on first use).
++  protected async onNadhrCustomizeClick_() {
++    const panelModule: string = '/nadhr/shared/customize_panel.js';
++    const proxyModule: string = '/nadhr/shared/customize_proxy.js';
++    const [, proxy] = await Promise.all([import(panelModule), import(proxyModule)]);
++    const panel = this.shadowRoot!.querySelector('#nadhrCustomize') as HTMLElement &
++        {proxy: unknown, open(): Promise<void>};
++    panel.proxy = proxy.customizeProxy;
++    await panel.open();
 +  }
 +
 +  protected isNadhrLayoutManaged_(): boolean {
@@ -372,11 +392,13 @@
        {"settingsAltPageTitle", IDS_SETTINGS_ALT_PAGE_TITLE},
        {"subpageArrowRoleDescription", IDS_SETTINGS_SUBPAGE_BUTTON},
        {"subpageBackButtonAriaLabel",
-@@ -626,6 +666,17 @@
+@@ -626,6 +666,19 @@
        {"showTabSearchButton", IDS_SETTINGS_SHOW_TAB_SEARCH_BUTTON},
        {"showEverythingMenuButton", IDS_SETTINGS_SHOW_EVERYTHING_MENU_BUTTON},
        {"tabStripPosition", IDS_SETTINGS_TAB_STRIP_POSITION},
 +      {"nadhrBrowserLayout", IDS_NADHR_SETTINGS_BROWSER_LAYOUT},
++      {"nadhrCustomizeTitle", IDS_NADHR_CUSTOMIZE_TITLE},
++      {"nadhrCustomizeSubtitle", IDS_NADHR_CUSTOMIZE_SUBTITLE},
 +      {"nadhrLayoutClassic", IDS_NADHR_LAYOUT_CLASSIC},
 +      {"nadhrLayoutDynamic", IDS_NADHR_LAYOUT_DYNAMIC},
 +      {"nadhrLayoutCompact", IDS_NADHR_LAYOUT_COMPACT},
@@ -392,15 +414,16 @@
         IDS_SETTINGS_VERTICAL_TABS_EXPAND_ON_HOVER},
 --- a/chrome/browser/ui/webui/settings/settings_ui.cc
 +++ b/chrome/browser/ui/webui/settings/settings_ui.cc
-@@ -104,6 +104,7 @@
+@@ -104,6 +104,8 @@
  #include "chrome/common/pref_names.h"
  #include "chrome/common/url_constants.h"
  #include "chrome/grit/generated_resources.h"
 +#include "chrome/grit/nadhr_webui_resources.h"
++#include "chrome/browser/ui/webui/nadhr/nadhr_customize_handler.h"
  #include "chrome/grit/settings_resources.h"
  #include "chrome/grit/settings_resources_map.h"
  #include "components/account_manager_core/account_manager_facade.h"
-@@ -504,6 +505,14 @@
+@@ -504,6 +506,22 @@
    html_source->AddResourcePaths(kSettingsSharedResources);
  #endif
  
@@ -411,6 +434,14 @@
 +                               IDR_NADHR_SHARED_LAYOUT_PICKER_JS);
 +  html_source->AddResourcePath("nadhr/shared/settings_home.js",
 +                               IDR_NADHR_SHARED_SETTINGS_HOME_JS);
++  html_source->AddResourcePath("nadhr/shared/customize_panel.js",
++                               IDR_NADHR_SHARED_CUSTOMIZE_PANEL_JS);
++  html_source->AddResourcePath("nadhr/shared/customize_proxy.js",
++                               IDR_NADHR_SHARED_CUSTOMIZE_PROXY_JS);
++  html_source->AddResourcePath("nadhr/shared/themes.js",
++                               IDR_NADHR_SHARED_THEMES_JS);
++  // Backend of the Customize Nadhr panel (also used by the New Tab page).
++  web_ui->AddMessageHandler(std::make_unique<nadhr::CustomizeHandler>());
 +
    AddLocalizedStrings(html_source, profile, web_ui->GetWebContents());
    AddSecurityData(html_source);

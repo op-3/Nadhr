@@ -5,6 +5,7 @@
 
 #include "base/functional/bind.h"
 #include "chrome/browser/nadhr/nadhr_pref_names.h"
+#include "chrome/browser/nadhr/nadhr_prefs.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
@@ -35,6 +36,9 @@ FocusToolbarController::FocusToolbarController(BrowserView* browser_view)
   registrar_.Add(prefs::kLayout,
                  base::BindRepeating(&FocusToolbarController::OnLayoutChanged,
                                      base::Unretained(this)));
+  registrar_.Add(prefs::kLayoutOptions,
+                 base::BindRepeating(&FocusToolbarController::OnLayoutChanged,
+                                     base::Unretained(this)));
   views::Widget* widget = browser_view_->GetWidget();
   if (widget) {
     event_monitor_ = views::EventMonitor::CreateWindowMonitor(
@@ -55,8 +59,16 @@ FocusToolbarController::~FocusToolbarController() {
 }
 
 bool FocusToolbarController::IsFocusLayout() const {
-  return browser_view_->browser()->GetProfile()->GetPrefs()->GetInteger(prefs::kLayout) ==
-         static_cast<int>(Layout::kFocus);
+  const PrefService& prefs = *browser_view_->browser()->GetProfile()->GetPrefs();
+  // "Keep the toolbar visible" (auto_hide off) turns the hiding off; address
+  // bar and keyboard focus always reveal it, for accessibility.
+  return prefs.GetInteger(prefs::kLayout) == static_cast<int>(Layout::kFocus) &&
+         GetLayoutBool(prefs, Layout::kFocus, "auto_hide", true);
+}
+
+bool FocusToolbarController::RevealOnHover() const {
+  return GetLayoutBool(*browser_view_->browser()->GetProfile()->GetPrefs(),
+                       Layout::kFocus, "reveal_on_hover", true);
 }
 
 bool FocusToolbarController::ShouldHideToolbar() const {
@@ -112,6 +124,9 @@ void FocusToolbarController::OnEvent(const ui::Event& event) {
     return;
   }
   if (!revealed_) {
+    if (!RevealOnHover()) {
+      return;
+    }
     // The content area starts where the (hidden) toolbar would be.
     if (point.y() >= top.y() - kRevealZone && point.y() <= top.y() + kRevealZone &&
         point.x() >= 0 && point.x() <= browser_view_->width()) {

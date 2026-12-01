@@ -49,6 +49,7 @@ class FocusToolbarController : public ui::EventObserver,
 
  private:
   bool IsFocusLayout() const;
+  bool RevealOnHover() const;
   bool ToolbarHasFocus() const;
   void OnLayoutChanged();
   void HideSoon();

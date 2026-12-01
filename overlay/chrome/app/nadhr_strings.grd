@@ -540,6 +540,285 @@
       <message name="IDS_NADHR_SCREENSHOT_COPY" desc="Screenshot preview button: copy the image to the clipboard.">
         Copy
       </message>
+      <message name="IDS_NADHR_CUSTOMIZE_TITLE" desc="Customize Nadhr panel: heading." meaning="Customize Nadhr: title">
+        Customize Nadhr
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_OPEN" desc="Button that opens the Customize Nadhr panel." meaning="Customize Nadhr: open">
+        Customize Nadhr
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_CLOSE" desc="Button that closes the panel." meaning="Customize Nadhr: close">
+        Close
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SECTION_APPEARANCE" desc="Panel section: appearance and color themes." meaning="Customize Nadhr: section_appearance">
+        Appearance and themes
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SECTION_LAYOUT" desc="Panel section: choose the browser layout." meaning="Customize Nadhr: section_layout">
+        Browser layout
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SECTION_LAYOUT_OPTIONS" desc="Panel section: options of the selected layout." meaning="Customize Nadhr: section_layout_options">
+        Customize layout
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SECTION_TOOLBAR" desc="Panel section: toolbar buttons." meaning="Customize Nadhr: section_toolbar">
+        Toolbar
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SECTION_NEWTAB" desc="Panel section: New Tab page and shortcuts." meaning="Customize Nadhr: section_newtab">
+        New Tab and shortcuts
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_MODE" desc="Label of the Light / Dark / Device control." meaning="Customize Nadhr: mode">
+        Mode
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_MODE_LIGHT" desc="Appearance mode: always light." meaning="Customize Nadhr: mode_light">
+        Light
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_MODE_DARK" desc="Appearance mode: always dark." meaning="Customize Nadhr: mode_dark">
+        Dark
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_MODE_DEVICE" desc="Appearance mode: follow the operating system." meaning="Customize Nadhr: mode_device">
+        Device
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_COLORS" desc="Label of the color theme swatches." meaning="Customize Nadhr: colors">
+        Color
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_FOLLOW_DEVICE" desc="Toggle: use the accent color of Windows." meaning="Customize Nadhr: follow_device">
+        Follow device colors
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_FOLLOW_DEVICE_DETAIL" desc="Explains the device colors toggle." meaning="Customize Nadhr: follow_device_detail">
+        Use the accent color set in Windows. Your themes stay saved.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_POLICY_COLOR" desc="Shown when the color is set by the organization." meaning="Customize Nadhr: policy_color">
+        Your organization sets the browser color.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_MANAGED" desc="Shown next to a setting locked by the organization." meaning="Customize Nadhr: managed">
+        Managed by your organization
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_CREATE_THEME" desc="Button: create a custom color theme." meaning="Customize Nadhr: create_theme">
+        Create custom theme
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_EDIT_THEME" desc="Button: edit the selected custom theme." meaning="Customize Nadhr: edit_theme">
+        Edit
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_DELETE_THEME" desc="Button: delete a custom theme." meaning="Customize Nadhr: delete_theme">
+        Delete
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_THEME_NAME" desc="Custom theme editor: name field." meaning="Customize Nadhr: theme_name">
+        Name
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_THEME_PRIMARY" desc="Custom theme editor: main color." meaning="Customize Nadhr: theme_primary">
+        Main color
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_THEME_SECONDARY" desc="Custom theme editor: optional second color." meaning="Customize Nadhr: theme_secondary">
+        Second color (optional)
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_THEME_SECONDARY_DETAIL" desc="Explains where the second color is used." meaning="Customize Nadhr: theme_secondary_detail">
+        Used on Nadhr pages. The browser derives its other colors from the main color.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_THEME_STYLE" desc="Custom theme editor: palette style." meaning="Customize Nadhr: theme_style">
+        Style
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_STYLE_TONAL" desc="Palette style: balanced." meaning="Customize Nadhr: style_tonal">
+        Balanced
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_STYLE_NEUTRAL" desc="Palette style: muted." meaning="Customize Nadhr: style_neutral">
+        Muted
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_STYLE_VIBRANT" desc="Palette style: vivid." meaning="Customize Nadhr: style_vibrant">
+        Vivid
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_STYLE_EXPRESSIVE" desc="Palette style: expressive." meaning="Customize Nadhr: style_expressive">
+        Expressive
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_INVALID_COLOR" desc="Error: color is not a valid hex value." meaning="Customize Nadhr: invalid_color">
+        Enter a color like #5B5FC7.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_INVALID_NAME" desc="Error: theme name is empty." meaning="Customize Nadhr: invalid_name">
+        Give the theme a name.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SAVE" desc="Button: save the custom theme." meaning="Customize Nadhr: save">
+        Save
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_CANCEL" desc="Button: cancel editing." meaning="Customize Nadhr: cancel">
+        Cancel
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_PREVIEW" desc="Label of the live preview of a custom theme." meaning="Customize Nadhr: preview">
+        Preview
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_RESET" desc="Button: reset all customization to default." meaning="Customize Nadhr: reset">
+        Reset to default
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_RESET_LAYOUT" desc="Button: reset the options of the selected layout." meaning="Customize Nadhr: reset_layout">
+        Reset layout to default
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_DENSITY" desc="Layout option: tab and toolbar density." meaning="Customize Nadhr: density">
+        Density
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_DENSITY_COMPACT" desc="Density value." meaning="Customize Nadhr: density_compact">
+        Compact
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_DENSITY_COMFORTABLE" desc="Density value." meaning="Customize Nadhr: density_comfortable">
+        Comfortable
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_BOOKMARKS" desc="Layout option: bookmarks bar." meaning="Customize Nadhr: bookmarks">
+        Bookmarks bar
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_BOOKMARKS_ALWAYS" desc="Bookmarks bar value." meaning="Customize Nadhr: bookmarks_always">
+        Always
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_BOOKMARKS_NTP" desc="Bookmarks bar value: only on the New Tab page." meaning="Customize Nadhr: bookmarks_ntp">
+        New Tab only
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_BOOKMARKS_HIDDEN" desc="Bookmarks bar value." meaning="Customize Nadhr: bookmarks_hidden">
+        Hidden
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_HOME" desc="Toolbar button: Home." meaning="Customize Nadhr: home">
+        Home button
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_FORWARD" desc="Toolbar button: Forward." meaning="Customize Nadhr: forward">
+        Forward button
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_WIDTH" desc="Vertical layout option: sidebar width." meaning="Customize Nadhr: width">
+        Sidebar width
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_WIDTH_NARROW" desc="Sidebar width value." meaning="Customize Nadhr: width_narrow">
+        Narrow
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_WIDTH_NORMAL" desc="Sidebar width value." meaning="Customize Nadhr: width_normal">
+        Normal
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_WIDTH_WIDE" desc="Sidebar width value." meaning="Customize Nadhr: width_wide">
+        Wide
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_AUTO_COLLAPSE" desc="Vertical layout option: keep the sidebar collapsed until hovered." meaning="Customize Nadhr: auto_collapse">
+        Collapse the sidebar automatically
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SIDEBAR_SIDE" desc="Vertical layout: explains which side the sidebar is on." meaning="Customize Nadhr: sidebar_side">
+        The sidebar is on the side where reading starts: left in English, right in Arabic.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_AUTO_HIDE" desc="Focus layout option: hide the toolbar until needed." meaning="Customize Nadhr: auto_hide">
+        Hide the toolbar until needed
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_REVEAL_HOVER" desc="Focus layout option: show the toolbar when the pointer reaches the top edge." meaning="Customize Nadhr: reveal_hover">
+        Show it when the pointer reaches the top edge
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_REVEAL_KEYBOARD" desc="Focus layout: keyboard always reveals the toolbar." meaning="Customize Nadhr: reveal_keyboard">
+        The address bar shortcut (Ctrl+L) and keyboard navigation always show it.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_TOOLBAR_DETAIL" desc="Toolbar section explanation." meaning="Customize Nadhr: toolbar_detail">
+        Choose which buttons appear next to the address bar. Back, reload and the site information button always stay.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_TB_DOWNLOADS" desc="Toolbar button: Downloads." meaning="Customize Nadhr: tb_downloads">
+        Downloads
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_TB_BOOKMARKS" desc="Toolbar button: Bookmarks side panel." meaning="Customize Nadhr: tb_bookmarks">
+        Bookmarks
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_TB_READING_LIST" desc="Toolbar button: Reading list side panel." meaning="Customize Nadhr: tb_reading_list">
+        Reading list
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_TB_TAB_SEARCH" desc="Toolbar button: Tab search." meaning="Customize Nadhr: tb_tab_search">
+        Tab search
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_TB_SPLIT" desc="Toolbar button: Split view." meaning="Customize Nadhr: tb_split">
+        Split view
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_TB_TASK_MANAGER" desc="Toolbar button: Task manager." meaning="Customize Nadhr: tb_task_manager">
+        Task manager
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_TB_PRINT" desc="Toolbar button: Print." meaning="Customize Nadhr: tb_print">
+        Print
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_TB_COPY_LINK" desc="Toolbar button: Copy link." meaning="Customize Nadhr: tb_copy_link">
+        Copy link
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHOW_SHORTCUTS" desc="New Tab option: show shortcuts." meaning="Customize Nadhr: show_shortcuts">
+        Show shortcuts
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUTS_MOST_VISITED" desc="Shortcut source: most visited sites." meaning="Customize Nadhr: shortcuts_most_visited">
+        Most visited sites
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUTS_MOST_VISITED_DETAIL" desc="Explains most visited shortcuts." meaning="Customize Nadhr: shortcuts_most_visited_detail">
+        Suggested from your browsing history on this device.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUTS_MINE" desc="Shortcut source: the user's own list." meaning="Customize Nadhr: shortcuts_mine">
+        My shortcuts
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUTS_MINE_DETAIL" desc="Explains my shortcuts." meaning="Customize Nadhr: shortcuts_mine_detail">
+        Websites you choose.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUT_ADD" desc="Button: add a shortcut." meaning="Customize Nadhr: shortcut_add">
+        Add shortcut
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUT_URL" desc="Shortcut editor: address field." meaning="Customize Nadhr: shortcut_url">
+        Address
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUT_TITLE" desc="Shortcut editor: name field." meaning="Customize Nadhr: shortcut_title">
+        Name
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUT_REMOVE" desc="Button: remove a shortcut." meaning="Customize Nadhr: shortcut_remove">
+        Remove
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUT_UP" desc="Button: move a shortcut earlier." meaning="Customize Nadhr: shortcut_up">
+        Move up
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUT_DOWN" desc="Button: move a shortcut later." meaning="Customize Nadhr: shortcut_down">
+        Move down
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_INVALID_URL" desc="Error: shortcut address is not a web address." meaning="Customize Nadhr: invalid_url">
+        Enter a web address starting with https:// or http://.
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SHORTCUTS_FULL" desc="Error: the shortcut list is full." meaning="Customize Nadhr: shortcuts_full">
+        You can have up to 12 shortcuts.
+      </message>
+      <message name="IDS_NADHR_THEME_INDIGO" desc="Name of the Nadhr Indigo color theme preset." meaning="Color theme preset: Nadhr Indigo">
+        Nadhr Indigo
+      </message>
+      <message name="IDS_NADHR_THEME_OCEAN" desc="Name of the Ocean Blue color theme preset." meaning="Color theme preset: Ocean Blue">
+        Ocean Blue
+      </message>
+      <message name="IDS_NADHR_THEME_SLATE" desc="Name of the Slate Blue color theme preset." meaning="Color theme preset: Slate Blue">
+        Slate Blue
+      </message>
+      <message name="IDS_NADHR_THEME_TEAL" desc="Name of the Teal color theme preset." meaning="Color theme preset: Teal">
+        Teal
+      </message>
+      <message name="IDS_NADHR_THEME_EMERALD" desc="Name of the Emerald color theme preset." meaning="Color theme preset: Emerald">
+        Emerald
+      </message>
+      <message name="IDS_NADHR_THEME_FOREST" desc="Name of the Forest Green color theme preset." meaning="Color theme preset: Forest Green">
+        Forest Green
+      </message>
+      <message name="IDS_NADHR_THEME_OLIVE" desc="Name of the Olive color theme preset." meaning="Color theme preset: Olive">
+        Olive
+      </message>
+      <message name="IDS_NADHR_THEME_AMBER" desc="Name of the Amber color theme preset." meaning="Color theme preset: Amber">
+        Amber
+      </message>
+      <message name="IDS_NADHR_THEME_TERRACOTTA" desc="Name of the Terracotta color theme preset." meaning="Color theme preset: Terracotta">
+        Terracotta
+      </message>
+      <message name="IDS_NADHR_THEME_ROSE" desc="Name of the Rose color theme preset." meaning="Color theme preset: Rose">
+        Rose
+      </message>
+      <message name="IDS_NADHR_THEME_BURGUNDY" desc="Name of the Burgundy color theme preset." meaning="Color theme preset: Burgundy">
+        Burgundy
+      </message>
+      <message name="IDS_NADHR_THEME_VIOLET" desc="Name of the Violet color theme preset." meaning="Color theme preset: Violet">
+        Violet
+      </message>
+      <message name="IDS_NADHR_THEME_LAVENDER" desc="Name of the Lavender color theme preset." meaning="Color theme preset: Lavender">
+        Lavender
+      </message>
+      <message name="IDS_NADHR_THEME_GRAPHITE" desc="Name of the Graphite color theme preset." meaning="Color theme preset: Graphite">
+        Graphite
+      </message>
+      <message name="IDS_NADHR_THEME_NEUTRAL" desc="Name of the Neutral Gray color theme preset." meaning="Color theme preset: Neutral Gray">
+        Neutral Gray
+      </message>
+      <message name="IDS_NADHR_THEME_MIDNIGHT" desc="Name of the Midnight Blue color theme preset." meaning="Color theme preset: Midnight Blue">
+        Midnight Blue
+      </message>
+      <message name="IDS_NADHR_CUSTOMIZE_SUBTITLE" desc="Settings &gt; Appearance: what the Customize Nadhr row opens.">
+        Themes, layout, toolbar and New Tab shortcuts
+      </message>
     </messages>
   </release>
 </grit>

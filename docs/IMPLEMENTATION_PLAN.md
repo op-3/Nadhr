@@ -233,3 +233,39 @@ notifications...) stays on in all modes, as does urgent discarding.
   while the page is open; sleeping state and reasons following
   `DiscardsDetailsProviderImpl` (`TabLifecycleUnitExternal`); controls: discard
   now, keep awake (discard exceptions), mode.
+
+## Personalization and advanced features (owner briefs, 2026-12-01)
+
+Audit against Chromium 158.0.8127.88 and ungoogled-chromium 158.0.8127.88-1
+(source read through gitiles; nothing in ungoogled's patches disables the
+features marked "exists"). Rule: reuse what exists, build only the gaps.
+
+| Feature | In Chromium 158 | Nadhr work |
+|---|---|---|
+| Light / Dark / Device | `ThemeService::SetBrowserColorScheme`, pref `browser.theme.color_scheme2` (default System), live | Customize Nadhr control |
+| Color themes | One seed color + `BrowserColorVariant` (tonal spot, neutral, vibrant, expressive) through Material dynamic color (`ui/color/dynamic_color`), prefs `browser.theme.user_color2` / `color_variant2` / `is_grayscale2`, live; policy `BrowserThemeColor` overrides | 16 presets (seed + variant), custom themes saved in `nadhr.theme.custom`, default Nadhr Indigo (`theme/default-theme.patch`). No second seed exists: the optional second color is used on Nadhr pages only |
+| Follow device colors | `ThemeService::UseDeviceTheme` on Windows (WinRT UISettings / DWM registry, change events, no polling); not on Linux | Toggle on Windows; hidden elsewhere |
+| Toolbar buttons | `PinnedToolbarActionsModel` (`toolbar.pinned_actions`), `browser.show_home_button`, `show_forward_button`, `pin_split_tab_button`, `tab_search.pinned_to_tabstrip` | Toolbar section; home/forward stored per layout. No pref hides Reload (it stays) |
+| Vertical tabs | Width 126-400 px (`vertical_tabs.uncollapsed_width`), collapse, expand on hover; always on the leading side | Width and auto-collapse options; left/right placement not available (leading side: right in Arabic) |
+| New Tab shortcuts | `ntp_tiles` custom links / most visited (GN-restricted prefs) | Nadhr NTP: `nadhr.ntp.*` (visible, most visited or my shortcuts, list of up to 12) |
+| Split view | Yes, on by default: `IDC_NEW_SPLIT_TAB` (Alt+Shift+N), tab menu, resizable divider (`multi_contents_resize_area`), saved in sessions | Verify in all five layouts |
+| Tab hover previews | Yes (`kTabHoverCardImages`, Windows/Linux); discarded tabs never reload for a thumbnail | Keep; toggle later |
+| Session restore | Progressive (`background_tab_loading_policy`: 1-4 parallel loads, memory floor) | Nothing to add |
+| Profile switcher | Yes (profile menu, picker: create, rename, avatar, switch) | Hide Google-account parts that cannot work |
+| Auto Picture-in-Picture | Site-requested auto-PiP (content setting, default Ask); browser-initiated is experimental | Off-by-default setting enabling Chromium's own |
+| Tab suspension | Discard protections in `discard_eligibility_policy.cc`; no tab-menu command | "Suspend tab" via those checks |
+| Copy tab URLs | Active tab only (`IDC_COPY_URL`) | Selected / all tabs: new |
+| Quick Switcher | Tab Search (Ctrl+Shift+A), omnibox @tabs @bookmarks @history; Ctrl+K = focus search | Command palette: new (takes Ctrl+K) |
+| Custom shortcuts | None on Windows/Linux | New |
+| Workspaces | None (saved tab groups exist) | New, on saved tab groups |
+| Privacy Dashboard | None | New |
+| Secure updates | None in ungoogled | Design on the existing TUF client; production keys, code signing and hosting are external dependencies |
+| uBO CNAME uncloaking | No canonical-name DNS API for extensions; Helium patches //net, the network service and the extension renderer | Deferred until the integration build is green; then own patch with a proxy gate and DoH respected |
+
+Customize Nadhr (implemented, patch-validated): `shared/customize_panel.js`
+(modal side sheet, lazy) + `nadhr::CustomizeHandler` (validates every value,
+refuses policy-managed settings, pushes state to every open panel and the
+New Tab page). Hosts: Settings > Appearance (row) and the New Tab page
+(button). Per-layout options live in `nadhr.layout_options` (one entry per
+layout; Reset layout removes one entry) and are applied by
+LayoutController / FocusToolbarController.

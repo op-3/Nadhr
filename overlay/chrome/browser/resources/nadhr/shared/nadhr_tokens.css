@@ -15,7 +15,7 @@
   color-scheme: light dark;
 
   /* Colour: Nadhr fallbacks, light. */
-  --nadhr-fallback-accent: #0b6f6a;
+  --nadhr-fallback-accent: #5b5fc7;  /* Nadhr Indigo, the default theme */
   --nadhr-fallback-on-accent: #ffffff;
   --nadhr-fallback-surface: #f7f8f8;
   --nadhr-fallback-surface-raised: #ffffff;
@@ -75,8 +75,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --nadhr-fallback-accent: #4fd1c5;
-    --nadhr-fallback-on-accent: #00201e;
+    --nadhr-fallback-accent: #b9bdff;
+    --nadhr-fallback-on-accent: #1a1d5c;
     --nadhr-fallback-surface: #121515;
     --nadhr-fallback-surface-raised: #1b1f1f;
     --nadhr-fallback-surface-sunken: #0d0f0f;
