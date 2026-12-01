@@ -200,7 +200,10 @@ def resync(tree, layers, new_state, overlay=None):
              *[f'--include={f}' for f in targets], '-'],
             cwd=tree, input=data, capture_output=True, check=False)
         if result.returncode != 0:
+            ends = {f: (Path(tree) / f).read_bytes().count(bytes([13, 10]))
+                    for f in targets if (Path(tree) / f).exists()}
             raise SeedRequired(f'{patch["id"]} does not apply incrementally: '
-                               f'{result.stderr.decode(errors="replace").strip()}')
+                               f'{result.stderr.decode(errors="replace").strip()} '
+                               f'(CRLF lines per file after reset: {ends})')
     write_state(tree, new_state)
     return sorted(files | set(copy) | set(delete))

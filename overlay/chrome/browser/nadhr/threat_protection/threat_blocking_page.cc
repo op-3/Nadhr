@@ -15,6 +15,7 @@
 #include "chrome/common/webui_url_constants.h"
 #include "chrome/grit/nadhr_strings.h"
 #include "components/security_interstitials/core/controller_client.h"
+#include "components/security_interstitials/content/settings_page_helper.h"
 #include "components/security_interstitials/core/metrics_helper.h"
 #include "content/public/browser/browser_context.h"
 #include "content/public/browser/web_contents.h"
