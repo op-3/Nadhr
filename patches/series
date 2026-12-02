@@ -22,3 +22,4 @@ nadhr/screenshot/context-menu.patch
 nadhr/threat_protection/installer-lists.patch
 nadhr/layout/focus-toolbar.patch
 nadhr/linux/install-identity.patch
+nadhr/quick_switcher/quick-switcher.patch

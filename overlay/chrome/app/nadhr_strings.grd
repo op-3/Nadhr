@@ -834,6 +834,75 @@
       <message name="IDS_NADHR_TAB_SUSPEND_TABS" desc="Tab context menu: suspend the selected tabs to free memory." meaning="Tab context menu: Suspend tabs">
         Suspend tabs
       </message>
+      <message name="IDS_NADHR_QS_PLACEHOLDER" desc="Quick Switcher: search field placeholder." meaning="Quick Switcher: Search tabs, bookmarks, history and commands">
+        Search tabs, bookmarks, history and commands
+      </message>
+      <message name="IDS_NADHR_QS_TITLE" desc="Quick Switcher: accessible name of the dialog." meaning="Quick Switcher: Quick Switcher">
+        Quick Switcher
+      </message>
+      <message name="IDS_NADHR_QS_GROUP_COMMANDS" desc="Quick Switcher: heading of browser commands." meaning="Quick Switcher: Commands">
+        Commands
+      </message>
+      <message name="IDS_NADHR_QS_GROUP_TABS" desc="Quick Switcher: heading of open tabs." meaning="Quick Switcher: Open tabs">
+        Open tabs
+      </message>
+      <message name="IDS_NADHR_QS_GROUP_TAB_GROUPS" desc="Quick Switcher: heading of tab groups." meaning="Quick Switcher: Tab groups">
+        Tab groups
+      </message>
+      <message name="IDS_NADHR_QS_GROUP_BOOKMARKS" desc="Quick Switcher: heading of bookmarks." meaning="Quick Switcher: Bookmarks">
+        Bookmarks
+      </message>
+      <message name="IDS_NADHR_QS_GROUP_HISTORY" desc="Quick Switcher: heading of history results." meaning="Quick Switcher: History">
+        History
+      </message>
+      <message name="IDS_NADHR_QS_NO_RESULTS" desc="Quick Switcher: nothing matches the typed text." meaning="Quick Switcher: No matches">
+        No matches
+      </message>
+      <message name="IDS_NADHR_QS_CMD_NEW_TAB" desc="Quick Switcher command." meaning="Quick Switcher: New tab">
+        New tab
+      </message>
+      <message name="IDS_NADHR_QS_CMD_NEW_WINDOW" desc="Quick Switcher command." meaning="Quick Switcher: New window">
+        New window
+      </message>
+      <message name="IDS_NADHR_QS_CMD_REOPEN_TAB" desc="Quick Switcher command." meaning="Quick Switcher: Reopen closed tab">
+        Reopen closed tab
+      </message>
+      <message name="IDS_NADHR_QS_CMD_CLOSE_TAB" desc="Quick Switcher command." meaning="Quick Switcher: Close tab">
+        Close tab
+      </message>
+      <message name="IDS_NADHR_QS_CMD_SETTINGS" desc="Quick Switcher command." meaning="Quick Switcher: Open Settings">
+        Open Settings
+      </message>
+      <message name="IDS_NADHR_QS_CMD_CUSTOMIZE" desc="Quick Switcher command." meaning="Quick Switcher: Customize Nadhr">
+        Customize Nadhr
+      </message>
+      <message name="IDS_NADHR_QS_CMD_DOWNLOADS" desc="Quick Switcher command." meaning="Quick Switcher: Open Downloads">
+        Open Downloads
+      </message>
+      <message name="IDS_NADHR_QS_CMD_HISTORY" desc="Quick Switcher command." meaning="Quick Switcher: Open History">
+        Open History
+      </message>
+      <message name="IDS_NADHR_QS_CMD_PERFORMANCE" desc="Quick Switcher command." meaning="Quick Switcher: Open Performance Center">
+        Open Performance Center
+      </message>
+      <message name="IDS_NADHR_QS_CMD_TASK_MANAGER" desc="Quick Switcher command." meaning="Quick Switcher: Open Task Manager">
+        Open Task Manager
+      </message>
+      <message name="IDS_NADHR_QS_CMD_SCREENSHOT" desc="Quick Switcher command." meaning="Quick Switcher: Take screenshot">
+        Take screenshot
+      </message>
+      <message name="IDS_NADHR_QS_CMD_SPLIT" desc="Quick Switcher command: open a split view." meaning="Quick Switcher: New split view">
+        New split view
+      </message>
+      <message name="IDS_NADHR_QS_CMD_VERTICAL_TABS" desc="Quick Switcher command." meaning="Quick Switcher: Show or hide vertical tabs">
+        Show or hide vertical tabs
+      </message>
+      <message name="IDS_NADHR_QS_CMD_SUSPEND" desc="Quick Switcher command: suspend background tabs of the window." meaning="Quick Switcher: Suspend background tabs">
+        Suspend background tabs
+      </message>
+      <message name="IDS_NADHR_QS_CMD_LAYOUT" desc="Quick Switcher command: switch to a browser layout (Classic, Dynamic, Compact, Vertical or Focus).">
+        Layout: <ph name="LAYOUT"><ex>Compact</ex>$1</ph>
+      </message>
     </messages>
   </release>
 </grit>

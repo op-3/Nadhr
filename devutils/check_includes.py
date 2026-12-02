@@ -24,7 +24,9 @@ INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
 CPP = ('.h', '.cc', '.mm', '.cpp')
 GENERATED = (re.compile(r'(^|/)grit/'), re.compile(r'\.mojom[-a-z]*\.h$'),
              re.compile(r'buildflags\.h$'), re.compile(r'_jni\.h$'),
-             re.compile(r'\.pb\.h$'))
+             re.compile(r'\.pb\.h$'),
+             # aggregate_vector_icons output (components/vector_icons/BUILD.gn).
+             re.compile(r'(^|/)vector_icons/vector_icons\.h$'))
 
 # Separate repositories pulled in by DEPS: not visible in chromium/src gitiles.
 EXTERNAL = ('third_party/skia/', 'v8/', 'third_party/webrtc/', 'third_party/boringssl/src/',

@@ -2132,5 +2132,142 @@
     "en": "Suspend tabs",
     "ar": "تعليق علامات التبويب",
     "meaning": "Tab context menu: Suspend tabs"
+  },
+  "IDS_NADHR_QS_PLACEHOLDER": {
+    "desc": "Quick Switcher: search field placeholder.",
+    "en": "Search tabs, bookmarks, history and commands",
+    "ar": "ابحث في علامات التبويب والإشارات المرجعية والسجل والأوامر",
+    "meaning": "Quick Switcher: Search tabs, bookmarks, history and commands"
+  },
+  "IDS_NADHR_QS_TITLE": {
+    "desc": "Quick Switcher: accessible name of the dialog.",
+    "en": "Quick Switcher",
+    "ar": "المبدّل السريع",
+    "meaning": "Quick Switcher: Quick Switcher"
+  },
+  "IDS_NADHR_QS_GROUP_COMMANDS": {
+    "desc": "Quick Switcher: heading of browser commands.",
+    "en": "Commands",
+    "ar": "الأوامر",
+    "meaning": "Quick Switcher: Commands"
+  },
+  "IDS_NADHR_QS_GROUP_TABS": {
+    "desc": "Quick Switcher: heading of open tabs.",
+    "en": "Open tabs",
+    "ar": "علامات التبويب المفتوحة",
+    "meaning": "Quick Switcher: Open tabs"
+  },
+  "IDS_NADHR_QS_GROUP_TAB_GROUPS": {
+    "desc": "Quick Switcher: heading of tab groups.",
+    "en": "Tab groups",
+    "ar": "مجموعات علامات التبويب",
+    "meaning": "Quick Switcher: Tab groups"
+  },
+  "IDS_NADHR_QS_GROUP_BOOKMARKS": {
+    "desc": "Quick Switcher: heading of bookmarks.",
+    "en": "Bookmarks",
+    "ar": "الإشارات المرجعية",
+    "meaning": "Quick Switcher: Bookmarks"
+  },
+  "IDS_NADHR_QS_GROUP_HISTORY": {
+    "desc": "Quick Switcher: heading of history results.",
+    "en": "History",
+    "ar": "السجل",
+    "meaning": "Quick Switcher: History"
+  },
+  "IDS_NADHR_QS_NO_RESULTS": {
+    "desc": "Quick Switcher: nothing matches the typed text.",
+    "en": "No matches",
+    "ar": "لا توجد نتائج",
+    "meaning": "Quick Switcher: No matches"
+  },
+  "IDS_NADHR_QS_CMD_NEW_TAB": {
+    "desc": "Quick Switcher command.",
+    "en": "New tab",
+    "ar": "علامة تبويب جديدة",
+    "meaning": "Quick Switcher: New tab"
+  },
+  "IDS_NADHR_QS_CMD_NEW_WINDOW": {
+    "desc": "Quick Switcher command.",
+    "en": "New window",
+    "ar": "نافذة جديدة",
+    "meaning": "Quick Switcher: New window"
+  },
+  "IDS_NADHR_QS_CMD_REOPEN_TAB": {
+    "desc": "Quick Switcher command.",
+    "en": "Reopen closed tab",
+    "ar": "إعادة فتح علامة التبويب المغلقة",
+    "meaning": "Quick Switcher: Reopen closed tab"
+  },
+  "IDS_NADHR_QS_CMD_CLOSE_TAB": {
+    "desc": "Quick Switcher command.",
+    "en": "Close tab",
+    "ar": "إغلاق علامة التبويب",
+    "meaning": "Quick Switcher: Close tab"
+  },
+  "IDS_NADHR_QS_CMD_SETTINGS": {
+    "desc": "Quick Switcher command.",
+    "en": "Open Settings",
+    "ar": "فتح الإعدادات",
+    "meaning": "Quick Switcher: Open Settings"
+  },
+  "IDS_NADHR_QS_CMD_CUSTOMIZE": {
+    "desc": "Quick Switcher command.",
+    "en": "Customize Nadhr",
+    "ar": "تخصيص نظر",
+    "meaning": "Quick Switcher: Customize Nadhr"
+  },
+  "IDS_NADHR_QS_CMD_DOWNLOADS": {
+    "desc": "Quick Switcher command.",
+    "en": "Open Downloads",
+    "ar": "فتح التنزيلات",
+    "meaning": "Quick Switcher: Open Downloads"
+  },
+  "IDS_NADHR_QS_CMD_HISTORY": {
+    "desc": "Quick Switcher command.",
+    "en": "Open History",
+    "ar": "فتح السجل",
+    "meaning": "Quick Switcher: Open History"
+  },
+  "IDS_NADHR_QS_CMD_PERFORMANCE": {
+    "desc": "Quick Switcher command.",
+    "en": "Open Performance Center",
+    "ar": "فتح مركز الأداء",
+    "meaning": "Quick Switcher: Open Performance Center"
+  },
+  "IDS_NADHR_QS_CMD_TASK_MANAGER": {
+    "desc": "Quick Switcher command.",
+    "en": "Open Task Manager",
+    "ar": "فتح إدارة المهام",
+    "meaning": "Quick Switcher: Open Task Manager"
+  },
+  "IDS_NADHR_QS_CMD_SCREENSHOT": {
+    "desc": "Quick Switcher command.",
+    "en": "Take screenshot",
+    "ar": "التقاط لقطة شاشة",
+    "meaning": "Quick Switcher: Take screenshot"
+  },
+  "IDS_NADHR_QS_CMD_SPLIT": {
+    "desc": "Quick Switcher command: open a split view.",
+    "en": "New split view",
+    "ar": "عرض مقسّم جديد",
+    "meaning": "Quick Switcher: New split view"
+  },
+  "IDS_NADHR_QS_CMD_VERTICAL_TABS": {
+    "desc": "Quick Switcher command.",
+    "en": "Show or hide vertical tabs",
+    "ar": "إظهار علامات التبويب العمودية أو إخفاؤها",
+    "meaning": "Quick Switcher: Show or hide vertical tabs"
+  },
+  "IDS_NADHR_QS_CMD_SUSPEND": {
+    "desc": "Quick Switcher command: suspend background tabs of the window.",
+    "en": "Suspend background tabs",
+    "ar": "تعليق علامات التبويب في الخلفية",
+    "meaning": "Quick Switcher: Suspend background tabs"
+  },
+  "IDS_NADHR_QS_CMD_LAYOUT": {
+    "desc": "Quick Switcher command: switch to a browser layout (Classic, Dynamic, Compact, Vertical or Focus).",
+    "en": "Layout: <ph name=\"LAYOUT\"><ex>Compact</ex>$1</ph>",
+    "ar": "التخطيط: <ph name=\"LAYOUT\"/>"
   }
 }

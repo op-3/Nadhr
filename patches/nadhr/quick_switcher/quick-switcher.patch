@@ -1,0 +1,79 @@
+# Nadhr: Quick Switcher on Ctrl+K (IDC_NADHR_QUICK_SWITCHER): one search
+# over commands, open tabs, tab groups, bookmarks and history, native Views
+# (chrome/browser/nadhr/quick_switcher). Ctrl+E still focuses the address bar
+# for searching.
+
+--- a/chrome/app/chrome_command_ids.h
++++ b/chrome/app/chrome_command_ids.h
+@@ -285,6 +285,8 @@
+ #define IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_ELEMENT 52422
+ #define IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_VISIBLE 52423
+ #define IDC_CONTENT_CONTEXT_NADHR_SCREENSHOT_FULL_PAGE 52424
++// Nadhr Quick Switcher (chrome/browser/nadhr/quick_switcher).
++#define IDC_NADHR_QUICK_SWITCHER 52430
+ #define IDC_REPORT_UNSAFE_SITE 40302
+ #define IDC_SHOW_READING_MODE_KEYBOARD 40303
+ #define IDC_SHOW_TABS_FROM_OTHER_DEVICES_SIDE_PANEL 40304
+--- a/chrome/browser/ui/accelerator_table.cc
++++ b/chrome/browser/ui/accelerator_table.cc
+@@ -138,7 +138,8 @@
+     {ui::VKEY_B, ui::EF_SHIFT_DOWN | ui::EF_ALT_DOWN, IDC_FOCUS_BOOKMARKS},
+     {ui::VKEY_D, ui::EF_ALT_DOWN, IDC_FOCUS_LOCATION},
+     {ui::VKEY_E, ui::EF_CONTROL_DOWN, IDC_FOCUS_SEARCH},
+-    {ui::VKEY_K, ui::EF_CONTROL_DOWN, IDC_FOCUS_SEARCH},
++    // Nadhr: Ctrl+K opens the Quick Switcher; Ctrl+E still focuses search.
++    {ui::VKEY_K, ui::EF_CONTROL_DOWN, IDC_NADHR_QUICK_SWITCHER},
+     {ui::VKEY_T, ui::EF_SHIFT_DOWN | ui::EF_ALT_DOWN, IDC_FOCUS_TOOLBAR},
+     {ui::VKEY_RIGHT, ui::EF_ALT_DOWN, IDC_FORWARD},
+     {ui::VKEY_RIGHT, ui::EF_ALTGR_DOWN, IDC_FORWARD},
+--- a/chrome/browser/ui/browser_command_controller.cc
++++ b/chrome/browser/ui/browser_command_controller.cc
+@@ -62,6 +62,7 @@
+ #include "chrome/browser/ui/actions/command_action_updater.h"
+ #include "chrome/browser/ui/browser_actions.h"
+ #include "chrome/browser/ui/browser_commands.h"
++#include "chrome/browser/nadhr/quick_switcher/quick_switcher.h"
+ #include "chrome/browser/ui/browser_element_identifiers.h"
+ #include "chrome/browser/ui/browser_select_file_dialog_controller.h"
+ #include "chrome/browser/ui/browser_window.h"
+@@ -1217,6 +1218,9 @@
+     case IDC_TASK_MANAGER:
+       OpenTaskManager(browser_);
+       break;
++    case IDC_NADHR_QUICK_SWITCHER:
++      nadhr::ShowQuickSwitcher(browser_);
++      break;
+     case IDC_TASK_MANAGER_APP_MENU:
+       OpenTaskManager(browser_, task_manager::StartAction::kMoreTools);
+       break;
+@@ -1924,6 +1928,8 @@
+ #endif
+   command_updater_->UpdateCommandEnabled(IDC_TASK_MANAGER,
+                                          CanOpenTaskManager());
++  command_updater_->UpdateCommandEnabled(IDC_NADHR_QUICK_SWITCHER,
++                                         browser_->is_type_normal());
+   command_updater_->UpdateCommandEnabled(IDC_TASK_MANAGER_APP_MENU,
+                                          CanOpenTaskManager());
+   command_updater_->UpdateCommandEnabled(IDC_TASK_MANAGER_SHORTCUT,
+--- a/chrome/browser/ui/views/frame/BUILD.gn
++++ b/chrome/browser/ui/views/frame/BUILD.gn
+@@ -753,11 +753,19 @@
+   sources = [
+     "//chrome/browser/nadhr/layout/focus_toolbar_controller.cc",
+     "//chrome/browser/nadhr/layout/focus_toolbar_controller.h",
++    "//chrome/browser/nadhr/quick_switcher/quick_switcher.h",
++    "//chrome/browser/nadhr/quick_switcher/quick_switcher_view.cc",
+     "browser_view.cc",
+   ]
+   public_deps = [ ":browser_view_header" ]
+   deps = [
++    "//chrome/app:nadhr_strings",
+     "//chrome/browser/nadhr:prefs",
++    "//components/bookmarks/browser",
++    "//components/favicon/content",
++    "//components/history/core/browser",
++    "//components/query_parser",
++    "//components/vector_icons",
+     ":app_menu_button",
+     ":browser_frame_view",
+     ":browser_native_widget",
