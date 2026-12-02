@@ -190,7 +190,7 @@ class Updater {
   void ScheduleNext() {
     // Jitter spreads load on the mirror.
     const base::TimeDelta delay =
-        kUpdateInterval + base::Minutes(base::RandInt(0, 60));
+        kUpdateInterval + base::RandTimeDeltaUpTo(base::Minutes(60));
     timer_.Start(FROM_HERE, delay, base::BindOnce(&Updater::Run, base::Unretained(this)));
   }
 
