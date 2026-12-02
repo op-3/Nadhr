@@ -164,6 +164,12 @@ async function run() {
         throw new Error('The restored dev tree cannot be updated incrementally (see log). ' +
                         'Run build-dev with seed=true.');
     } else {
+        if (mode === 'release' && fs.existsSync(`${BUILD}\\src\\.nadhr-tree-state.json`)) {
+            // Keep what this stage compiled (ninja -k 0 went as far as it could), so
+            // a fixed commit resumes from here with resume_run instead of a new build.
+            const archive = await archiveTree(`${WORK}\\artifacts`);
+            await uploadWithRetry(artifact, stateArtifact, [archive], WORK, 2);
+        }
         throw new Error(`Build failed with exit code ${retCode}`);
     }
 }
