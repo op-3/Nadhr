@@ -28,15 +28,15 @@
      ":renderer_context_menu",
      "//base",
      "//base:i18n",
-@@ -328,6 +329,8 @@
-     testonly = true
- 
-     sources = [
-+    "//chrome/browser/nadhr/screenshot/screenshot.cc",
-+    "//chrome/browser/nadhr/screenshot/screenshot.h",
-       "context_menu_content_type_read_anything_unittest.cc",
-       "context_menu_content_type_unittest.cc",
-       "render_view_context_menu_unittest.cc",
+@@ -107,6 +108,8 @@
+       "context_menu_content_type_read_anything.h",
+       "dictation_menu_observer.cc",
+       "link_to_text_menu_observer.cc",
++      "//chrome/browser/nadhr/screenshot/screenshot.cc",
++      "//chrome/browser/nadhr/screenshot/screenshot.h",
+       "render_view_context_menu.cc",
+       "spelling_bubble_model.cc",
+       "spelling_menu_observer.cc",
 --- a/chrome/browser/renderer_context_menu/render_view_context_menu.cc
 +++ b/chrome/browser/renderer_context_menu/render_view_context_menu.cc
 @@ -3,6 +3,9 @@
