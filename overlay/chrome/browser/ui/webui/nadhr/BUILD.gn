@@ -42,6 +42,7 @@ source_set("nadhr") {
     "//chrome/browser/nadhr:prefs",
     "//chrome/browser/performance_manager",
     "//chrome/browser/profiles:profile",
+    "//chrome/browser/resource_coordinator:mojo_bindings",
     "//chrome/browser/resources/nadhr:resources",
     "//chrome/browser/search_engines",
     "//chrome/browser/task_manager",

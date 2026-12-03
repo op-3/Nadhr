@@ -164,21 +164,28 @@
    }
  
    protected onThemeClick_() {
-@@ -765,6 +844,17 @@
+@@ -762,9 +841,24 @@
+   }
+ }
+ 
++// Nadhr: plain JS elements (chrome/browser/resources/nadhr/shared) created by
++// this page.
++interface NadhrLayoutPickerElement extends HTMLElement {
++  strings: {[key: string]: string};
++  value: number;
++  disabled: boolean;
++}
++
++interface NadhrCustomizePanelElement extends HTMLElement {
++  proxy: unknown;
++  open(): Promise<void>;
++}
++
  declare global {
    interface HTMLElementTagNameMap {
      'settings-appearance-page': SettingsAppearancePageElement;
-+    // Nadhr: plain JS elements (chrome/browser/resources/nadhr/shared), typed
-+    // here for the template's property bindings.
-+    'nadhr-layout-picker': HTMLElement&{
-+      strings: {[key: string]: string},
-+      value: number,
-+      disabled: boolean,
-+    };
-+    'nadhr-customize-panel': HTMLElement&{
-+      proxy: unknown,
-+      open(): Promise<void>,
-+    };
++    'nadhr-layout-picker': NadhrLayoutPickerElement;
++    'nadhr-customize-panel': NadhrCustomizePanelElement;
    }
  }
  
@@ -204,7 +211,7 @@
  import type {Route, SettingsRoutes} from '../router.js';
  import {combineSearchResults} from '../search_settings.js';
  
-@@ -45,6 +45,52 @@
+@@ -45,6 +45,59 @@
  import {getHtml} from './settings_main.html.js';
  import type {SettingsPlugin} from './settings_plugin.js';
  
@@ -254,10 +261,17 @@
 +    ...item('about', 'About', routes.ABOUT, true),
 +  ];
 +}
++
++// The home page element (plain JS, chrome/browser/resources/nadhr/shared).
++interface NadhrSettingsHomeElement extends HTMLElement {
++  heading: string;
++  subtitle: string;
++  items: NadhrHomeItem[];
++}
  
  export interface SearchFinishedDetail {
    query: string;
-@@ -122,6 +168,11 @@
+@@ -122,6 +175,11 @@
  
      // Request loading of the lazy loaded module within an idle callback.
      requestIdleCallback(() => ensureLazyLoaded());
@@ -269,7 +283,7 @@
    }
  
    override disconnectedCallback() {
-@@ -147,6 +198,20 @@
+@@ -147,6 +205,20 @@
    override updated(changedProperties: PropertyValues<this>) {
      super.updated(changedProperties);
  
@@ -290,7 +304,7 @@
      const changedPrivateProperties =
          changedProperties as Map<PropertyKey, unknown>;
      if (changedPrivateProperties.has('inSearchMode_')) {
-@@ -163,8 +228,9 @@
+@@ -163,8 +235,9 @@
        ensureLazyLoaded();
      }
  
@@ -302,7 +316,7 @@
  
      if (this.lastRoute_ === effectiveRoute) {
        // Nothing to do.
-@@ -182,7 +248,8 @@
+@@ -182,7 +255,8 @@
        return;
      }
  
@@ -312,7 +326,7 @@
      const sectionElement = this.$.switcher.querySelector(`#${newSection}`);
      assert(sectionElement);
      await this.$.switcher.switchView(
-@@ -291,6 +358,13 @@
+@@ -291,6 +365,13 @@
      this.eventTracker_.add(this.$.switcher, 'change', notifyInteraction);
    }
  
@@ -326,17 +340,11 @@
    protected renderPlugin_(route: Route): boolean {
      return this.hasSearched_ || this.renderedRoutes_.has(route);
    }
-@@ -323,6 +397,13 @@
+@@ -323,6 +404,7 @@
  declare global {
    interface HTMLElementTagNameMap {
      'settings-main': SettingsMainElement;
-+    // Nadhr: plain JS element (chrome/browser/resources/nadhr/shared), typed
-+    // here for the template's property bindings.
-+    'nadhr-settings-home': HTMLElement&{
-+      heading: string,
-+      subtitle: string,
-+      items: NadhrHomeItem[],
-+    };
++    'nadhr-settings-home': NadhrSettingsHomeElement;
    }
  }
  
