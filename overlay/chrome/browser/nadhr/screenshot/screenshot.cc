@@ -22,6 +22,7 @@
 #include "base/strings/string_view_util.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
+#include "base/task/sequenced_task_runner.h"
 #include "base/task/thread_pool.h"
 #include "base/time/time.h"
 #include "base/values.h"
@@ -56,6 +57,7 @@
 #include "ui/views/controls/button/md_text_button.h"
 #include "ui/views/controls/image_view.h"
 #include "ui/views/layout/fill_layout.h"
+#include "ui/views/widget/widget.h"
 #include "ui/views/window/dialog_delegate.h"
 
 namespace nadhr::screenshot {
@@ -105,23 +107,34 @@ void CopyToClipboard(const SkBitmap& bitmap) {
 }
 
 // The preview: the captured image with Download PNG (default), Copy and
-// Cancel. Escape cancels.
-class PreviewDialog : public views::DialogDelegateView {
+// Cancel. Escape cancels. DialogDelegateView cannot be subclassed outside its
+// friend list, so this owns a DialogDelegate and its client-owned widget, and
+// deletes itself after the dialog closes.
+class PreviewDialog {
  public:
-  PreviewDialog(Profile* profile, SkBitmap bitmap)
+  static void Show(Profile* profile, SkBitmap bitmap, content::WebContents* contents) {
+    new PreviewDialog(profile, std::move(bitmap), contents);
+  }
+  PreviewDialog(const PreviewDialog&) = delete;
+  PreviewDialog& operator=(const PreviewDialog&) = delete;
+  ~PreviewDialog() = default;
+
+ private:
+  PreviewDialog(Profile* profile, SkBitmap bitmap, content::WebContents* contents)
       : profile_(profile->GetWeakPtr()), bitmap_(std::move(bitmap)) {
-    SetTitle(l10n_util::GetStringUTF16(IDS_NADHR_SCREENSHOT_PREVIEW_TITLE));
-    SetModalType(ui::mojom::ModalType::kChild);
-    SetShowCloseButton(true);
-    SetButtonLabel(ui::mojom::DialogButton::kOk,
-                   l10n_util::GetStringUTF16(IDS_NADHR_SCREENSHOT_DOWNLOAD));
-    SetAcceptCallback(base::BindOnce(&PreviewDialog::Download, base::Unretained(this)));
-    SetExtraView(std::make_unique<views::MdTextButton>(
+    delegate_.SetTitle(l10n_util::GetStringUTF16(IDS_NADHR_SCREENSHOT_PREVIEW_TITLE));
+    delegate_.SetModalType(ui::mojom::ModalType::kChild);
+    delegate_.SetShowCloseButton(true);
+    delegate_.SetOwnershipOfNewWidget(views::Widget::InitParams::CLIENT_OWNS_WIDGET);
+    delegate_.SetButtonLabel(ui::mojom::DialogButton::kOk,
+                             l10n_util::GetStringUTF16(IDS_NADHR_SCREENSHOT_DOWNLOAD));
+    delegate_.SetAcceptCallback(
+        base::BindOnce(&PreviewDialog::Download, base::Unretained(this)));
+    delegate_.SetExtraView(std::make_unique<views::MdTextButton>(
         base::BindRepeating(&PreviewDialog::Copy, base::Unretained(this)),
         l10n_util::GetStringUTF16(IDS_NADHR_SCREENSHOT_COPY)));
 
-    SetLayoutManager(std::make_unique<views::FillLayout>());
-    auto* image = AddChildView(std::make_unique<views::ImageView>());
+    auto image = std::make_unique<views::ImageView>();
     image->SetImage(ui::ImageModel::FromImageSkia(
         gfx::ImageSkia::CreateFrom1xBitmap(bitmap_)));
     const double scale =
@@ -131,9 +144,14 @@ class PreviewDialog : public views::DialogDelegateView {
                                   std::max(1, int(bitmap_.height() * scale))));
     image->GetViewAccessibility().SetName(
         l10n_util::GetStringUTF16(IDS_NADHR_SCREENSHOT_PREVIEW_TITLE));
+    delegate_.SetContentsView(std::move(image));
+
+    widget_ = constrained_window::ShowWebModalDialogViewsOwned(
+        &delegate_, contents, views::Widget::InitParams::CLIENT_OWNS_WIDGET);
+    widget_->MakeCloseSynchronous(
+        base::BindOnce(&PreviewDialog::OnClosed, base::Unretained(this)));
   }
 
- private:
   void Download() {
     if (profile_) {
       SavePng(profile_.get(), bitmap_);
@@ -142,13 +160,20 @@ class PreviewDialog : public views::DialogDelegateView {
 
   void Copy() {
     CopyToClipboard(bitmap_);
-    if (GetWidget()) {
-      GetWidget()->Close();
-    }
+    widget_->Close();
+  }
+
+  // Destroyed later, not inside the button or key handler that closed it.
+  void OnClosed(views::Widget::ClosedReason) {
+    widget_->Hide();
+    base::SequencedTaskRunner::GetCurrentDefault()->DeleteSoon(FROM_HERE, this);
   }
 
   base::WeakPtr<Profile> profile_;
   const SkBitmap bitmap_;
+  // Declared before the widget: the widget is destroyed first.
+  views::DialogDelegate delegate_;
+  std::unique_ptr<views::Widget> widget_;
 };
 
 // One screenshot in progress for a tab.
@@ -211,8 +236,7 @@ class Session : public content::WebContentsUserData<Session>,
     Detach();
     if (bitmap && !bitmap->drawsNothing() && contents) {
       Profile* profile = Profile::FromBrowserContext(contents->GetBrowserContext());
-      constrained_window::ShowWebModalDialogViews(
-          new PreviewDialog(profile, std::move(*bitmap)), contents);
+      PreviewDialog::Show(profile, std::move(*bitmap), contents);
     }
     if (contents) {
       contents->RemoveUserData(UserDataKey());  // Deletes this.
