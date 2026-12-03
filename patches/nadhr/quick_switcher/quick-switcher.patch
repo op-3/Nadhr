@@ -51,7 +51,7 @@
    command_updater_->UpdateCommandEnabled(IDC_TASK_MANAGER,
                                           CanOpenTaskManager());
 +  command_updater_->UpdateCommandEnabled(IDC_NADHR_QUICK_SWITCHER,
-+                                         browser_->is_type_normal());
++      browser_->GetType() == BrowserWindowInterface::TYPE_NORMAL);
    command_updater_->UpdateCommandEnabled(IDC_TASK_MANAGER_APP_MENU,
                                           CanOpenTaskManager());
    command_updater_->UpdateCommandEnabled(IDC_TASK_MANAGER_SHORTCUT,

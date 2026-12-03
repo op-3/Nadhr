@@ -13,6 +13,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/strings/utf_string_conversions.h"
+#include "base/task/sequenced_task_runner.h"
 #include "base/task/cancelable_task_tracker.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/bookmarks/bookmark_model_factory.h"
@@ -47,6 +48,8 @@
 #include "ui/base/accelerators/accelerator.h"
 #include "ui/base/base_window.h"
 #include "ui/base/l10n/l10n_util.h"
+#include "ui/base/metadata/metadata_header_macros.h"
+#include "ui/base/metadata/metadata_impl_macros.h"
 #include "ui/base/models/image_model.h"
 #include "ui/base/mojom/dialog_button.mojom.h"
 #include "ui/base/window_open_disposition.h"
@@ -125,6 +128,8 @@ void ActivateTab(base::WeakPtr<content::WebContents> contents) {
 }
 
 class ResultRow : public views::Button {
+  METADATA_HEADER(ResultRow, views::Button)
+
  public:
   ResultRow(PressedCallback callback, const Entry& entry, const gfx::Range& match)
       : views::Button(std::move(callback)) {
@@ -170,19 +175,18 @@ class ResultRow : public views::Button {
   }
 };
 
-class QuickSwitcherView : public views::BubbleDialogDelegateView,
-                          public views::TextfieldController {
+BEGIN_METADATA(ResultRow)
+END_METADATA
+
+// Contents of the bubble. (BubbleDialogDelegateView cannot be subclassed
+// outside its friend list, so the bubble is a BubbleDialogDelegate that hosts
+// this view; see QuickSwitcher below.)
+class QuickSwitcherView : public views::View, public views::TextfieldController {
+  METADATA_HEADER(QuickSwitcherView, views::View)
+
  public:
   QuickSwitcherView(BrowserWindowInterface* browser, BrowserView* browser_view)
-      : views::BubbleDialogDelegateView(browser_view->top_container(),
-                                        views::BubbleBorder::TOP_CENTER),
-        browser_(browser),
-        browser_view_(browser_view) {
-    SetButtons(static_cast<int>(ui::mojom::DialogButton::kNone));
-    SetShowCloseButton(false);
-    set_fixed_width(kWidth);
-    set_margins(gfx::Insets(8));
-    SetAccessibleTitle(l10n_util::GetStringUTF16(IDS_NADHR_QS_TITLE));
+      : browser_(browser), browser_view_(browser_view) {
     SetLayoutManager(std::make_unique<views::BoxLayout>(
         views::BoxLayout::Orientation::kVertical, gfx::Insets(), 8));
 
@@ -201,7 +205,7 @@ class QuickSwitcherView : public views::BubbleDialogDelegateView,
     Rebuild();
   }
 
-  views::View* GetInitiallyFocusedView() override { return textfield_; }
+  views::Textfield* textfield() { return textfield_; }
 
   // views::TextfieldController:
   void ContentsChanged(views::Textfield* sender,
@@ -271,7 +275,7 @@ class QuickSwitcherView : public views::BubbleDialogDelegateView,
                base::BindOnce(
                    [](base::WeakPtr<BrowserWindowInterface> browser, GURL url) {
                      if (browser) {
-                       browser->OpenGURL(url, WindowOpenDisposition::NEW_FOREGROUND_TAB);
+                       browser->OpenGURL(url, WindowOpenDisposition::kNewForegroundTab);
                      }
                    },
                    browser_->GetWeakPtr(), GURL(url)));
@@ -332,17 +336,17 @@ class QuickSwitcherView : public views::BubbleDialogDelegateView,
                    browser_->GetWeakPtr()));
     // Layouts (unless set by policy).
     if (!profile()->GetPrefs()->IsManagedPreference(prefs::kLayout)) {
-      static constexpr std::pair<Layout, int> kLayouts[] = {
-          {Layout::kClassic, IDS_NADHR_LAYOUT_CLASSIC},
-          {Layout::kDynamic, IDS_NADHR_LAYOUT_DYNAMIC},
-          {Layout::kCompact, IDS_NADHR_LAYOUT_COMPACT},
-          {Layout::kVertical, IDS_NADHR_LAYOUT_VERTICAL},
-          {Layout::kFocus, IDS_NADHR_LAYOUT_FOCUS},
+      static constexpr std::pair<nadhr::Layout, int> kLayouts[] = {
+          {nadhr::Layout::kClassic, IDS_NADHR_LAYOUT_CLASSIC},
+          {nadhr::Layout::kDynamic, IDS_NADHR_LAYOUT_DYNAMIC},
+          {nadhr::Layout::kCompact, IDS_NADHR_LAYOUT_COMPACT},
+          {nadhr::Layout::kVertical, IDS_NADHR_LAYOUT_VERTICAL},
+          {nadhr::Layout::kFocus, IDS_NADHR_LAYOUT_FOCUS},
       };
       for (const auto& [layout, name] : kLayouts) {
         AddCommand(out, 0, vector_icons::kSettingsIcon,
                    base::BindOnce(
-                       [](base::WeakPtr<BrowserWindowInterface> browser, Layout layout) {
+                       [](base::WeakPtr<BrowserWindowInterface> browser, nadhr::Layout layout) {
                          if (browser) {
                            browser->GetProfile()->GetPrefs()->SetInteger(
                                prefs::kLayout, static_cast<int>(layout));
@@ -419,7 +423,7 @@ class QuickSwitcherView : public views::BubbleDialogDelegateView,
     return base::BindOnce(
         [](base::WeakPtr<BrowserWindowInterface> browser, GURL url) {
           if (browser) {
-            browser->OpenGURL(url, WindowOpenDisposition::NEW_FOREGROUND_TAB);
+            browser->OpenGURL(url, WindowOpenDisposition::kNewForegroundTab);
           }
         },
         browser_->GetWeakPtr(), url);
@@ -517,8 +521,8 @@ class QuickSwitcherView : public views::BubbleDialogDelegateView,
     if (!rows_.empty()) {
       rows_[0]->SetSelected(true);
     }
-    if (GetWidget()) {
-      SizeToContents();
+    if (GetWidget() && GetWidget()->widget_delegate()->AsBubbleDialogDelegate()) {
+      GetWidget()->widget_delegate()->AsBubbleDialogDelegate()->SizeToContents();
     }
   }
 
@@ -535,7 +539,10 @@ class QuickSwitcherView : public views::BubbleDialogDelegateView,
       return;
     }
     base::OnceClosure action = std::move(entries_[index].action);
-    GetWidget()->Close();  // Before acting: the action may open or close windows.
+    // Close before acting (the action may open or close windows). The
+    // bubble is destroyed later (QuickSwitcher::OnClosed), not during this
+    // key or click handler.
+    GetWidget()->Close();
     if (action) {
       std::move(action).Run();
     }
@@ -554,6 +561,44 @@ class QuickSwitcherView : public views::BubbleDialogDelegateView,
   base::WeakPtrFactory<QuickSwitcherView> weak_factory_{this};
 };
 
+BEGIN_METADATA(QuickSwitcherView)
+END_METADATA
+
+// Owns the bubble (delegate and client-owned widget) and deletes itself once
+// the bubble has closed.
+class QuickSwitcher {
+ public:
+  QuickSwitcher(BrowserWindowInterface* browser, BrowserView* browser_view)
+      : delegate_(std::make_unique<views::BubbleDialogDelegate>(
+            browser_view->top_container(), views::BubbleBorder::TOP_CENTER)) {
+    delegate_->SetButtons(static_cast<int>(ui::mojom::DialogButton::kNone));
+    delegate_->SetShowCloseButton(false);
+    delegate_->set_fixed_width(kWidth);
+    delegate_->set_margins(gfx::Insets(8));
+    delegate_->SetAccessibleTitle(l10n_util::GetStringUTF16(IDS_NADHR_QS_TITLE));
+    QuickSwitcherView* view = delegate_->SetContentsView(
+        std::make_unique<QuickSwitcherView>(browser, browser_view));
+    delegate_->SetInitiallyFocusedView(view->textfield());
+    widget_ = views::BubbleDialogDelegate::CreateBubble(
+        delegate_.get(),
+        base::BindOnce(&QuickSwitcher::OnClosed, base::Unretained(this)));
+    widget_->Show();
+  }
+  QuickSwitcher(const QuickSwitcher&) = delete;
+  QuickSwitcher& operator=(const QuickSwitcher&) = delete;
+  ~QuickSwitcher() = default;
+
+ private:
+  void OnClosed(views::Widget::ClosedReason) {
+    widget_->Hide();
+    base::SequencedTaskRunner::GetCurrentDefault()->DeleteSoon(FROM_HERE, this);
+  }
+
+  // Declared first: the widget is destroyed before its delegate.
+  std::unique_ptr<views::BubbleDialogDelegate> delegate_;
+  std::unique_ptr<views::Widget> widget_;
+};
+
 }  // namespace
 
 void ShowQuickSwitcher(BrowserWindowInterface* browser) {
@@ -561,9 +606,7 @@ void ShowQuickSwitcher(BrowserWindowInterface* browser) {
   if (!browser_view || !browser_view->top_container()) {
     return;
   }
-  views::BubbleDialogDelegateView::CreateBubble(
-      std::make_unique<QuickSwitcherView>(browser, browser_view))
-      ->Show();
+  new QuickSwitcher(browser, browser_view);  // Deletes itself on close.
 }
 
 }  // namespace nadhr
