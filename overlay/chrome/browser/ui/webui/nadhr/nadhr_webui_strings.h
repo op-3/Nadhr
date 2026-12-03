@@ -111,6 +111,9 @@ inline constexpr webui::LocalizedString kCustomizeStrings[] = {
     {"themeGraphite", IDS_NADHR_THEME_GRAPHITE},
     {"themeNeutral", IDS_NADHR_THEME_NEUTRAL},
     {"themeMidnight", IDS_NADHR_THEME_MIDNIGHT},
+    {"customizeVideos", IDS_NADHR_CUSTOMIZE_SECTION_VIDEOS},
+    {"customizeAutoPip", IDS_NADHR_CUSTOMIZE_AUTO_PIP},
+    {"customizeAutoPipDetail", IDS_NADHR_CUSTOMIZE_AUTO_PIP_DETAIL},
 };
 
 inline constexpr webui::LocalizedString kNewtabStrings[] = {

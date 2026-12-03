@@ -25,4 +25,5 @@ export const customizeProxy = {
   setShortcutsMode: (mode) => chrome.send('customizeSetShortcutsMode', [mode]),
   setShortcuts: (list) => chrome.send('customizeSetShortcuts', [list]),
   resetAll: () => chrome.send('customizeResetAll'),
+  setAutoPip: (on) => chrome.send('customizeSetAutoPip', [on]),
 };

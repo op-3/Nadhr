@@ -13,6 +13,7 @@
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
 #include "build/build_config.h"
+#include "chrome/browser/browser_process.h"
 #include "chrome/browser/nadhr/nadhr_pref_names.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/themes/theme_service.h"
@@ -24,6 +25,7 @@
 #include "chrome/common/pref_names.h"
 #include "components/prefs/pref_service.h"
 #include "components/prefs/scoped_user_pref_update.h"
+#include "components/webui/flags/flags_ui_pref_names.h"
 #include "content/public/browser/web_ui.h"
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"
@@ -43,6 +45,21 @@ constexpr size_t kMaxThemeName = 40;     // UTF-16 code units
 constexpr size_t kMaxShortcuts = 12;
 constexpr size_t kMaxShortcutTitle = 100;
 constexpr size_t kMaxUrlLength = 2048;
+
+// chrome://flags entry for Chromium's automatic picture-in-picture of any
+// playing video when the user switches away (off by default; "@1" is its
+// Enabled option). Features are fixed at startup: applies after a restart.
+constexpr char kAutoPipFlag[] = "browser-initiated-automatic-picture-in-picture@1";
+
+bool AutoPipEnabled() {
+  for (const base::Value& entry :
+       g_browser_process->local_state()->GetList(flags_ui::prefs::kAboutFlagsEntries)) {
+    if (entry.is_string() && entry.GetString() == kAutoPipFlag) {
+      return true;
+    }
+  }
+  return false;
+}
 
 // Toolbar buttons that are pinned actions (PinnedToolbarActionsModel).
 struct PinnedItem {
@@ -195,6 +212,7 @@ void CustomizeHandler::RegisterMessages() {
       {"customizeSetShortcutsMode", &CustomizeHandler::HandleSetShortcutsMode},
       {"customizeSetShortcuts", &CustomizeHandler::HandleSetShortcuts},
       {"customizeResetAll", &CustomizeHandler::HandleResetAll},
+      {"customizeSetAutoPip", &CustomizeHandler::HandleSetAutoPip},
   };
   for (const auto& message : kMessages) {
     web_ui()->RegisterMessageCallback(
@@ -278,7 +296,8 @@ base::DictValue CustomizeHandler::BuildState() {
       .Set("toolbarManaged", std::move(toolbar_managed))
       .Set("shortcutsVisible", prefs->GetBoolean(prefs::kNtpShortcutsVisible))
       .Set("shortcutsMode", prefs->GetInteger(prefs::kNtpShortcutsMode))
-      .Set("shortcuts", prefs->GetList(prefs::kNtpShortcuts).Clone());
+      .Set("shortcuts", prefs->GetList(prefs::kNtpShortcuts).Clone())
+      .Set("autoPip", AutoPipEnabled());
 }
 
 void CustomizeHandler::HandleGetState(const base::ListValue& args) {
@@ -532,6 +551,25 @@ void CustomizeHandler::HandleSetShortcuts(const base::ListValue& args) {
     shortcuts.Append(base::DictValue().Set("url", gurl.spec()).Set("title", name));
   }
   profile()->GetPrefs()->SetList(prefs::kNtpShortcuts, std::move(shortcuts));
+}
+
+// args: [enabled]. Adds or removes the flag entry; the change applies after
+// the next restart (the page says so).
+void CustomizeHandler::HandleSetAutoPip(const base::ListValue& args) {
+  const std::optional<bool> enabled = BoolArg(args, 0);
+  if (!enabled || *enabled == AutoPipEnabled()) {
+    return;
+  }
+  ScopedListPrefUpdate update(g_browser_process->local_state(),
+                              flags_ui::prefs::kAboutFlagsEntries);
+  if (*enabled) {
+    update->Append(kAutoPipFlag);
+  } else {
+    update->EraseIf([](const base::Value& v) {
+      return v.is_string() && v.GetString() == kAutoPipFlag;
+    });
+  }
+  SendState();
 }
 
 void CustomizeHandler::ResetAppearance() {

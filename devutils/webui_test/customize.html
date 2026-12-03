@@ -149,6 +149,11 @@
         state.shortcuts = list;
         push();
       },
+      setAutoPip: (on) => {
+        calls.push(['setAutoPip', on]);
+        state.autoPip = on;
+        push();
+      },
       resetAll: () => {
         calls.push(['resetAll']);
         push();
@@ -174,7 +179,7 @@
       }
     });
     check(q('dialog').open, 'dialog opens');
-    check(root.querySelectorAll('details').length === 5, 'five sections');
+    check(root.querySelectorAll('details').length === 6, 'six sections');
     check(q('h2').textContent === str.customizeTitle, 'title');
 
     if (step === 0) {
@@ -216,6 +221,10 @@
       // Toolbar: toggles write the item.
       q('[data-key="tb-downloads"]').click();
       check(state.toolbar.downloads === true, 'Downloads button shown');
+      // Automatic picture-in-picture: off by default, toggles the setting.
+      check(!q('[data-key="auto-pip"]').checked, 'auto PiP off by default');
+      q('[data-key="auto-pip"]').click();
+      check(state.autoPip === true, 'auto PiP enabled');
       // Escape / close returns focus; panel stays reusable.
       panel.close();
       check(!q('dialog').open, 'closes');

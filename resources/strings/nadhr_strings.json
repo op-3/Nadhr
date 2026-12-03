@@ -2269,5 +2269,35 @@
     "desc": "Quick Switcher command: switch to a browser layout (Classic, Dynamic, Compact, Vertical or Focus).",
     "en": "Layout: <ph name=\"LAYOUT\"><ex>Compact</ex>$1</ph>",
     "ar": "التخطيط: <ph name=\"LAYOUT\"/>"
+  },
+  "IDS_NADHR_CUSTOMIZE_SECTION_VIDEOS": {
+    "desc": "Customize Nadhr section: video playback.",
+    "en": "Videos",
+    "ar": "مقاطع الفيديو",
+    "js": "customizeVideos",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: section_videos"
+  },
+  "IDS_NADHR_CUSTOMIZE_AUTO_PIP": {
+    "desc": "Toggle: automatic picture-in-picture.",
+    "en": "Automatic picture-in-picture",
+    "ar": "صورة داخل صورة تلقائيًا",
+    "js": "customizeAutoPip",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: auto_pip"
+  },
+  "IDS_NADHR_CUSTOMIZE_AUTO_PIP_DETAIL": {
+    "desc": "Explains automatic picture-in-picture and that it needs a restart.",
+    "en": "When you switch away from a playing video, it keeps playing in a small window. Takes effect after you restart Nadhr.",
+    "ar": "عند الانتقال من فيديو قيد التشغيل، يستمر في نافذة صغيرة. يسري بعد إعادة تشغيل نظر.",
+    "js": "customizeAutoPipDetail",
+    "pages": [
+      "customize"
+    ],
+    "meaning": "Customize Nadhr: auto_pip_detail"
   }
 }

@@ -462,7 +462,10 @@ export class NadhrCustomizePanel extends HTMLElement {
         this.section_('layout', s.customizeLayout, this.layout_()),
         this.section_('layoutOptions', s.customizeLayoutOptions, this.layoutOptions_()),
         this.section_('toolbar', s.customizeToolbar, this.toolbar_()),
-        this.section_('newtab', s.customizeNewTab, this.newTab_()));
+        this.section_('newtab', s.customizeNewTab, this.newTab_()),
+        this.section_('videos', s.customizeVideos, [this.toggle_('auto-pip',
+            s.customizeAutoPip, !!this.state.autoPip, (on) => this.proxy.setAutoPip(on),
+            {detail: s.customizeAutoPipDetail})]));
     this.dialog_.replaceChildren(
         h('header', null,
             h('h2', {id: 'cp-title'}, s.customizeTitle),

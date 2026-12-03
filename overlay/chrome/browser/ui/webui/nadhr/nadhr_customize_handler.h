@@ -62,6 +62,7 @@ class CustomizeHandler : public content::WebUIMessageHandler {
   void HandleSetShortcutsMode(const base::ListValue& args);
   void HandleSetShortcuts(const base::ListValue& args);
   void HandleResetAll(const base::ListValue& args);
+  void HandleSetAutoPip(const base::ListValue& args);
 
   void ResetAppearance();
 
