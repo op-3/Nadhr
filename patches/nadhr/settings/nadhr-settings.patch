@@ -104,10 +104,10 @@
        'webkit.webprefs.default_font_size': 'defaultFontSizePref_',
      });
  
-@@ -411,6 +444,27 @@
+@@ -410,6 +443,27 @@
+     }
    }
  
-   // <if expr="is_macosx">
 +  override updated(changedProperties: PropertyValues<this>) {
 +    super.updated(changedProperties);
 +    // Nadhr: the layout gallery is a plain JS element outside the TypeScript
@@ -129,15 +129,13 @@
 +    picker.disabled = this.isNadhrLayoutManaged_();
 +  }
 +
+   // <if expr="is_macosx">
    override firstUpdated(changedProperties: PropertyValues<this>) {
      super.firstUpdated(changedProperties);
-     const glassEffectDropdown =
-@@ -470,6 +524,31 @@
-     PrefService.getInstance().setPrefValue(
-         'webkit.webprefs.default_fixed_font_size',
+@@ -472,6 +526,31 @@
          this.defaultFontSizePref_!.value - SIZE_DIFFERENCE_FIXED_STANDARD);
-+  }
-+
+   }
+ 
 +  // Nadhr: opens the Customize Nadhr panel (plain JS modules served by
 +  // settings_ui.cc, loaded on first use).
 +  protected async onNadhrCustomizeClick_() {
@@ -161,9 +159,11 @@
 +  private onNadhrLayoutChange_(e: CustomEvent<{value: number}>) {
 +    // nadhr::LayoutController applies it to every open window.
 +    PrefService.getInstance().setPrefValue('nadhr.layout', e.detail.value);
-   }
- 
++  }
++
    protected onThemeClick_() {
+     this.appearanceBrowserProxy_.openCustomizeChrome();
+   }
 @@ -762,9 +841,24 @@
    }
  }
