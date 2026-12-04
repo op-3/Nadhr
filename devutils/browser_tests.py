@@ -31,6 +31,7 @@ The screenshot tool needs the native context menu and is checked by hand.
 import argparse
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -86,8 +87,16 @@ class Driver:
     def cmd(self, method, path, body=None):
         return self._call(method, f'/session/{self.session}{path}', body)
 
-    def get(self, url):
-        self.cmd('POST', '/url', {'url': url})
+    def get(self, url, allow_net_error=False):
+        """Navigates. With allow_net_error, a network error page (which
+        chromedriver reports as an error) returns the error text instead."""
+        try:
+            self.cmd('POST', '/url', {'url': url})
+        except RuntimeError as exc:
+            if allow_net_error and 'net::ERR_' in str(exc):
+                return re.search(r'net::ERR_[A-Z_]+', str(exc)).group(0)
+            raise
+        return None
 
     def js(self, script, *args):
         return self.cmd('POST', '/execute/sync', {'script': script, 'args': list(args)})
@@ -194,7 +203,17 @@ def test_settings(d):
         const c = p.shadowRoot.querySelector('input:checked');
         return [p.shadowRoot.querySelectorAll('.card').length, c && c.value];''', timeout=30)
     ok = bool(cards) and cards >= 10 and 'Nadhr' in (title or '') and gallery == [5, '4']
-    return ok, f'home cards {cards}, title {title!r}, gallery (cards, selected) {gallery}'
+    detail = f'home cards {cards}, title {title!r}, gallery (cards, selected) {gallery}'
+    if gallery is None:
+        detail += '; ' + str(d.js(DEEP_QUERY + '''
+            const page = deep(document, 'settings-appearance-page');
+            const host = deep(document, '#nadhrLayoutPickerHost');
+            return {path: location.pathname,
+                    page: !!page, page_visible: !!(page && page.offsetParent),
+                    host: !!host, host_children: host ? host.childElementCount : null,
+                    defined: !!customElements.get('nadhr-layout-picker'),
+                    customize_row: !!deep(document, '#nadhrCustomizeRow')};'''))
+    return ok, detail
 
 
 def test_layouts(d):
@@ -273,14 +292,17 @@ def check_engine_local_state(user_data_dir):
 
 
 def test_threat(d):
-    d.get(f'http://{THREAT_HOST}/')
+    # The test hosts do not resolve: the unlisted one ends on a network error
+    # page, and the listed one must be stopped by the warning before DNS.
+    threat_error = d.get(f'http://{THREAT_HOST}/', allow_net_error=True)
     warned = d.wait('return document.body && document.body.innerText.includes('
                     '"This site may be dangerous")', timeout=15)
-    d.get(f'http://{SAFE_HOST}/')
+    safe_error = d.get(f'http://{SAFE_HOST}/', allow_net_error=True)
     time.sleep(2)
     safe_warned = d.js('return document.body.innerText.includes("This site may be dangerous")')
-    return bool(warned) and not safe_warned, (f'listed host warned: {bool(warned)}, '
-                                              f'unlisted host warned: {bool(safe_warned)}')
+    return bool(warned) and not safe_warned, (
+        f'listed host warned: {bool(warned)} (navigation: {threat_error or "ok"}), '
+        f'unlisted host warned: {bool(safe_warned)} (navigation: {safe_error or "ok"})')
 
 
 def test_arabic(chromedriver, browser):
@@ -297,6 +319,7 @@ def test_arabic(chromedriver, browser):
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')  # Arabic details on a cp1252 console.
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('browser', type=Path)
