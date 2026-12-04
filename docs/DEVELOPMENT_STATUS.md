@@ -68,6 +68,33 @@ and Linux layers), overlay files new and unpatched, GN labels exist, C++
 includes exist, GRIT string resolution in English and Arabic, WebUI resource
 list, and WebUI pages rendered in a real browser with a fake backend.
 
+### Integration build: compiled and runtime-tested (2026-12-04)
+
+Release run 47414395649 (branch five-layouts) passed all 16 stages,
+packaging and the launch smoke test. It resumed the saved state of earlier
+runs (46963940851, 47054748790, 47075109842, 47101174057, 47151936551),
+whose compile, link and packaging errors were fixed one by one.
+`devutils/browser_tests.py` against that build (smoke run 47432668741,
+headless and headful, temporary profiles):
+
+| Check | Result |
+|---|---|
+| Onboarding | PASS: 10 steps, heading "Welcome to Nadhr" |
+| Arabic | PASS: dir=rtl, heading "مرحبًا بك في نظر" |
+| New Tab | PASS: search box, origin chrome://nadhr-newtab |
+| Performance Center | PASS: 8 processes listed |
+| Adaptive Resource Engine | PASS: performance_mode 3 applied; Memory Saver configured |
+| Layouts (prefs) | PASS: new profile defaults to Compact (4); each of the five layouts sets vertical tabs, home and forward buttons as specified |
+| Layouts (real windows, en and ar) | PASS: page area per layout Classic 1028x603, Dynamic 1028x646, Compact 1028x660, Vertical 788x674, Focus 972x723; switching back to Compact restores 1028x660. Window screenshots of all five layouts in both languages are in the smoke-test-evidence artifact |
+| Threat protection | PASS: a host on a signed-layout test list shows the warning page before DNS; an unlisted host is not warned |
+| Settings home | PASS: "Nadhr Settings", 12 cards |
+| Settings layout gallery | **FAIL**: the gallery host stayed empty because its code landed in a macOS-only block; fixed in the next commit, rebuilding (run 47434718790) |
+| Screenshot tool, Quick Switcher, Customize panel, tab menu items | compiled; not yet runtime-tested (native menu and keyboard interaction) |
+
+Seen in the screenshots, not yet fixed: the Settings page logo is still
+Chromium's, and chromedriver's "controlled by automated test software" bar
+says "Chrome" (test-only).
+
 | Module | Level | Notes |
 |---|---|---|
 | Five layouts: Classic, Dynamic, Compact (default for new profiles), Vertical (formerly Modern; same stored value), Focus. Browser chrome density for Compact/Dynamic. Shared five-card layout gallery in Settings > Appearance and onboarding. Nadhr Settings home page at chrome://settings | 2. patch-validated (branch five-layouts); gallery and home page rendered 8/8 (en/ar, interactive and managed) | Reuses Chromium 158's live vertical tabs; density changes layout constants and relayouts through the touch-UI callbacks. Owner request 2026-12-01. Not compiled yet; runtime checks (prefs, live geometry, screenshots) are in browser_tests.py. |
