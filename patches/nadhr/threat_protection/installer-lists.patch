@@ -1,6 +1,8 @@
 # Nadhr: ship the bundled threat lists (built by platforms/windows/build.py into
 # out/Default/nadhr_threat_lists) in the installer, next to chrome.dll, so
-# protection works from the first launch and offline.
+# protection works from the first launch and offline. state.json is named
+# exactly: "*.*" would also match the lists.bundled directory, which the
+# archive script then fails to copy as a file.
 
 --- a/chrome/installer/mini_installer/chrome.release
 +++ b/chrome/installer/mini_installer/chrome.release
@@ -9,7 +11,7 @@
  Extensions\*.*: %(VersionDir)s\Extensions\
  locales\*.pak: %(VersionDir)s\Locales
 +# Nadhr: threat lists shipped with the browser (read next to chrome.dll).
-+nadhr_threat_lists\*.*: %(VersionDir)s\nadhr_threat_lists\
++nadhr_threat_lists\state.json: %(VersionDir)s\nadhr_threat_lists\
 +nadhr_threat_lists\lists.bundled\*.*: %(VersionDir)s\nadhr_threat_lists\lists.bundled\
  
  #
