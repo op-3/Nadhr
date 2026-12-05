@@ -70,6 +70,10 @@ list, and WebUI pages rendered in a real browser with a fake backend.
 
 ### Integration build: compiled and runtime-tested (2026-12-04)
 
+Latest: run 47434718790 (commit 0c2b891 on five-layouts) passed the build,
+the launch smoke test (uBlock blocking and policies, branding, default
+profile) and every browser test below, Settings gallery included.
+
 Release run 47414395649 (branch five-layouts) passed all 16 stages,
 packaging and the launch smoke test. It resumed the saved state of earlier
 runs (46963940851, 47054748790, 47075109842, 47101174057, 47151936551),
@@ -88,7 +92,7 @@ headless and headful, temporary profiles):
 | Layouts (real windows, en and ar) | PASS: page area per layout Classic 1028x603, Dynamic 1028x646, Compact 1028x660, Vertical 788x674, Focus 972x723; switching back to Compact restores 1028x660. Window screenshots of all five layouts in both languages are in the smoke-test-evidence artifact |
 | Threat protection | PASS: a host on a signed-layout test list shows the warning page before DNS; an unlisted host is not warned |
 | Settings home | PASS: "Nadhr Settings", 12 cards |
-| Settings layout gallery | **FAIL**: the gallery host stayed empty because its code landed in a macOS-only block; fixed in the next commit, rebuilding (run 47434718790) |
+| Settings layout gallery | PASS in run 47434718790 (commit after the fix): 5 cards, Compact selected; screenshots show the gallery in English and mirrored in Arabic. (It failed in 47414395649: its code had landed in a macOS-only block.) |
 | Screenshot tool, Quick Switcher, Customize panel, tab menu items | compiled; not yet runtime-tested (native menu and keyboard interaction) |
 
 Seen in the screenshots, not yet fixed: the Settings page logo is still
@@ -97,7 +101,7 @@ says "Chrome" (test-only).
 
 | Module | Level | Notes |
 |---|---|---|
-| Five layouts: Classic, Dynamic, Compact (default for new profiles), Vertical (formerly Modern; same stored value), Focus. Browser chrome density for Compact/Dynamic. Shared five-card layout gallery in Settings > Appearance and onboarding. Nadhr Settings home page at chrome://settings | 2. patch-validated (branch five-layouts); gallery and home page rendered 8/8 (en/ar, interactive and managed) | Reuses Chromium 158's live vertical tabs; density changes layout constants and relayouts through the touch-UI callbacks. Owner request 2026-12-01. Not compiled yet; runtime checks (prefs, live geometry, screenshots) are in browser_tests.py. |
+| Five layouts: Classic, Dynamic, Compact (default for new profiles), Vertical (formerly Modern; same stored value), Focus. Browser chrome density for Compact/Dynamic. Shared five-card layout gallery in Settings > Appearance and onboarding. Nadhr Settings home page at chrome://settings | 4. runtime-tested (Windows, run 47434718790): default Compact, prefs and window geometry of all five layouts in en/ar, Settings home and gallery; screenshots in the smoke-test-evidence artifact. Not yet tested: policy lock (NadhrBrowserLayout) in a real browser, onboarding gallery | Reuses Chromium 158's live vertical tabs; density changes layout constants and relayouts through the touch-UI callbacks. Owner request 2026-12-01. Not compiled yet; runtime checks (prefs, live geometry, screenshots) are in browser_tests.py. |
 | Customize Nadhr panel (Settings > Appearance, New Tab): Light/Dark/Device, 16 color presets (default Nadhr Indigo), custom themes (create, edit, rename, delete, hex validation, preview), follow device colors (Windows), layout gallery, per-layout options (density, bookmarks bar, home/forward, sidebar width and auto-collapse, Focus auto-hide and top-edge reveal), toolbar buttons, New Tab shortcuts (hidden / most visited / my shortcuts) | 2. patch-validated (branch five-layouts); panel rendered 8/8 (4 flows x en/ar, incl. managed) and New Tab 8/8 with a fake backend | Reuses ThemeService, PinnedToolbarActionsModel and toolbar prefs; no new theme engine. Not compiled yet. |
 | Nadhr strings (GRIT, Arabic) | 2. patch-validated; GRIT resolves all strings in en and ar | |
 | Design system (tokens, components) | 1. implemented; rendered in Edge (English, Arabic, dark) | |
@@ -105,7 +109,7 @@ says "Chrome" (test-only).
 | New Tab page (chrome://nadhr-newtab: search classified like the address bar, shortcuts) | 2. patch-validated; front end rendered 4/4 (en/ar, with and without history) | C++ not compiled |
 | Adaptive Resource Engine (Adaptive default, Ultra Lightweight, Balanced, Performance) | 2. patch-validated | Drives Chromium's Memory Saver, Energy Saver and tab freezing; every discard protection unchanged; default mode applied on first run; managed prefs never written. Timing values are proposals, not yet benchmarked. |
 | Performance Center (chrome://nadhr-performance) | 2. patch-validated; front end rendered 4/4 (en/ar, live and managed) | Task-manager data only while the page is open |
-| Threat protection in the browser: NTPL matcher (C++ port of listformat.py), list store, navigation check, warning page (en/ar) | 2. patch-validated | Reads lists installed by the signed-update client (same layout as threat_intel/client.py). Policy prefs: enabled, allowlist, proceed allowed (policy definitions pending). In-browser TUF updater not written yet. Matcher parity with the Python reference to be tested in the integration build. |
+| Threat protection in the browser: NTPL matcher (C++ port of listformat.py), list store, navigation check, warning page (en/ar) | 4. runtime-tested (Windows, runs 47414395649 and 47434718790): listed host warned before DNS, unlisted host not warned. Not yet tested: bundled lists on a real phishing host, proceed and allowlist policies | Reads lists installed by the signed-update client (same layout as threat_intel/client.py). Policy prefs: enabled, allowlist, proceed allowed (policy definitions pending). In-browser TUF updater not written yet. Matcher parity with the Python reference to be tested in the integration build. |
 | Nadhr enterprise policies: NadhrThreatProtectionEnabled, ...ProceedAnywayAllowed, ...AllowlistDomains, NadhrBrowserLayout, NadhrPerformanceMode, NadhrSkipOnboarding | 2. patch-validated; loaded by Chromium's own policy template loader with all 1,435 upstream policies (ids 1497-1502) | NadhrBrowserLayout locks the preset; the individual Chromium prefs it sets (vertical tabs, bookmark bar) keep their own policies |
 | Screenshot: page context menu "Take Screenshot" (Select Region, Select Element, Save Visible, Save Full Page), preview with Download PNG / Copy / Cancel, Escape cancels | 2. patch-validated | Region uses Chromium's ScreenshotFlow; element/visible/full page use a browser-side DevTools session (no infobar, nothing injected). Full page capped at 16,384 CSS px. Disabled by the DisableScreenshots policy. |
 | In-browser signed updates for threat lists (C++ TUF client: root rotation, rollback, freeze and mix-and-match checks, Ed25519, length + SHA-256 targets; atomic install) | 2. patch-validated | Off unless policy sets NadhrThreatProtectionUpdateUrl and NadhrThreatProtectionTrustedRoot (https or file:// mirrors). Canonical JSON must match python-tuf byte for byte: to be confirmed against threat_intel/repository.py output in the integration build. |
